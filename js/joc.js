@@ -1338,7 +1338,9 @@ let wheels=[],sun,carParts=[],carU,steerWheel,carData=null,wreck=[];
 let WR=.38,WZ=[1.40,-1.40],WX=.91;
 const COLORS=[['Roșu','#9c0f16'],['Gri grafit','#33373c'],['Alb','#d9dbdc'],['Albastru','#153f86'],['Verde','#1d4a35'],['Negru','#0c0d0f'],['Bleu','#7fa3bd'],['Crem','#cfc09a'],['Vișiniu','#5b1220'],['Portocaliu','#c4521a']];
 let colorIx=opts.color<10?opts.color|0:0;
-async function loadCar(){
+let carP=null;
+function loadCar(){return carP=carP||loadCar1().catch(e=>{carP=null;throw e})}
+async function loadCar1(){
  await loadTex();await loadAuto();await loadOm();if(carData)return carData;
  const q=atob($('masina').textContent.trim()),u=new Uint8Array(q.length);for(let i=0;i<q.length;i++)u[i]=q.charCodeAt(i);
  const b=u.buffer,n=new DataView(b).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),o=4+n;
@@ -1896,19 +1898,20 @@ function syncCar(force){if(!scene||!carMesh||!car)return;const k=carKey();if(REA
    Felul suprafeței stă pe vârfuri (kd): 0 vopsea, 1 plastic, 2 crom, 3 geam, 4 far, 5 stop, 6 semnalizare, 7 cauciuc, 8 jantă, 9 interior, 10 marșarier, 11 cu textură, 12 plăcuță. */
 const REAL={},masini=window.masini={q:[],adauga(D){this.q.push(D)}};
 const unz=async s=>{const q=atob(s),u=new Uint8Array(q.length);for(let i=0;i<q.length;i++)u[i]=q.charCodeAt(i);return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()};
-const addJs=f=>new Promise(ok=>{const e=document.createElement('script');e.src='masini/'+f+'.js';e.onload=()=>ok(true);e.onerror=()=>ok(false);document.head.append(e)});
+const addJs=(f,n=0)=>new Promise(ok=>{const e=document.createElement('script');e.src='masini/'+f+'.js';e.onload=()=>ok(true);e.onerror=()=>{e.remove();if(n<2)setTimeout(()=>addJs(f,n+1).then(ok),400+n*900);else{console.warn('nu s-a încărcat '+f);ok(false)}};document.head.append(e)});
 /* [masă, cât de des apare în trafic] */
+const NC=['alhambra','jetta','tesla','octcombi','hiace','exeo','toledo','sq8','golf8','oct14','oct25','taigo'];
 const FLEET={logan:[1080,17],sandero:[1110,9],duster:[1290,10],golf4:[1180,12],octcombi:[1400,9],oct14:[1310,9],jetta:[1320,7],toledo:[1280,5],exeo:[1430,2],alhambra:[1680,5],golf8:[1350,4],taigo:[1220,4],oct25:[1420,3],audi:[1540,4],a8:[1870,1.5],sq8:[2580,1],tesla:[1980,1.5],hiace:[1680,5]};
 async function loadAuto(){
- if(REAL.ok)return;await Promise.all([addJs('trafic'),addJs('trafic-nc')]);
+ if(REAL.ok)return;await Promise.all(Object.keys(FLEET).filter(k=>REAL[k]===undefined).map(k=>addJs((NC.includes(k)?'nc-':'trafic-')+k)));
  for(const D of masini.q.splice(0)){if(!D.cars)continue;const b=await unz(D.bin);
-  for(const k in D.cars){const h=D.cars[k],zs=h.zs,f=a=>smoothTable(zs.map((z,i)=>[z,a[i]])),hl=(h.z1-h.z0)/2;for(const l of['near','far','mini','mic','wheel'])if(h[l])h[l].b=b;
+  for(const k in D.cars){if(REAL[k]!==undefined)continue;const h=D.cars[k],zs=h.zs,f=a=>smoothTable(zs.map((z,i)=>[z,a[i]])),hl=(h.z1-h.z0)/2;for(const l of['near','far','mini','mic','wheel'])if(h[l])h[l].b=b;
    const t={n:k,real:h,hw:h.hw,hl:Math.max(h.z1,-h.z0),wr:h.wr,wx:h.wx,wz:[h.wz,-h.wz],z:hl,u:[h.ws[0],h.ws[1],h.ws[2],h.ws[3]],sd:[h.ws[3]-.1,h.ws[1]-.25],ly:[.7,.85],m:FLEET[k][0],top:f(h.top),hwf:f(h.hwf),belt:()=>h.belt,flo:()=>h.flo};
    REAL[k]=VT.length;VT.push(t);CARS[k].vt=REAL[k]}}
  const e=$('auto');if(e){const D=JSON.parse(e.textContent),im=async s=>{const i=new Image();i.src=s;await i.decode();return i};TX.logan=await im(D.tex.logan);TX.loganN=await im(D.tex.loganN)}
- REAL.ok=REAL.logan!==undefined;if(REAL.ok)await loadFull(carKey());showCars()}
+ {const a=Object.keys(FLEET).filter(k=>REAL[k]!==undefined);if(a.length)for(const k of['logan','sandero','duster'])if(REAL[k]===undefined){REAL[k]=REAL[a[0]];CARS[k].vt=REAL[k];CARS[k].lipsa=1}REAL.ok=a.length>0}if(REAL.ok)await loadFull(carKey());showCars()}
 /* modelul cu interior al mașinii conduse */
-async function loadFull(k){const t=VT[REAL[k]];if(!t||t.real.full)return false;if(!t.wait)t.wait=(async()=>{await addJs('plin-'+k);for(const D of masini.q.splice(0))if(D.car){const h=VT[REAL[D.car]].real;D.full.b=await unz(D.bin);h.full=D.full}return true})();return t.wait}
+async function loadFull(k){const t=VT[REAL[k]];if(!t||t.real.full)return false;if(!t.wait)t.wait=(async()=>{await addJs('plin-'+(t.n||k));const Fq=masini.q.filter(D=>D.car);masini.q=masini.q.filter(D=>!D.car);for(const D of Fq)if(REAL[D.car]!==undefined){const h=VT[REAL[D.car]].real;D.full.b=await unz(D.bin);h.full=D.full}t.wait=null;return !!t.real.full})();return t.wait}
 function rndVeh(){if(!REAL.ok)return Math.random()<.07?4:[0,0,1,1,1,2,2,3][Math.floor(Math.random()*8)];if(!REAL.w){REAL.w=Object.keys(FLEET).filter(k=>REAL[k]!==undefined);REAL.s=REAL.w.reduce((a,k)=>a+FLEET[k][1],0)}let r=Math.random()*REAL.s;for(const k of REAL.w)if((r-=FLEET[k][1])<=0)return REAL[k];return REAL.logan}
 /* ce culori au mașinile: dubele sunt aproape mereu albe */
 const vehCol=k=>C(VT[k].n==='hiace'&&Math.random()<.75?'#dfe1e0':PAINT[Math.floor(Math.random()*PAINT.length)]);
@@ -2078,7 +2081,7 @@ function npcWheelGeo(far){const p=[],c=[],q=(a,b,d,k)=>{p.push(...a,...b,...d);f
 /* aproape: forma completă, cu umbră; departe (peste 60 m): formă simplificată, de zece ori mai ușoară */
 let FAR=5;let farWheels=null;
 function makeVehicles(){
- const fine=opts.gcar>1;FAR=VT.length;if(vgeo&&vgeo.fine!==fine)vgeo=null;if(!vgeo){vgeo=[...VT.map(t=>t.real?realGeo(t,'near'):vehGeometry(t,false,!fine)),...VT.map(t=>t.real?realGeo(t,'far'):vehGeometry(t,true)),...VT.map(t=>realGeo(t.real?t:VT[REAL.logan]||t,'mini')),...VT.map(t=>realGeo(t.real?t:VT[REAL.logan]||t,'mic'))].slice(0,REAL.ok?1e3:FAR*2);vgeo.fine=fine}
+ const fine=opts.gcar>1;FAR=VT.length;if(vgeo&&vgeo.fine!==fine)vgeo=null;if(!vgeo){const lg=VT[REAL.logan]||VT.find(t=>t.real),L3=w=>lg?VT.map(t=>realGeo(t.real?t:lg,w)):[];vgeo=[...VT.map(t=>t.real?realGeo(t,'near'):vehGeometry(t,false,!fine)),...VT.map(t=>t.real?realGeo(t,'far'):vehGeometry(t,true)),...L3('mini'),...L3('mic')].slice(0,REAL.ok?1e3:FAR*2);vgeo.fine=fine}
  for(const o of vehAll)drop(o);vehAll=[];
  vehMesh=vgeo.map((q,i)=>{const t=VT[i%FAR],far=i>=FAR,g=q.clone(),n=t.n==='van'?60:VMAX;for(const k of['dent','st']){const a=new THREE.InstancedBufferAttribute(new Float32Array(n*4),4);a.setUsage(THREE.DynamicDrawUsage);g.setAttribute(k,a)}{const a=new THREE.InstancedBufferAttribute(new Float32Array(n),1);a.setUsage(THREE.DynamicDrawUsage);g.setAttribute('pn',a)}
   const m=new THREE.InstancedMesh(g,far?vehMesh_mat[i%FAR]:(vehMesh_mat[i]=vehMaterial(t)),n);m.setColorAt(0,new THREE.Color(1,1,1));m.count=0;m.castShadow=!far;m.frustumCulled=false;scene.add(m);vehAll.push(m);return m});for(const m of vehMesh_mat){const k=opts.gcar?.9:0;if(m.clearcoat!==k){m.clearcoat=k;m.needsUpdate=true}}
@@ -2659,7 +2662,7 @@ function homePoint(){if(GEO&&opts.home){const p=ll(opts.home.lat,opts.home.lon);
  const R=roads.filter(s=>/eminescu/i.test(s.name)&&!s.round);if(R.length){const b=R.filter(s=>s.off<2.6&&s.w>16),L=b.length?b:R;return{x:(L[L.length>>1].a.x+L[L.length>>1].b.x)/2,z:(L[L.length>>1].a.z+L[L.length>>1].b.z)/2}}return{x:0,z:0}}
 function goHome(p){if(MOD.k==='cursa')startMod('plimbare');car=null;respawn(p||homePoint());render(0,true);if(opts.rules)startExam()}
 let current=null;
-function play(data,quiet){if(GAR.on)garView('');current=data;car=null;modObj=[];NAV=null;navMesh=null;HIST=[];MOD.k=opts.rules?'scoala':'plimbare';COP.st='calm';COP.hold=0;COP.p=null;COP.list=[];MOD.hold=0;siren(false);NOI.on=false;NOI.g=null;VS.L=[];VS.seats=[];NOI.tiles=[];NOI.dogs=[];NOI.bad=[];SAL.v=null;SAL.f=null;SAL.g={};siren2(null);task(null);$('expl').hidden=$('result').hidden=true;build(structuredClone(data));$('info').textContent=mapInfo;if(opts.rules)startExam();else exam=opts.pol?newExam():null;showMode();joyHome();respawn(homePoint());viataBuild();DOGS2=[];noiSync();if(quiet){running=false;for(let i=0;i<20;i++)lifeStep(.05);garView('start');render(0,true);return}showMenu(false);$('start').style.display='none';running=true;render(0,true);drawMini()}
+function play(data,quiet){if(GAR.on)garView('');current=data;car=null;modObj=[];NAV=null;navMesh=null;HIST=[];MOD.k=opts.rules?'scoala':'plimbare';COP.st='calm';COP.hold=0;COP.p=null;COP.list=[];MOD.hold=0;siren(false);NOI.on=false;NOI.g=null;VS.L=[];VS.seats=[];NOI.tiles=[];NOI.dogs=[];NOI.bad=[];SAL.v=null;SAL.f=null;SAL.g={};siren2(null);task(null);$('expl').hidden=$('result').hidden=true;build(structuredClone(data));document.body.classList.remove('gol');$('info').textContent=mapInfo;if(opts.rules)startExam();else exam=opts.pol?newExam():null;showMode();joyHome();respawn(homePoint());viataBuild();DOGS2=[];noiSync();if(quiet){running=false;for(let i=0;i<20;i++)lifeStep(.05);garView('start');render(0,true);return}showMenu(false);$('start').style.display='none';running=true;render(0,true);drawMini()}
 
 /* ultima hartă rămâne în acest browser, ca să nu fie aleasă de fiecare dată */
 function store(mode,fn){return new Promise((ok,no)=>{const q=indexedDB.open('tgneamt',1);q.onupgradeneeded=()=>q.result.createObjectStore('h');q.onerror=()=>no(q.error);
@@ -2706,7 +2709,7 @@ function garStep(dt){if(!GAR.drag)GAR.a+=dt*(GAR.k==='start'?.07:.22)*GAR.spin;d
 addEventListener('resize',()=>garFit());
 for(const id of['menuP','start']){const e=$(id);e.addEventListener('pointerdown',v=>{if(v.target===e&&GAR.on){GAR.drag={x:v.clientX,y:v.clientY};e.setPointerCapture(v.pointerId)}});e.addEventListener('pointermove',v=>{const d=GAR.drag;if(!d)return;GAR.a-=(v.clientX-d.x)*.009;GAR.p=clamp(GAR.p+(v.clientY-d.y)*.005,.03,1.1);d.x=v.clientX;d.y=v.clientY});for(const u of['pointerup','pointercancel'])e.addEventListener(u,()=>GAR.drag=null);e.addEventListener('wheel',v=>{if(GAR.on&&v.target===e)GAR.z=clamp(GAR.z*(1+v.deltaY*.001),.75,1.8)},{passive:true})}
 /* orașul se pregătește în spatele ecranului de pornire */
-let cityP=null;const prep=()=>cityP=cityP||(async()=>{try{opts.rules=false;const d=parseOSM(await cityMap());await loadCar();if(!photos)try{const f=await store('readonly',o=>o.get('fatade'));if(f)await loadPhotos(f)}catch(_){}if(current||$('start').style.display==='none')return;play(d,true);cityOn=true}catch(e){console.warn('pregatire: '+e.message);cityP=null}})();
+let cityP=null;const prep=()=>cityP=cityP||(async()=>{try{opts.rules=false;const d=parseOSM(await cityMap());await loadCar();if(!photos)try{const f=await store('readonly',o=>o.get('fatade'));if(f)await loadPhotos(f)}catch(_){}if(current||$('start').style.display==='none')return;play(d,true);cityOn=true}catch(e){console.warn('pregatire: '+e.message);cityP=null;$('gata').hidden=true}})();
 requestAnimationFrame(loop);if(!/fara-pregatire/.test(location.hash))setTimeout(prep,350);
 (async()=>{try{if(await store('readonly',o=>o.count('harta')))$('again').hidden=false}catch(_){}})();
 

@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%238fc1e3'/%3E%3Cpath d='M0 46h64v6a12 12 0 0 1-12 12H12A12 12 0 0 1 0 52z' fill='%233b3f46'/%3E%3Cpath d='M8 14l12-7 12 7z' fill='%235a3a2e'/%3E%3Cpath d='M10 14h20v32H10z' fill='%23e4d3ad'/%3E%3Cpath d='M13 18h5v5h-5zM22 18h5v5h-5zM13 27h5v5h-5zM22 27h5v5h-5zM13 36h5v5h-5zM22 36h5v5h-5z' fill='%2333506b'/%3E%3Cpath d='M22 50v-8q0-3 4-4l5-1 5-7q1-2 4-2h9q3 0 5 3l4 7q4 1 4 5v7z' fill='%23c4202a'/%3E%3Cpath d='M36 37l4-6h6v6zM49 31h2l4 6h-6z' fill='%23dcecf7'/%3E%3Ccircle cx='31' cy='51' r='5.5' fill='%2315181c'/%3E%3Ccircle cx='53' cy='51' r='5.5' fill='%2315181c'/%3E%3Ccircle cx='31' cy='51' r='2.3' fill='%23cfd5db'/%3E%3Ccircle cx='53' cy='51' r='2.3' fill='%23cfd5db'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/joc.css">
 </head>
-<body>
+<body class="gol">
 <div id="bar"><button id="opt">☰ Meniu</button><button id="carB">Schimbă mașina</button><button id="more" aria-label="Mai multe butoane">⋯</button><button id="cam">Cameră</button><button id="reset">Reparare</button><button id="hornb">Claxon</button></div>
 <div id="street" class="box">–</div>
 <canvas id="mini" width="380" height="380"></canvas>
@@ -100,7 +100,7 @@
 <div id="task" class="box" hidden><b></b><div><strong></strong><small></small></div></div><div id="cnt" aria-live="assertive"></div><div id="expl" class="box" hidden><b></b><p></p><button id="redo">Repetă manevra (M)</button><button id="explX">Închide</button></div>
 <div id="msg" class="box"><span></span><button>Reparare (R)</button></div>
 <div id="joy" class="idle"><i>▲</i><i>▼</i><i>◀</i><i>▶</i><b id="knob"></b></div><button id="hb" aria-label="Frână de mână">P</button><div id="sig"><button id="sL" aria-label="Semnalizare stânga">◀</button><button id="sR" aria-label="Semnalizare dreapta">▶</button></div><div id="fps" class="box" hidden></div>
-<div id="start"><div>
+<div id="poster"></div><div id="start"><div>
 <h1>Ozana Drive</h1><p>Prin Târgu Neamț, la volan</p>
 <div id="pick"><button id="pkL" aria-label="Mașina dinainte">‹</button><div><b id="pkN"></b><small id="pkS"></small></div><button id="pkR" aria-label="Mașina următoare">›</button></div>
 <button class="btn" id="goCity">Plimbare prin oraș</button>
@@ -108,7 +108,7 @@
 <button class="btn alt" id="goSchool">Școala de șoferi</button>
 <button class="btn alt" id="goGar">Garaj</button>
 <button class="btn alt" id="back" hidden>Înapoi la joc</button>
-<p id="err"></p>
+<p id="gata">Se pregătește orașul…</p><p id="err"></p>
 <details id="alta"><summary>Altă hartă, fațade, poligon</summary>
 <button class="btn alt" id="again" hidden>Continuare cu ultima hartă deschisă</button>
 <label class="btn alt">Deschidere fișier hartă (.osm)<input id="file" type="file" multiple hidden></label>

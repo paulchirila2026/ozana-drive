@@ -50,8 +50,8 @@ Pe telefon se conduce cu joystickul din dreapta jos.
 | `js/three.min.js` | biblioteca de grafică 3D |
 | `date/harta.js` | harta orașului |
 | `date/masina.js` | modelul mașinii sport |
-| `masini/trafic.js`, `masini/plin-*.js` | modelele mașinilor, simplificate |
-| `masini/trafic-nc.js` | mașinile cu licență necomercială; se poate șterge și jocul merge fără ele |
+| `masini/trafic-*.js`, `masini/plin-*.js` | modelele mașinilor, simplificate |
+| `masini/nc-*.js` | mașinile cu licență necomercială; se poate șterge și jocul merge fără ele |
 | `masini/oameni.js` | oamenii |
 | `date/auto.js` | texturile Daciei Logan |
 | `date/texturi.js` | texturile |
@@ -69,8 +69,8 @@ Punctele puse în editorul de hartă rămân doar în browserul în care au fost
   - [2010 Audi A5 Sportback](https://sketchfab.com/3d-models/2010-audi-a5-sportback-6cc9ad5e96454be29bcd9bac66aa5320), de [Res1n](https://sketchfab.com/Res1n)
   - „Car Concept”, © Darmstadt Graphics Group și Unity Fan, colecția Khronos glTF Sample Assets
 - „Volkswagen Golf MK4”, de Jay Hardy (Jay-Artist), CC0.
-- „Audi A8 2011”, de zenox3d, licența [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); fișierul modificat din acest proiect (`masini/plin-a8.js` și partea lui din `masini/trafic.js`) are aceeași licență.
-- Mașini **doar pentru folosire necomercială**, modificate, de [BloxBloger](https://sketchfab.com/BloxBloger), de pe Sketchfab, licența [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): Volkswagen Golf 8, Jetta, Taigo; Škoda Octavia 2 Combi, Octavia 3, Octavia nouă; Seat Toledo, Exeo, Alhambra; Audi SQ8 e-tron; Toyota Hiace; Tesla Model Y. Stau în `masini/trafic-nc.js` și în fișierele `plin-` cu numele lor.
+- „Audi A8 2011”, de zenox3d, licența [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); fișierul modificat din acest proiect (`masini/plin-a8.js` și `masini/trafic-a8.js`) are aceeași licență.
+- Mașini **doar pentru folosire necomercială**, modificate, de [BloxBloger](https://sketchfab.com/BloxBloger), de pe Sketchfab, licența [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): Volkswagen Golf 8, Jetta, Taigo; Škoda Octavia 2 Combi, Octavia 3, Octavia nouă; Seat Toledo, Exeo, Alhambra; Audi SQ8 e-tron; Toyota Hiace; Tesla Model Y. Stau în `masini/nc-*.js` și în fișierele `plin-` cu numele lor.
   - [2020 Volkswagen Golf GTI](https://sketchfab.com/3d-models/2020-volkswagen-golf-gti-fe01d18b69fc415284e4593dcd2855c6)
   - [2010 Volkswagen Jetta (A5)](https://sketchfab.com/3d-models/2010-volkswagen-jetta-a5-6565458e1e4c4b1a95be9c08d44df7ea)
   - [2022 Volkswagen Taigo R](https://sketchfab.com/3d-models/2022-volkswagen-taigo-r-889c0f12356f4779afac13aa265caf80)
