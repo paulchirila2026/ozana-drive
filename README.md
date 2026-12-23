@@ -22,7 +22,8 @@ Fără internet: **Code → Download ZIP**, dezarhivare, apoi dublu click pe `in
 - Accidente cu urmări: vin poliția, ambulanța și pompierii, apoi platforma ridică mașina.
 - Jurnal cu timpii de pornire, blocaje și cadre pe secundă, la Ajutor; în versiunea publică rămâne doar în browser.
 - Combustibil, cu alimentare la MOL, pană și roată de rezervă, vulcanizare.
-- Parcare cu plată pe Mihai Eminescu și Ștefan cel Mare; după 5 minute fără plată, roata se blochează.
+- Parcare cu plată pe Mihai Eminescu și Ștefan cel Mare; fără plată, roata se blochează. La fel pe locurile locatarilor, din spatele blocurilor.
+- Buget: amenzi, parcare, combustibil și reparații, cu bani din taxi, din cursă și din condus fără abateri. Prețurile sunt de joc.
 - Radar la ieșirile din oraș.
 - Elevi și microbuz școlar în jurul școlilor, târg lunea dimineața la Obor, căruțe și tractoare pe drumurile mici. Situațiile sunt inventate.
 - Cetatea Neamțului, după planul din OpenStreetMap: se poate intra cu mașina pe pod, în incintă și în curte. Înălțimile zidurilor sunt aproximative.
