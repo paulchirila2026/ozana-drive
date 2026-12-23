@@ -6,7 +6,7 @@
 <meta name="description" content="Joc 3D de condus prin Târgu Neamț, pe harta reală a orașului.">
 <title>Ozana Drive</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%238fc1e3'/%3E%3Cpath d='M0 46h64v6a12 12 0 0 1-12 12H12A12 12 0 0 1 0 52z' fill='%233b3f46'/%3E%3Cpath d='M8 14l12-7 12 7z' fill='%235a3a2e'/%3E%3Cpath d='M10 14h20v32H10z' fill='%23e4d3ad'/%3E%3Cpath d='M13 18h5v5h-5zM22 18h5v5h-5zM13 27h5v5h-5zM22 27h5v5h-5zM13 36h5v5h-5zM22 36h5v5h-5z' fill='%2333506b'/%3E%3Cpath d='M22 50v-8q0-3 4-4l5-1 5-7q1-2 4-2h9q3 0 5 3l4 7q4 1 4 5v7z' fill='%23c4202a'/%3E%3Cpath d='M36 37l4-6h6v6zM49 31h2l4 6h-6z' fill='%23dcecf7'/%3E%3Ccircle cx='31' cy='51' r='5.5' fill='%2315181c'/%3E%3Ccircle cx='53' cy='51' r='5.5' fill='%2315181c'/%3E%3Ccircle cx='31' cy='51' r='2.3' fill='%23cfd5db'/%3E%3Ccircle cx='53' cy='51' r='2.3' fill='%23cfd5db'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/joc.css?v=18a8677b">
+<link rel="stylesheet" href="css/joc.css?v=60512893">
 </head>
 <body class="gol">
 <div id="bar"><button id="opt">☰ Meniu</button><button id="carB">Schimbă mașina</button><button id="bani" title="Bugetul" hidden></button><button id="more" aria-label="Mai multe butoane">⋯</button><button id="cam">Cameră</button><button id="reset">Reparare</button><button id="hornb">Claxon</button></div>
@@ -98,7 +98,8 @@
 <aside id="obP" hidden><header><b id="obH"></b><button id="obCl" aria-label="Închide">✕</button></header>
 <div id="obF"><label>Rotire <output id="obAt"></output><input id="obA" type="range" min="0" max="360" step="1"></label><label>Mărime <output id="obSt"></output><input id="obS" type="range" min="0.5" max="2" step="0.05"></label><label>Text pe tăbliță<input id="obTx" maxlength="40" placeholder="gol: numele străzii de lângă"></label>
 <p class="edR"><button id="obDup">Încă unul (D)</button><button id="obX">Șterge</button></p><div class="edG"><label>Câte în rând<input id="obC" type="number" min="2" max="60" value="5"></label><label>Distanța, m<input id="obD" type="number" min="0.3" max="40" step="0.1"></label></div><p class="edR"><button id="obN">Pune rândul</button></p><p class="edR"><button id="obV">Vezi locul în joc</button></p><p class="edS">Se mută cu mouse-ul sau cu săgețile. Se rotește din cercul alb ori cu Q și E.</p></div>
-<div id="stF"><p class="edS" id="stI"></p><div class="edG"><label>Carosabil, m<input id="stW" type="number" min="2.5" max="30" step="0.1" placeholder="ca acum"></label><label>Trotuar, m<input id="stT" type="number" min="0" max="8" step="0.1" placeholder="ca acum"></label></div><label>Parcare pe margine<select id="stP"><option value="">ca acum</option><option value="fara">fără</option><option value="ambele">oblică, pe ambele părți</option></select></label><label>Suprafață<select id="stS"><option value="">ca acum</option><option value="asphalt">asfalt</option><option value="paving_stones">pavaj</option><option value="gravel">pietriș</option><option value="ground">pământ</option></select></label><p class="edR"><button id="stAll">Pe toată strada</button></p><p class="edS">Parcare doar pe o parte: „fără” aici, apoi locuri puse din Obiecte.</p></div>
+<div id="stF"><p class="edS" id="stI"></p><div class="edG"><label>Carosabil, m<input id="stW" type="number" min="2.5" max="30" step="0.1" placeholder="ca acum"></label><label>Trotuar, m<input id="stT" type="number" min="0" max="8" step="0.1" placeholder="ca acum"></label></div><label>Parcare pe margine<select id="stP"><option value="">ca acum</option><option value="fara">fără</option><option value="ambele">oblică, pe ambele părți</option></select></label><label>Suprafață<select id="stS"><option value="">ca acum</option><option value="asphalt">asfalt</option><option value="paving_stones">pavaj</option><option value="gravel">pietriș</option><option value="ground">pământ</option></select></label><label>Plata parcării pe margine<select id="stL"><option value="">ca acum</option><option value="da">cu plată</option><option value="nu">gratuită</option></select></label><p class="edR"><button id="stAll">Pe toată strada</button></p><p class="edS">Parcare doar pe o parte: „fără” aici, apoi locuri puse din Obiecte.</p></div>
+<div id="pkF"><label>Felul parcării<select id="pkT"><option value="">ca acum</option><option value="lib">gratuită</option><option value="str">cu plată</option><option value="rez">pentru locatari</option></select></label><p class="edS">La „cu plată”, fără plată se blochează roata. La „pentru locatari” se blochează oricum. Un singur loc rezervat se pune din Obiecte, la Parcări.</p></div>
 <div id="blF"><div class="edG"><label>Etaje cu tot cu parter<input id="blE" type="number" min="1" max="14"></label><label>Acoperiș<select id="blA"><option value="">ca acum</option><option>terasă</option><option>țiglă</option><option>tablă</option></select></label></div><label class="cul"><input id="blWk" type="checkbox"> Culoarea pereților <input id="blW" type="color"></label><label class="cul"><input id="blRk" type="checkbox"> Culoarea acoperișului <input id="blR" type="color"></label><label>Nume<input id="blN" maxlength="60"></label><label class="cul"><input id="blM" type="checkbox"> Magazine la parter</label></div>
 <p class="edR"><button id="hmReb">Aplică în oraș</button></p></aside>
 <aside id="edP" hidden>
@@ -138,12 +139,12 @@
 <details><summary>Autori și licențe</summary><p><small>Harta orașului: © contribuitorii <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, licența ODbL, 23 decembrie 2026.<br>Altitudinile: Copernicus DEM GLO-30, prelucrate. © DLR e.V. 2010–2014 și © Airbus Defence and Space GmbH 2014–2018, puse la dispoziție în cadrul COPERNICUS de Uniunea Europeană și ESA; toate drepturile rezervate.<br>Modele auto, modificate: „Dacia Logan Low Poly” de Dan (solidmodelsproject), „2011 Dacia Duster” de razor24, „dacia sandero stepway 2008” de GARAGISTA, „2010 Audi A5 Sportback” de Res1n, de pe Sketchfab, și „Car Concept” © Darmstadt Graphics Group și Unity Fan, Khronos glTF Sample Assets (CC BY 4.0). „Volkswagen Golf MK4” de Jay Hardy (CC0). „Audi A8 2011” de zenox3d (CC BY-SA 3.0). Golf 8, Jetta, Taigo, Octavia, Toledo, Exeo, Alhambra, SQ8 e-tron, Hiace și Tesla Model Y: modele de BloxBloger, de pe Sketchfab (CC BY-NC 4.0, doar pentru folosire necomercială). Oamenii: din modelul MakeHuman (CC0). Licența de bază: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</small></p></details>
 </div></div>
 
-<script src="date/masina.js?v=18a8677b"></script>
-<script src="date/harta.js?v=18a8677b"></script>
-<script src="date/relief.js?v=18a8677b"></script>
-<script src="date/texturi.js?v=18a8677b"></script>
-<script src="date/auto.js?v=18a8677b"></script>
-<script src="js/three.min.js?v=18a8677b"></script>
-<script src="js/joc.js?v=18a8677b"></script>
+<script src="date/masina.js?v=60512893"></script>
+<script src="date/harta.js?v=60512893"></script>
+<script src="date/relief.js?v=60512893"></script>
+<script src="date/texturi.js?v=60512893"></script>
+<script src="date/auto.js?v=60512893"></script>
+<script src="js/three.min.js?v=60512893"></script>
+<script src="js/joc.js?v=60512893"></script>
 </body>
 </html>
