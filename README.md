@@ -20,6 +20,7 @@ Fără internet: **Code → Download ZIP**, dezarhivare, apoi dublu click pe `in
 - „Ca la noi”: mașini pe trecere și pe trotuar, gropi, pubele răsturnate, lucrări, câini, șoferi grăbiți. Situațiile sunt inventate. La final apare un raport de drum.
 - Ambulanță și pompieri cu sirena pornită.
 - Accidente cu urmări: vin poliția, ambulanța și pompierii, apoi platforma ridică mașina.
+- Ambulanța care ajunge la spital scoate targa cu pacientul, îl duce înăuntru, apoi pleacă la stația de salvare.
 - Jurnal cu timpii de pornire, blocaje și cadre pe secundă, la Ajutor; în versiunea publică rămâne doar în browser.
 - Combustibil, cu alimentare la MOL, pană și roată de rezervă, vulcanizare.
 - Parcare cu plată pe Mihai Eminescu și Ștefan cel Mare; fără plată, roata se blochează. La fel pe locurile locatarilor, din spatele blocurilor.
