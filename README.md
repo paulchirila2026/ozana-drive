@@ -4,8 +4,9 @@ Joc 3D de condus, în browser, pe harta reală a orașului Târgu Neamț. Nu are
 
 ## Pornire
 
-- Pe calculator: dublu click pe `index.html`.
-- Pe internet: prin GitHub Pages (pașii sunt mai jos).
+**[Joacă aici](https://paulchirila2026.github.io/ozana-drive/)**, direct în browser, pe calculator sau pe telefon.
+
+Fără internet: **Code → Download ZIP**, dezarhivare, apoi dublu click pe `index.html`.
 
 ## Ce se poate face
 
@@ -38,14 +39,6 @@ Joc 3D de condus, în browser, pe harta reală a orașului Târgu Neamț. Nu are
 | Esc | meniu |
 
 Pe telefon se conduce cu joystickul din dreapta jos.
-
-## Urcarea pe GitHub
-
-1. Pe github.com se face un depozit nou, public, de exemplu `ozana-drive`.
-2. **Add file → Upload files**, apoi se trage tot conținutul acestui folder.
-3. **Commit changes**.
-4. **Settings → Pages**: la **Branch** se alege `main` și `/ (root)`, apoi **Save**.
-5. După câteva minute, jocul merge la `https://NUME.github.io/ozana-drive/`.
 
 ## Ce este în folder
 
