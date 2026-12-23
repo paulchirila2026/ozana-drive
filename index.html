@@ -6,7 +6,7 @@
 <meta name="description" content="Joc 3D de condus prin Târgu Neamț, pe harta reală a orașului.">
 <title>Ozana Drive</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%238fc1e3'/%3E%3Cpath d='M0 46h64v6a12 12 0 0 1-12 12H12A12 12 0 0 1 0 52z' fill='%233b3f46'/%3E%3Cpath d='M8 14l12-7 12 7z' fill='%235a3a2e'/%3E%3Cpath d='M10 14h20v32H10z' fill='%23e4d3ad'/%3E%3Cpath d='M13 18h5v5h-5zM22 18h5v5h-5zM13 27h5v5h-5zM22 27h5v5h-5zM13 36h5v5h-5zM22 36h5v5h-5z' fill='%2333506b'/%3E%3Cpath d='M22 50v-8q0-3 4-4l5-1 5-7q1-2 4-2h9q3 0 5 3l4 7q4 1 4 5v7z' fill='%23c4202a'/%3E%3Cpath d='M36 37l4-6h6v6zM49 31h2l4 6h-6z' fill='%23dcecf7'/%3E%3Ccircle cx='31' cy='51' r='5.5' fill='%2315181c'/%3E%3Ccircle cx='53' cy='51' r='5.5' fill='%2315181c'/%3E%3Ccircle cx='31' cy='51' r='2.3' fill='%23cfd5db'/%3E%3Ccircle cx='53' cy='51' r='2.3' fill='%23cfd5db'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/joc.css?v=2f55fa33">
+<link rel="stylesheet" href="css/joc.css?v=f44e3a43">
 </head>
 <body class="gol">
 <div id="bar"><button id="opt">☰ Meniu</button><button id="carB">Schimbă mașina</button><button id="bani" title="Bugetul" hidden></button><button id="more" aria-label="Mai multe butoane">⋯</button><button id="cam">Cameră</button><button id="reset">Reparare</button><button id="lumb">Lumini</button><button id="hazb">Avarii</button><button id="hornb">Claxon</button></div>
@@ -82,7 +82,7 @@
 <p id="info"></p></details>
 </section>
 <section data-p="ajutor" hidden><dl>
-<dt>W A S D / săgeți</dt><dd>condus</dd><dt>Shift</dt><dd>accelerație la maxim</dd><dt>Space</dt><dd>frână de mână</dd><dt>Q / E</dt><dd>semnalizare stânga / dreapta</dd><dt>Z</dt><dd>lumini; ținut apăsat, faza lungă. Seara se aprind singure</dd><dt>X</dt><dd>avarii</dd><dt>C</dt><dd>schimbă camera</dd><dt>V</dt><dd>viteză constantă; frâna o oprește</dd><dt>B</dt><dd>bord digital, cu ace sau simplu</dd><dt>N</dt><dd>ascunde denumirile</dd><dt>M</dt><dd>deschide și închide harta cu traseu; la școala de șoferi, repetarea manevrei</dd><dt>H</dt><dd>claxon</dd><dt>Mouse tras / rotiță</dt><dd>privit în jur / apropiere</dd><dt>F / G</dt><dd>butoanele care apar jos: plata parcării, alimentare, pană, platformă</dd><dt>R</dt><dd>reparare</dd><dt>T</dt><dd>la punctul de pornire</dd><dt>Esc</dt><dd>meniu și pauză</dd><dt>Pe telefon</dt><dd>joystickul din dreapta jos: în sus accelerează, în jos frânează, lateral virează; degetul tras în rest rotește camera</dd><dt>Marșarier</dt><dd>după oprire, frâna se eliberează și se apasă din nou</dd></dl>
+<dt>W A S D / săgeți</dt><dd>condus</dd><dt>Shift</dt><dd>accelerație la maxim</dd><dt>Space</dt><dd>frână de mână</dd><dt>Q / E</dt><dd>semnalizare stânga / dreapta</dd><dt>Z</dt><dd>faza lungă: o apăsare o aprinde, încă una o stinge</dd><dt>L</dt><dd>luminile; seara se aprind singure</dd><dt>X</dt><dd>avarii</dd><dt>C</dt><dd>schimbă camera</dd><dt>V</dt><dd>viteză constantă; frâna o oprește</dd><dt>B</dt><dd>bord digital, cu ace sau simplu</dd><dt>N</dt><dd>ascunde denumirile</dd><dt>M</dt><dd>deschide și închide harta cu traseu; la școala de șoferi, repetarea manevrei</dd><dt>H</dt><dd>claxon</dd><dt>Mouse tras / rotiță</dt><dd>privit în jur / apropiere</dd><dt>F / G</dt><dd>butoanele care apar jos: plata parcării, alimentare, pană, platformă</dd><dt>R</dt><dd>reparare</dd><dt>T</dt><dd>la punctul de pornire</dd><dt>Esc</dt><dd>meniu și pauză</dd><dt>Pe telefon</dt><dd>joystickul din dreapta jos: în sus accelerează, în jos frânează, lateral virează; degetul tras în rest rotește camera</dd><dt>Marșarier</dt><dd>după oprire, frâna se eliberează și se apasă din nou</dd></dl>
 <h3>Cum merge jocul pe acest calculator</h3><p id="diag"></p>
 <h3>Jurnal</h3><p class="hint" id="jrN">Timpii de pornire, blocajele, erorile și cadrele pe secundă. Ajută la găsirea problemelor.</p><div class="acts"><button id="jrC">Copiază jurnalul</button><button id="jrD">Descarcă jurnalul</button><button id="jrV">Arată jurnalul</button></div><pre id="jrT" hidden></pre>
 </section>
@@ -138,12 +138,12 @@
 <details><summary>Autori și licențe</summary><p><small>Harta orașului: © contribuitorii <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, licența ODbL, 23 decembrie 2026.<br>Altitudinile: Copernicus DEM GLO-30, prelucrate. © DLR e.V. 2010–2014 și © Airbus Defence and Space GmbH 2014–2018, puse la dispoziție în cadrul COPERNICUS de Uniunea Europeană și ESA; toate drepturile rezervate.<br>Modele auto, modificate: „Dacia Logan Low Poly” de Dan (solidmodelsproject), „2011 Dacia Duster” de razor24, „dacia sandero stepway 2008” de GARAGISTA, „2010 Audi A5 Sportback” de Res1n, de pe Sketchfab, și „Car Concept” © Darmstadt Graphics Group și Unity Fan, Khronos glTF Sample Assets (CC BY 4.0). „Volkswagen Golf MK4” de Jay Hardy (CC0). „Audi A8 2011” de zenox3d (CC BY-SA 3.0). Golf 8, Jetta, Taigo, Octavia, Toledo, Exeo, Alhambra, SQ8 e-tron, Hiace și Tesla Model Y: modele de BloxBloger, de pe Sketchfab (CC BY-NC 4.0, doar pentru folosire necomercială). Oamenii: din modelul MakeHuman (CC0). Licența de bază: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</small></p></details>
 </div></div>
 
-<script src="date/masina.js?v=2f55fa33"></script>
-<script src="date/harta.js?v=2f55fa33"></script>
-<script src="date/relief.js?v=2f55fa33"></script>
-<script src="date/texturi.js?v=2f55fa33"></script>
-<script src="date/auto.js?v=2f55fa33"></script>
-<script src="js/three.min.js?v=2f55fa33"></script>
-<script src="js/joc.js?v=2f55fa33"></script>
+<script src="date/masina.js?v=f44e3a43"></script>
+<script src="date/harta.js?v=f44e3a43"></script>
+<script src="date/relief.js?v=f44e3a43"></script>
+<script src="date/texturi.js?v=f44e3a43"></script>
+<script src="date/auto.js?v=f44e3a43"></script>
+<script src="js/three.min.js?v=f44e3a43"></script>
+<script src="js/joc.js?v=f44e3a43"></script>
 </body>
 </html>

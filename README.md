@@ -44,7 +44,8 @@ Fără internet: **Code → Download ZIP**, dezarhivare, apoi dublu click pe `in
 | Shift | accelerație la maxim |
 | Space | frână de mână |
 | Q / E | semnalizare stânga / dreapta |
-| Z | luminile; ținut apăsat, faza lungă (seara se aprind singure) |
+| Z | faza lungă: o apăsare o aprinde, încă una o stinge |
+| L | luminile (seara se aprind singure) |
 | X | avarii |
 | V | viteză constantă; frâna o oprește |
 | B | bord digital, cu ace sau doar viteza |
