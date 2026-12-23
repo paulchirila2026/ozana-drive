@@ -1,2 +1,96 @@
-# ozana-drive
-Targu Neamt City Drive 
+# Ozana Drive
+
+Joc 3D de condus, în browser, pe harta reală a orașului Târgu Neamț. Nu are nevoie de instalare.
+
+## Pornire
+
+- Pe calculator: dublu click pe `index.html`.
+- Pe internet: prin GitHub Pages (pașii sunt mai jos).
+
+## Ce se poate face
+
+- Plimbare prin oraș, cu trafic și pietoni.
+- Traseu pe hartă: se alege destinația și apare drumul pe asfalt.
+- Taxi: clienții urcă și coboară, cu timp, confort și bacșiș.
+- Garaj cu 20 de mașini: Dacia, Volkswagen, Škoda, Seat, Audi, Toyota Hiace și Tesla.
+- Cursa până la Cetate, cu trei adversari.
+- Școala de șoferi: penalizări, explicații la greșeli și repetarea manevrei.
+- Poliție pe străzi, pornită din meniu.
+- „Ca la noi”: mașini pe trecere și pe trotuar, gropi, pubele răsturnate, lucrări, câini, șoferi grăbiți. Situațiile sunt inventate. La final apare un raport de drum.
+- Ambulanță și pompieri cu sirena pornită.
+- Oameni cu treburile lor: stau de vorbă, mătură, cară cutii, plimbă câinele.
+- Zi, seară, noapte, ploaie și iarnă.
+- Stil realist sau distractiv.
+
+## Comenzi
+
+| Tastă | Rol |
+|---|---|
+| W A S D sau săgeți | condus |
+| Shift | accelerație la maxim |
+| Space | frână de mână |
+| Q / E | semnalizare stânga / dreapta |
+| M | harta cu traseul; la școala de șoferi, repetarea manevrei |
+| C | schimbarea camerei |
+| R | reparare |
+| T | mutare la punctul de pornire |
+| Esc | meniu |
+
+Pe telefon se conduce cu joystickul din dreapta jos.
+
+## Urcarea pe GitHub
+
+1. Pe github.com se face un depozit nou, public, de exemplu `ozana-drive`.
+2. **Add file → Upload files**, apoi se trage tot conținutul acestui folder.
+3. **Commit changes**.
+4. **Settings → Pages**: la **Branch** se alege `main` și `/ (root)`, apoi **Save**.
+5. După câteva minute, jocul merge la `https://NUME.github.io/ozana-drive/`.
+
+## Ce este în folder
+
+| Fișier | Conținut |
+|---|---|
+| `index.html` | pagina jocului |
+| `css/joc.css` | aspectul meniurilor |
+| `js/joc.js` | codul jocului |
+| `js/three.min.js` | biblioteca de grafică 3D |
+| `date/harta.js` | harta orașului |
+| `date/masina.js` | modelul mașinii sport |
+| `masini/trafic.js`, `masini/plin-*.js` | modelele mașinilor, simplificate |
+| `masini/trafic-nc.js` | mașinile cu licență necomercială; se poate șterge și jocul merge fără ele |
+| `masini/oameni.js` | oamenii |
+| `date/auto.js` | texturile Daciei Logan |
+| `date/texturi.js` | texturile |
+
+Punctele puse în editorul de hartă rămân doar în browserul în care au fost făcute.
+
+## Autori și licențe
+
+- Joc: Paul Chirilă, împreună cu Claude (Anthropic).
+- Harta: © contribuitorii [OpenStreetMap](https://www.openstreetmap.org/copyright), licența ODbL 1.0.
+- Mașini, toate modificate (simplificate, recolorate), sub licența [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/):
+  - [Dacia Logan Low Poly](https://sketchfab.com/3d-models/dacia-logan-low-poly-aedc2d2f43fb40639d17b77f3f5c8d47), de Dan ([solidmodelsproject](https://sketchfab.com/solidmodelsproject))
+  - [2011 Dacia (Renault) Duster](https://sketchfab.com/3d-models/2011-dacia-renault-duster-30bc2e09de66426bb67be72c95fa2476), de [razor24](https://sketchfab.com/razor24)
+  - [dacia sandero stepway 2008](https://sketchfab.com/3d-models/dacia-sandero-stepway-2008-486eb449d3b343a1ad86bdf3bfc9bcad), de [GARAGISTA](https://sketchfab.com/-garagista1753d1)
+  - [2010 Audi A5 Sportback](https://sketchfab.com/3d-models/2010-audi-a5-sportback-6cc9ad5e96454be29bcd9bac66aa5320), de [Res1n](https://sketchfab.com/Res1n)
+  - „Car Concept”, © Darmstadt Graphics Group și Unity Fan, colecția Khronos glTF Sample Assets
+- „Volkswagen Golf MK4”, de Jay Hardy (Jay-Artist), CC0.
+- „Audi A8 2011”, de zenox3d, licența [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); fișierul modificat din acest proiect (`masini/plin-a8.js` și partea lui din `masini/trafic.js`) are aceeași licență.
+- Mașini **doar pentru folosire necomercială**, modificate, de [BloxBloger](https://sketchfab.com/BloxBloger), de pe Sketchfab, licența [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): Volkswagen Golf 8, Jetta, Taigo; Škoda Octavia 2 Combi, Octavia 3, Octavia nouă; Seat Toledo, Exeo, Alhambra; Audi SQ8 e-tron; Toyota Hiace; Tesla Model Y. Stau în `masini/trafic-nc.js` și în fișierele `plin-` cu numele lor.
+  - [2020 Volkswagen Golf GTI](https://sketchfab.com/3d-models/2020-volkswagen-golf-gti-fe01d18b69fc415284e4593dcd2855c6)
+  - [2010 Volkswagen Jetta (A5)](https://sketchfab.com/3d-models/2010-volkswagen-jetta-a5-6565458e1e4c4b1a95be9c08d44df7ea)
+  - [2022 Volkswagen Taigo R](https://sketchfab.com/3d-models/2022-volkswagen-taigo-r-889c0f12356f4779afac13aa265caf80)
+  - [2009 Skoda Octavia Combi](https://sketchfab.com/3d-models/2009-skoda-octavia-combi-45b92af9f9e342d9b07ad436a4e722b1)
+  - [2014 Skoda Octavia](https://sketchfab.com/3d-models/2014-skoda-octavia-2569b00bd4424316a9c4b7965056213a)
+  - [2025 Skoda Octavia](https://sketchfab.com/3d-models/2025-skoda-octavia-da2c4ee71a5d417c9f3d48d1d4cc1661)
+  - [1999-2004 Seat Toledo (Mk2) (1M)](https://sketchfab.com/3d-models/1999-2004-seat-toledo-mk2-1m-9f0698a34c77456a8f7ec25bccc0b23e)
+  - [2009 Seat  Exeo  Sedan](https://sketchfab.com/3d-models/2009-seat-exeo-sedan-f0d20a3f0f8e428c8232b62e5c92b607)
+  - [2000-2010 Seat Alhambra (7M)](https://sketchfab.com/3d-models/2000-2010-seat-alhambra-7m-84760bbdd8394d00808821bbc3ee98a1)
+  - [2023 Audi SQ8 e tron](https://sketchfab.com/3d-models/2023-audi-sq8-e-tron-8428af67eb1a43cca3b576d241ee6a32)
+  - [1995 - 1998 Toyota Hiace (H1)](https://sketchfab.com/3d-models/1995-1998-toyota-hiace-h1-7c2e08fd1b364f05aef2928d0f285124)
+  - [2025 Tesla Model Y](https://sketchfab.com/3d-models/2025-tesla-model-y-619601e7800d418da5922c4fa7833f74)
+- Oamenii: din modelul de bază [MakeHuman](http://www.makehumancommunity.org/), CC0, îmbrăcați și animați pentru joc.
+- Autospeciala de pompieri și mașina clasică sunt desenate pentru joc.
+- Texturi: asfalt, pavaj și zid de piatră de la [Poly Haven](https://polyhaven.com) (CC0); restul sunt desenate pentru joc.
+- Numele și siglele mașinilor aparțin producătorilor lor. Proiectul nu are legătură cu ei.
+- Grafica 3D: [three.js](https://threejs.org) r128, licența MIT.
