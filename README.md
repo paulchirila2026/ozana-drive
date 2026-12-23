@@ -22,7 +22,11 @@ Fără internet: **Code → Download ZIP**, dezarhivare, apoi dublu click pe `in
 - Accidente cu urmări: vin poliția, ambulanța și pompierii, apoi platforma ridică mașina.
 - Ambulanța care ajunge la spital scoate targa cu pacientul, îl duce înăuntru, apoi pleacă la stația de salvare.
 - Jurnal cu timpii de pornire, blocaje și cadre pe secundă, la Ajutor; în versiunea publică rămâne doar în browser.
-- Combustibil, cu alimentare la MOL, pană și roată de rezervă, vulcanizare.
+- Combustibil: la MOL vine un angajat, deschide capacul și alimentează; la rezervorul gol, un șofer aduce o canistră. Electricele se încarcă la stațiile din parcări.
+- Poliția apare rar, uneori cu radar; polițistul coboară din mașină, vine la geam și scrie procesul-verbal.
+- Bord digital sau cu ace, cu martori, avarii și viteză constantă.
+- Ozana mică și limpede, prin care se poate trece cu mașina.
+- Combustibil: un plin ține 100–150 km; pană și roată de rezervă, vulcanizare.
 - Parcare cu plată pe Mihai Eminescu și Ștefan cel Mare; fără plată, roata se blochează. La fel pe locurile locatarilor, din spatele blocurilor.
 - Buget: amenzi, parcare, combustibil și reparații, cu bani din taxi, din cursă și din condus fără abateri. Prețurile sunt de joc.
 - Radar la ieșirile din oraș.
@@ -40,7 +44,10 @@ Fără internet: **Code → Download ZIP**, dezarhivare, apoi dublu click pe `in
 | Shift | accelerație la maxim |
 | Space | frână de mână |
 | Q / E | semnalizare stânga / dreapta |
-| M | harta cu traseul; la școala de șoferi, repetarea manevrei |
+| X | avarii |
+| Y | viteză constantă; frâna o oprește |
+| B | bord digital, cu ace sau doar viteza |
+| M | deschide și închide harta cu traseul; la școala de șoferi, repetarea manevrei |
 | C | schimbarea camerei |
 | F / G | acțiunile care apar jos: plată, alimentare, pană, platformă |
 | R | reparare |
@@ -65,7 +72,7 @@ Pe telefon se conduce cu joystickul din dreapta jos.
 | `date/auto.js` | texturile Daciei Logan |
 | `date/texturi.js` | texturile |
 
-Editorul de hartă (din meniu) pune cu mouse-ul bănci, coșuri, locuri de parcare, indicatoare, garduri, copaci și altele, și corectează străzi și clădiri. Modificările rămân în browserul în care au fost făcute; cu „Descarcă harta mea” se salvează într-un fișier care se poate încărca în alt browser.
+Editorul de hartă (din meniu) pune cu mouse-ul bănci, coșuri, locuri de parcare, parcări cu plată, de locatari, pentru dizabilități, mama și copilul, stații de încărcare, indicatoare, garduri, copaci și altele, și corectează străzi și clădiri. Modificările rămân în browserul în care au fost făcute; cu „Descarcă harta mea” se salvează într-un fișier care se poate încărca în alt browser.
 
 ## Autori și licențe
 

@@ -6,14 +6,14 @@
 <meta name="description" content="Joc 3D de condus prin Târgu Neamț, pe harta reală a orașului.">
 <title>Ozana Drive</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%238fc1e3'/%3E%3Cpath d='M0 46h64v6a12 12 0 0 1-12 12H12A12 12 0 0 1 0 52z' fill='%233b3f46'/%3E%3Cpath d='M8 14l12-7 12 7z' fill='%235a3a2e'/%3E%3Cpath d='M10 14h20v32H10z' fill='%23e4d3ad'/%3E%3Cpath d='M13 18h5v5h-5zM22 18h5v5h-5zM13 27h5v5h-5zM22 27h5v5h-5zM13 36h5v5h-5zM22 36h5v5h-5z' fill='%2333506b'/%3E%3Cpath d='M22 50v-8q0-3 4-4l5-1 5-7q1-2 4-2h9q3 0 5 3l4 7q4 1 4 5v7z' fill='%23c4202a'/%3E%3Cpath d='M36 37l4-6h6v6zM49 31h2l4 6h-6z' fill='%23dcecf7'/%3E%3Ccircle cx='31' cy='51' r='5.5' fill='%2315181c'/%3E%3Ccircle cx='53' cy='51' r='5.5' fill='%2315181c'/%3E%3Ccircle cx='31' cy='51' r='2.3' fill='%23cfd5db'/%3E%3Ccircle cx='53' cy='51' r='2.3' fill='%23cfd5db'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/joc.css?v=60512893">
+<link rel="stylesheet" href="css/joc.css?v=4e59b9dd">
 </head>
 <body class="gol">
-<div id="bar"><button id="opt">☰ Meniu</button><button id="carB">Schimbă mașina</button><button id="bani" title="Bugetul" hidden></button><button id="more" aria-label="Mai multe butoane">⋯</button><button id="cam">Cameră</button><button id="reset">Reparare</button><button id="hornb">Claxon</button></div>
+<div id="bar"><button id="opt">☰ Meniu</button><button id="carB">Schimbă mașina</button><button id="bani" title="Bugetul" hidden></button><button id="more" aria-label="Mai multe butoane">⋯</button><button id="cam">Cameră</button><button id="reset">Reparare</button><button id="hazb">Avarii</button><button id="hornb">Claxon</button></div>
 <div id="street" class="box">–</div>
 <canvas id="mini" width="380" height="380"></canvas><canvas id="ogl" width="384" height="112" hidden></canvas>
 <div id="credit">Date hartă © contribuitorii OpenStreetMap</div>
-<canvas id="dash" width="600" height="340"></canvas>
+<canvas id="dash" width="760" height="380"></canvas>
 <div id="exam" class="box" hidden><b>Penalizare: 0 din 21</b><small></small></div><div id="toasts"></div>
 <div id="ask" hidden><div class="box"><h2></h2><p></p><button id="askY"></button><button id="askN">Înapoi la joc</button></div></div>
 <div id="result" class="box" hidden><h2></h2><p></p><ul></ul><button id="redo2" hidden>Repetă manevra (M)</button><button id="again2">Probă nouă</button><button id="free">Continuare fără probă</button></div>
@@ -29,9 +29,9 @@
 <button data-m="cursa"><b>Cursă</b><small>Până la Cetate, cu 3 adversari</small></button>
 <button data-m="scoala"><b>Școala de șoferi</b><small>Ca la examen, cu penalizări</small></button>
 </div>
-<label class="ck sw"><span><b>Poliție pe străzi</b><small>Oprește la abateri. Nu apare la școala de șoferi.</small></span><input type="checkbox" id="polC"></label>
+<label class="ck sw"><span><b>Poliție pe străzi</b><small>O patrulă din când în când, uneori cu radar. Oprește la abateri grave. Nu apare la școala de șoferi.</small></span><input type="checkbox" id="polC"></label>
 <label class="ck sw"><span><b>Ca la noi</b><small>Mașini pe trecere și pe trotuar, gropi, pubele răsturnate, lucrări, câini, șoferi grăbiți. Situațiile sunt inventate.</small></span><input type="checkbox" id="noiC"></label>
-<label class="ck sw"><span><b>Bani, combustibil, pană și parcare cu plată</b><small>Se alimentează la MOL. Parcarea se plătește pe Mihai Eminescu și Ștefan cel Mare.</small></span><input type="checkbox" id="viuC"></label>
+<label class="ck sw"><span><b>Bani, combustibil, pană și parcare cu plată</b><small>Se alimentează la MOL, iar electricele la stațiile din parcări. Parcarea se plătește pe Mihai Eminescu și Ștefan cel Mare.</small></span><input type="checkbox" id="viuC"></label>
 <label class="ck sw"><span><b>Ambulanță și pompieri</b><small>Trec din când în când cu sirena pornită și cer loc.</small></span><input type="checkbox" id="salC"></label>
 <button id="rapB" class="alt" hidden>Raport de drum</button>
 <h3 id="baniT">Bani</h3><ul id="baniL"></ul><div class="acts"><button id="baniR">De la început, cu 1500 lei</button></div>
@@ -47,11 +47,10 @@
 <p class="hint">Pe ud mașina frânează mai greu, iar pe zăpadă alunecă. Farurile se aprind singure.</p>
 </section>
 <section data-p="masina" hidden>
-<p class="hint" id="carD"></p>
-<div class="cards two" id="carL"></div>
-<h3>Culoare</h3><div id="sw"></div>
-<h3>Roți</h3><div class="seg" id="janteS"><button data-v="spite">Jante cu spițe</button><button data-v="capac">Capace</button></div>
-<label class="tx"><h3>Număr de înmatriculare</h3><input id="plateT" maxlength="10" placeholder="NT 00 TGN" autocomplete="off" spellcheck="false"></label>
+<div id="garS"><button id="gsL" aria-label="Mașina dinainte">‹</button><div id="garN"><b></b><p id="carD"></p></div><button id="gsR" aria-label="Mașina următoare">›</button></div>
+<div id="garJ"><div class="cards two" id="carL"></div>
+<div id="garO"><div><h3>Culoare</h3><div id="sw"></div></div><div><h3>Roți</h3><div class="seg" id="janteS"><button data-v="spite">Jante cu spițe</button><button data-v="capac">Capace</button></div></div>
+<label class="tx"><h3>Număr de înmatriculare</h3><input id="plateT" maxlength="10" placeholder="NT 00 TGN" autocomplete="off" spellcheck="false"></label></div></div>
 </section>
 <section data-p="setari" hidden>
 <h3>Imagine</h3><div class="seg" id="gp"><button data-g="eco">Economic</button><button data-g="echil">Echilibrat</button><button data-g="calit">Calitate</button></div>
@@ -66,7 +65,7 @@
 <label class="ck sw"><span>Harta mică</span><input type="checkbox" data-o="mini"></label>
 <label class="ck sw"><span>Numele străzii</span><input type="checkbox" data-o="street"></label>
 <label class="ck sw"><span>Denumiri deasupra clădirilor (N)</span><input type="checkbox" data-o="labels"></label>
-<label class="ck sw"><span>Bord cu ace<small>În locul vitezei simple</small></span><input type="checkbox" data-o="dash"></label>
+<h3>Bordul (tasta B)</h3><div class="seg" id="bordS"><button data-v="dig">Digital</button><button data-v="ace">Cu ace</button><button data-v="sim">Doar viteza</button></div>
 <label class="ck sw"><span>Explicații la greșeli, la școală</span><input type="checkbox" data-o="expl"></label>
 <h3>Harta orașului</h3><div class="row"><button id="edOpen" class="alt">Editor de hartă</button><button id="newMap" class="alt">Alt fișier de hartă sau fațade</button></div>
 <details class="adv"><summary>Avansat</summary>
@@ -83,7 +82,7 @@
 <p id="info"></p></details>
 </section>
 <section data-p="ajutor" hidden><dl>
-<dt>W A S D / săgeți</dt><dd>condus</dd><dt>Shift</dt><dd>accelerație la maxim</dd><dt>Space</dt><dd>frână de mână</dd><dt>Q / E</dt><dd>semnalizare stânga / dreapta</dd><dt>H</dt><dd>claxon</dd><dt>C</dt><dd>schimbă camera</dd><dt>Mouse tras / rotiță</dt><dd>privit în jur / apropiere</dd><dt>F / G</dt><dd>butoanele care apar jos: plata parcării, alimentare, pană, platformă</dd><dt>R</dt><dd>reparare</dd><dt>T</dt><dd>la punctul de pornire</dd><dt>M</dt><dd>harta cu traseu; la școala de șoferi, repetarea manevrei</dd><dt>N</dt><dd>ascunde denumirile</dd><dt>Esc</dt><dd>meniu și pauză</dd><dt>Pe telefon</dt><dd>joystickul din dreapta jos: în sus accelerează, în jos frânează, lateral virează; degetul tras în rest rotește camera</dd><dt>Marșarier</dt><dd>după oprire, frâna se eliberează și se apasă din nou</dd></dl>
+<dt>W A S D / săgeți</dt><dd>condus</dd><dt>Shift</dt><dd>accelerație la maxim</dd><dt>Space</dt><dd>frână de mână</dd><dt>Q / E</dt><dd>semnalizare stânga / dreapta</dd><dt>X</dt><dd>avarii</dd><dt>Y</dt><dd>viteză constantă; frâna o oprește</dd><dt>B</dt><dd>bord digital, cu ace sau simplu</dd><dt>H</dt><dd>claxon</dd><dt>C</dt><dd>schimbă camera</dd><dt>Mouse tras / rotiță</dt><dd>privit în jur / apropiere</dd><dt>F / G</dt><dd>butoanele care apar jos: plata parcării, alimentare, pană, platformă</dd><dt>R</dt><dd>reparare</dd><dt>T</dt><dd>la punctul de pornire</dd><dt>M</dt><dd>deschide și închide harta cu traseu; la școala de șoferi, repetarea manevrei</dd><dt>N</dt><dd>ascunde denumirile</dd><dt>Esc</dt><dd>meniu și pauză</dd><dt>Pe telefon</dt><dd>joystickul din dreapta jos: în sus accelerează, în jos frânează, lateral virează; degetul tras în rest rotește camera</dd><dt>Marșarier</dt><dd>după oprire, frâna se eliberează și se apasă din nou</dd></dl>
 <h3>Cum merge jocul pe acest calculator</h3><p id="diag"></p>
 <h3>Jurnal</h3><p class="hint" id="jrN">Timpii de pornire, blocajele, erorile și cadrele pe secundă. Ajută la găsirea problemelor.</p><div class="acts"><button id="jrC">Copiază jurnalul</button><button id="jrD">Descarcă jurnalul</button><button id="jrV">Arată jurnalul</button></div><pre id="jrT" hidden></pre>
 </section>
@@ -139,12 +138,12 @@
 <details><summary>Autori și licențe</summary><p><small>Harta orașului: © contribuitorii <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, licența ODbL, 23 decembrie 2026.<br>Altitudinile: Copernicus DEM GLO-30, prelucrate. © DLR e.V. 2010–2014 și © Airbus Defence and Space GmbH 2014–2018, puse la dispoziție în cadrul COPERNICUS de Uniunea Europeană și ESA; toate drepturile rezervate.<br>Modele auto, modificate: „Dacia Logan Low Poly” de Dan (solidmodelsproject), „2011 Dacia Duster” de razor24, „dacia sandero stepway 2008” de GARAGISTA, „2010 Audi A5 Sportback” de Res1n, de pe Sketchfab, și „Car Concept” © Darmstadt Graphics Group și Unity Fan, Khronos glTF Sample Assets (CC BY 4.0). „Volkswagen Golf MK4” de Jay Hardy (CC0). „Audi A8 2011” de zenox3d (CC BY-SA 3.0). Golf 8, Jetta, Taigo, Octavia, Toledo, Exeo, Alhambra, SQ8 e-tron, Hiace și Tesla Model Y: modele de BloxBloger, de pe Sketchfab (CC BY-NC 4.0, doar pentru folosire necomercială). Oamenii: din modelul MakeHuman (CC0). Licența de bază: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</small></p></details>
 </div></div>
 
-<script src="date/masina.js?v=60512893"></script>
-<script src="date/harta.js?v=60512893"></script>
-<script src="date/relief.js?v=60512893"></script>
-<script src="date/texturi.js?v=60512893"></script>
-<script src="date/auto.js?v=60512893"></script>
-<script src="js/three.min.js?v=60512893"></script>
-<script src="js/joc.js?v=60512893"></script>
+<script src="date/masina.js?v=4e59b9dd"></script>
+<script src="date/harta.js?v=4e59b9dd"></script>
+<script src="date/relief.js?v=4e59b9dd"></script>
+<script src="date/texturi.js?v=4e59b9dd"></script>
+<script src="date/auto.js?v=4e59b9dd"></script>
+<script src="js/three.min.js?v=4e59b9dd"></script>
+<script src="js/joc.js?v=4e59b9dd"></script>
 </body>
 </html>
