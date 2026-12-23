@@ -1098,8 +1098,9 @@ function drawRoads(data,L){
   if(round)return;
   if(!one&&(c>=3||parseInt(t.lanes)>=2)&&W>=5.6){if(lanes>=4||park)for(const o of[-.13,.13])line(o,0,3,3,.12);else line(0,2,9,4,.13)}
   if(park){ // locuri la 45 de grade, cu mașinile intrate cu fața
-   for(const sd of[1,-1]){const P=mkPath(offsetPts(sd>0?g:g.slice().reverse(),dw/2)),step=4.15;let last=-9;
-    for(let u=9;u<P.len-9;u+=step){const a=pos(P,u),rx=-a.dz,rz=a.dx,k=park/Math.SQRT2*Math.SQRT2,b={x:a.x+(rx+a.dx)*park*.97,z:a.z+(rz+a.dz)*park*.97},m={x:a.x+(rx+a.dx)*park*.5+a.dx*step/2,z:a.z+(rz+a.dz)*park*.5+a.dz*step/2};
+   for(const sd of[1,-1]){const P=mkPath(offsetPts(sd>0?g:g.slice().reverse(),dw/2)),step=4.15;let last=-9;const fara=w.r.emi&&P.pts[P.pts.length>>1].z<ll(47.2047,26.359).z&&(sd>0?1:-1)*(g[0].z-g[g.length-1].z)>0; // spre spital, partea dreaptă are două benzi, fără parcare
+    if(fara)line(sd*(dw/2+.35),4,9,4,.13);
+    for(let u=9;u<P.len-9&&!fara;u+=step){const a=pos(P,u),rx=-a.dz,rz=a.dx,k=park/Math.SQRT2*Math.SQRT2,b={x:a.x+(rx+a.dx)*park*.97,z:a.z+(rz+a.dz)*park*.97},m={x:a.x+(rx+a.dx)*park*.5+a.dx*step/2,z:a.z+(rz+a.dz)*park*.5+a.dz*step/2};
      const near=data.cross.some(k=>Math.hypot(k.x-m.x,k.z-m.z)<dw/2+park*.6+2.2&&Math.abs((k.x-m.x)*a.dx+(k.z-m.z)*a.dz)<5.5)||paved(a,id)||paved(b,id)||paved(m,id)||paved({x:m.x+a.dx*4,z:m.z+a.dz*4},id)||paved({x:m.x-a.dx*4,z:m.z-a.dz*4},id);if(near)continue;
      ribbon(L.marks,[a,b],.11,0,white);if(rnd(m.x,m.z)>.2&&parked.length<900)parked.push(Object.assign(newVeh(m.x,m.z,Math.atan2(a.dx+rx,a.dz+rz),undefined),{on:0}))}
     // copaci și garduri vii pe marginea trotuarului
