@@ -18,6 +18,7 @@ Joc 3D de condus, în browser, pe harta reală a orașului Târgu Neamț. Nu are
 - Poliție pe străzi, pornită din meniu.
 - „Ca la noi”: mașini pe trecere și pe trotuar, gropi, pubele răsturnate, lucrări, câini, șoferi grăbiți. Situațiile sunt inventate. La final apare un raport de drum.
 - Ambulanță și pompieri cu sirena pornită.
+- Cetatea Neamțului, după planul din OpenStreetMap: se poate intra cu mașina pe pod, în incintă și în curte. Înălțimile zidurilor sunt aproximative.
 - Oameni cu treburile lor: stau de vorbă, mătură, cară cutii, plimbă câinele.
 - Zi, seară, noapte, ploaie și iarnă.
 - Stil realist sau distractiv.

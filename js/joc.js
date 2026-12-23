@@ -799,11 +799,11 @@ function setupHill(){
  HILL=FORT=null;decks=[];if(!GEO)return;const m=ll(47.21265,26.3427);if(Math.hypot(m.x,m.z)>5000)return;
  const p=RIDGE.map(q=>({x:m.x+(q[0]-968)*1.2195,z:m.z+(q[1]-322)*1.2195})),xs=p.map(q=>q.x),zs=p.map(q=>q.z);HILL={p,x0:Math.min(...xs),x1:Math.max(...xs),z0:Math.min(...zs),z1:Math.max(...zs)};
  const f=ll(47.21417,26.34332);f.y=hillAt(f.x,f.z)+2;
- // podul pornește spre partea unde dealul ajunge la aceeași înălțime cu cetatea
- let best=1e9;f.b=.75;for(let b=-.3;b<2.6;b+=.1){const e=Math.abs(hillAt(f.x+Math.sin(b)*104,f.z-Math.cos(b)*104)-f.y)+Math.abs(b-.75)*3;if(e<best){best=e;f.b=b}}
- f.a=.75-f.b;FORT=f;const ca=Math.cos(f.a),sa=Math.sin(f.a),L=(u,v)=>({x:f.x+u*ca+v*sa,z:f.z-u*sa+v*ca}),q=19,g=[];
- for(let i=0;i<=24;i++){const u=i/24,p0=L(q-1,-1.4),p1=L(q+34,-3),p2=L(q+66,-30),p3=L(q+52,-79),v=1-u,X=k=>v*v*v*p0[k]+3*v*v*u*p1[k]+3*v*u*u*p2[k]+u*u*u*p3[k];g.push({x:X('x'),z:X('z')})}
- const e=g[24],y1=H(e.x,e.z)+.05;g.forEach((p,i)=>p.y=f.y+.05+(y1-f.y-.05)*smooth(i/24));f.gate=e;f.g=g;decks.push({g,w:5});
+ // podul adevărat, după hartă, împărțit în 24 de bucăți egale; la capăt se continuă spre drum
+ FORT=f;f.a=0;f.b=.62;const Q=mkPath(CET.pod.map(p=>cP(...p))),g=[];for(let i=0;i<=24;i++)g.push(pos(Q,Q.len*i/24));
+ for(let k=0;k<2;k++)for(let i=1;i<24;i++){g[i].x=g[i].x*.5+(g[i-1].x+g[i+1].x)*.25;g[i].z=g[i].z*.5+(g[i-1].z+g[i+1].z)*.25}
+ g.forEach((p,i)=>{const a=g[Math.max(0,i-1)],b=g[Math.min(24,i+1)],l=Math.hypot(b.x-a.x,b.z-a.z);p.nx=-(b.z-a.z)/l;p.nz=(b.x-a.x)/l});
+ const e=g[24],y1=H(e.x,e.z)+.05;g.forEach((p,i)=>p.y=f.y+.05+(y1-f.y-.05)*smooth((i-3)/21));f.gate=e;f.g=g;decks.push({g,w:4.5});
 }
 function hillAt(x,z){
  const h=HILL;if(!h||x<h.x0||x>h.x1||z<h.z0||z>h.z1)return 0;const q={x,z};if(!inside(q,h.p))return 0;
@@ -812,9 +812,7 @@ function hillAt(x,z){
 }
 function H(x,z){
  let h=hillAt(x,z);
- if(FORT){const dx=x-FORT.x,dz=z-FORT.z,r=Math.hypot(dx,dz);if(r<110){const t=smooth((104-r)/46);h=h*(1-t)+FORT.y*t;
-   // șanțul din fața podului
-   const b=Math.atan2(dx,-dz),k=smooth((1.5-Math.abs(b-FORT.b))/.5);if(r>38&&r<92)h-=9*k*Math.sin((r-38)/54*Math.PI)}}
+ if(FORT)h=cetH(x,z,h);
  const ox=Math.max(BND.x0-x,x-BND.x1,0),oz=Math.max(BND.z0-z,z-BND.z1,0),o=Math.hypot(ox,oz);
  if(o>420){const a=Math.atan2(x-(BND.x0+BND.x1)/2,-(z-(BND.z0+BND.z1)/2)),no=.5+.5*Math.cos(a+.3),w=.62+.22*Math.sin(a*3+1)+.13*Math.sin(a*7+o/600)+.09*Math.sin(a*17+o/300);h=Math.max(h,Math.pow(smooth((o-420)/2300),1.15)*(80+290*no)*w)}
  return h;
@@ -831,6 +829,7 @@ function terrain(X,woods){
  const P=[],c=[],U=[],ix=[],W=xs.length,g0=C('#f2efe2'),g1=C('#6d7c54'),g2=C('#93a488');
  for(const z of zs)for(const x of xs){const h=H(x,z);let y=h-.06;const p={x,z};
   if(h>.05){const r=roadAt(p);if(r&&r.d<11)y=Math.min(G(x,z),H(r.q.x,r.q.z)+Math.max(0,r.d-7)*.5)-.4;else if(HILL&&x>HILL.x0&&x<HILL.x1&&z>HILL.z0&&z<HILL.z1);else y-=.12}
+  if(FORT){const q=Math.hypot(x-FORT.x-10,z-FORT.z+25);y-=q<117?16:q<133?1.4:0}
   P.push(x,y,z);U.push(x/6,z/6);const out=x<BND.x0-300||x>BND.x1+300||z<BND.z0-300||z>BND.z1+300,k=out&&h>12?g2:(HILL&&h>1.5)||woods.some(w=>x>w.x0&&x<w.x1&&z>w.z0&&z<w.z1&&inside(p,w.r))?g1:g0,n=.93+rnd(x,z)*.12;c.push(k.r*n,k.g*n,k.b*n)}
  for(let j=0;j<zs.length-1;j++)for(let i=0;i<W-1;i++){const a=j*W+i;ix.push(a,a+W,a+1,a+1,a+W,a+W+1)}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(ix);g.computeVertexNormals();
@@ -838,6 +837,10 @@ function terrain(X,woods){
  const A=g.attributes,S=48;for(let j=0;j<zs.length-1;j+=S)for(let i=0;i<W-1;i+=S){const q=new THREE.BufferGeometry(),I=[],box=new THREE.Box3(),v=new THREE.Vector3();for(const k in A)q.setAttribute(k,A[k]);
   for(let b=j;b<Math.min(j+S,zs.length-1);b++)for(let a=i;a<Math.min(i+S,W-1);a++){const e=(b*W+a)*6-b*6;for(let n=0;n<6;n++){const id=ix[e+n];I.push(id);box.expandByPoint(v.fromBufferAttribute(A.position,id))}}
   q.setIndex(I);q.boundingSphere=box.getBoundingSphere(new THREE.Sphere());const c=new THREE.Mesh(q,m.material);c.receiveShadow=true;c.renderOrder=-20;scene.add(c)}
+ // în jurul cetății terenul e desenat des, ca șanțul și malul să se vadă bine
+ if(FORT){const cx=FORT.x+10,cz=FORT.z-25,Rn=[],P=[],c=[],U=[],I=[],N=120;for(let r=0;r<=132;r+=r<24?6:r<92?1.7:3)Rn.push(r);Rn.push(138);const M=Rn.length,k1=C('#8d9a68'),k2=C('#a3946f');
+  for(let i=0;i<M;i++)for(let j=0;j<=N;j++){const a=j/N*6.28319,x=cx+Math.sin(a)*Rn[i],z=cz+Math.cos(a)*Rn[i],p={x,z},h=H(x,z);let y=h-.06;const r=roadAt(p);if(r&&r.d<11)y=Math.min(G(x,z),H(r.q.x,r.q.z)+Math.max(0,r.d-7)*.5)-.4;if(i===M-1)y-=3;if(Rn[i]<62){const q=cetD(x,z);if(q>-2.4&&q<3.4)y-=3.6*(1-sat(q/3.4))}const q=Math.hypot(H(x+1.5,z)-h,H(x,z+1.5)-h),k=k1.clone().lerp(k2,sat(q*.9)).multiplyScalar(.9+rnd(x,z)*.2);P.push(x,y,z);U.push(x/6,z/6);c.push(k.r,k.g,k.b);if(i&&j){const e=i*(N+1)+j;I.push(e-N-2,e-1,e-N-1,e-N-1,e-1,e)}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();m.material.side=THREE.DoubleSide;const q=new THREE.Mesh(g,m.material);q.receiveShadow=true;q.renderOrder=-19.5;scene.add(q);reg(q,2600)}
 }
 /* ---------- forme ajutătoare ---------- */
 /* trunchi cu n fețe: r0 jos, r1 sus */
@@ -858,30 +861,89 @@ function gable(b,cx,cz,hx,hz,a,y,rh,col,wall,wb){
  for(const k of[1,-1])b.quad(P(k*(hx+o),-hz-o,y-.15),P(k*(hx+o),hz+o,y-.15),P(0,hz+o,y+rh),P(0,-hz-o,y+rh),col,0,0,hz,2);
  for(const k of[1,-1])(wb||b).tri(P(-hx,k*hz,y),P(hx,k*hz,y),P(0,k*hz,y+rh-.1),wall||col,[0,0,1,0,.5,1]);
 }
-/* ================= CETATEA NEAMȚULUI (machetă simplificată) ================= */
+/* ================= CETATEA NEAMȚULUI =================
+   Planul (ziduri, turnuri, bastioane, curte, fântână, pod) este cel din OpenStreetMap, în metri față de punctul FORT: x spre est, y spre nord.
+   Înălțimile sunt aproximative. */
+const CET={
+ contur:[[11.5,-14.8],[17,-4.1],[23.5,13.5],[26,25.9],[37.2,24.1],[39.5,26.2],[41.2,28.9],[41.2,31.1],[39.3,33.5],[37.8,34.4],[38.7,40],[39,43.7],[38.9,48],[41.7,49.6],[42.7,52.1],[42.4,55.2],[40.5,57.3],[38.3,58.8],[36.1,59.1],[33.3,58.3],[32.1,56.6],[20.3,57.8],[18.8,60.4],[15.5,62.5],[13,62.5],[10.1,61.1],[9.1,59.5],[-3.2,61.7],[-4.2,63.1],[-4.9,64.3],[-8.1,65.2],[-11.6,64.3],[-14.8,61.8],[-15.7,57.9],[-14.4,53.8],[-11.9,51],[-10.1,50],[-12.1,40.9],[-14,32.5],[-17,15.9],[-20,8.5],[-23.1,.8],[-18.1,-1.2],[-15.9,.6],[7.6,-15.5]],
+ pod:[[29.9,40.6],[33.5,40.8],[38.7,40],[46.6,40.5],[52.2,43.1],[54.8,45.2],[56.6,47.8],[57.6,49.6],[58.2,52.8],[58.3,55.6],[57.5,59.6],[56.5,63.4],[50.1,76.1],[42.3,87.8],[25.6,104.1]],
+ iarba:[[[-6.8,11.5],[-2,10.2],[-.2,16.5]],[[.5,7.4],[4.6,5.5],[6.9,14.7],[2.6,16.4]],[[-3.5,21.3],[.4,22],[.4,19.5],[-4.5,17.1]],[[5.4,30.6],[2.9,19],[8.5,16.8],[11.6,29.4]],[[-2.7,29.8],[2.2,28.5],[2.5,30.8],[-2.3,31.6]],
+  [[-9.4,46.5],[-10.6,41.8],[3.9,40.6],[4,45.8],[-6.6,47.1]],[[-6.3,50.5],[12.8,48.4],[18.5,48],[19.4,54.6],[18.7,57.5],[15.6,60.2],[13.6,60.4],[11.9,59.2],[9.1,57.6],[-4.6,60.5],[-7.3,63.2],[-10.9,62.7],[-13.3,60.2],[-13.9,58.6],[-13.1,55.4],[-10.9,53.3],[-8.6,52.7]],[[23.2,54.4],[22.8,47.2],[36.5,45],[36.1,50.4],[38.8,55.4],[35.7,55.5],[33.5,53.8]],[[8.5,45.1],[7.7,40.2],[24.1,38.0],[24.6,39.5],[26.8,40.6],[26.7,42.4],[23.4,43.6]]],
+ poteci:[[[13.7,31.2],[9.6,15.5],[5.7,2.9],[-1.7,5.7],[-9.2,8.8],[-8.1,13.8],[-5.8,23.4],[-4.6,28.5],[-3.3,33.3],[4.5,32.2],[13.7,31.2]],[[-1.7,5.7],[1.2,18.3],[2.6,24.1],[4.5,32.2]],[[1.2,18.3],[-8.1,13.8]],[[1.2,18.3],[9.6,15.5]],[[4.5,32.2],[5.3,35.5],[5.9,39],[6.4,47.2]],[[-4.8,48.6],[6.4,47.2],[20.8,45.4],[29.9,44.3],[29.9,41],[29.7,30.8]],[[20.8,45.4],[21.6,54.7]]]};
+const cP=(x,y)=>({x:FORT.x+x,z:FORT.z-y});
+/* distanța până la conturul cetății; negativă înăuntru */
+function cetD(x,z){const F=FORT;if(!F.c){F.c=CET.contur.map(p=>cP(...p))}if(x<F.x-24||x>F.x+44||z<F.z-67||z>F.z+17){}const q={x,z};let d=1e9;for(let i=0;i<F.c.length;i++){const c=closest(q,F.c[i],F.c[(i+1)%F.c.length]);d=Math.min(d,Math.hypot(c.x-x,c.z-z))}return inside(q,F.c)?-d:d}
+/* pământul din jur: platou sub ziduri, șanț adânc spre pod (nord-est), pantă în rest; F.sh = șanțul */
+function cetH(x,z,h){const F=FORT,cx=x-F.x-10,cz=z-F.z+25,r=Math.hypot(cx,cz);if(r>156)return h;const d=cetD(x,z),b=Math.atan2(cx,-cz),sec=smooth((1.75-Math.abs(b-.62))/.55); // sectorul dinspre pod
+ const t=smooth((156-r)/82);h=h*(1-t)+F.y*t;if(d<=-1)return F.y;
+ const e=Math.max(0,d+1),fall=smooth(e/3.2)*10.5*sec*(1-smooth((e-17)/34)),rest=smooth(e/6)*4.2*(1-sec)*(1-smooth((e-26)/30));return h-fall-rest}
 function fortress(S,R,wood){
- if(!FORT)return;const F=FORT,y=F.y,A=F.a,ca=Math.cos(A),sa=Math.sin(A),L=(u,v)=>({x:F.x+u*ca+v*sa,z:F.z-u*sa+v*ca}),st=C('#c9bfa9'),st2=C('#b8ad97'),dk=C('#5b4636'),D=y-16;
- const wall=(u0,v0,u1,v1,t,h,cap)=>{const a=L(u0,v0),b=L(u1,v1),l=Math.hypot(b.x-a.x,b.z-a.z),an=Math.atan2(b.x-a.x,b.z-a.z),r=rbox(S,(a.x+b.x)/2,(a.z+b.z)/2,t/2,l/2,an,D,y+h,rnd(u0+3,v1)>.5?st:st2,5);addBuilding(r);if(cap)gable(wood,(a.x+b.x)/2,(a.z+b.z)/2,t/2+.3,l/2,an,y+h+.1,1.3,dk,dk)};
- const q=19;
- // incinta veche: patru ziduri cu turnuri la colțuri; poarta e pe latura de est
- wall(-q,-q,q,-q,3,13,1);wall(-q,q,q,q,3,13,1);wall(-q,-q,-q,q,3,14,1);wall(q,-q,q,-4,3,12.5,1);wall(q,1.2,q,q,3,12.5,1);
- {const a=L(q,-1.4);rbox(S,a.x,a.z,1.5,2.7,A,y+4.6,y+12.5,st,5)}
- for(const[u,v,h]of[[-q,-q,17],[q,-q,16],[q,q,16],[-q,q,18]]){const p=L(u,v);addBuilding(rbox(S,p.x,p.z,4.1,4.1,A,D,y+h,st2,5));prism(wood,p.x,p.z,4,A+Math.PI/4,y+h,y+h+4.6,6.6,.05,dk);}
- // clădirile din curte, cu acoperiș de șindrilă
- for(const[u,v,hu,hv,h]of[[-13.6,0,3.6,12.5,7.5],[0,-14,10,3.2,7],[2,14.2,11,3,6.5]]){const p=L(u,v),lg=hv>hu,an=lg?A:A+Math.PI/2;addBuilding(rbox(S,p.x,p.z,lg?hu:hv,lg?hv:hu,an,y-2,y+h,C('#d8cfbb'),5));gable(wood,p.x,p.z,lg?hu:hv,lg?hv:hu,an,y+h,3.4,dk,C('#d8cfbb'),S)}
- // incinta exterioară, spre nord-est, cu bastioane rotunde
- const O=[[-q,-q-13],[4,-q-14],[q+13,-q-7],[q+15,-9]],O2=[[q+15,3.5],[q+13,q+5]];
- for(const K of[O,O2])for(let i=0;i<K.length-1;i++)wall(...K[i],...K[i+1],2.4,7.5);wall(-q,-q-13,-q,-q-3,2.4,7.5);wall(q+13,q+5,q+3,q+2,2.4,7.5);
- for(const[u,v]of[O[0],O[1],O[2],O2[1]]){const p=L(u,v);prism(S,p.x,p.z,18,0,D,y+9.5,5.2,4.9,st,true,5);addPole({x:p.x,z:p.z,r:5})}
- // podul lung, curbat, pe piloni înalți de piatră
- const g=F.g;
- for(let i=0;i<24;i++){const a=g[i],b=g[i+1],dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz),nx=-dz/l*2.4,nz=dx/l*2.4,wd=C('#8a6f52'),E=(p,s,h)=>[p.x+nx*s,p.y+h,p.z+nz*s];
-  for(let k=0,n=Math.max(1,Math.round(l/.45));k<n;k++){const M=u=>({x:a.x+dx*u,y:a.y+(b.y-a.y)*u,z:a.z+dz*u}),p=M(k/n),r=M((k+.9)/n),r1=M((k+1)/n),c=wd.clone().multiplyScalar(.78+rnd(i,k)*.35);wood.quad(E(p,1,0),E(r,1,0),E(r,-1,0),E(p,-1,0),c,0,0,1,1);wood.quad(E(r,1,0),E(r1,1,0),E(r1,-1,0),E(r,-1,0),dk,0,0,1,1)}wood.quad(E(a,1,-.5),E(b,1,-.5),E(b,-1,-.5),E(a,-1,-.5),dk,0,0,l/2,2);
-  for(const s of[1,-1]){wood.quad(E(a,s,-.5),E(b,s,-.5),E(b,s,0),E(a,s,0),dk,0,0,l/2,1);for(const h of[.55,1.05])wood.quad(E(a,s,h-.1),E(b,s,h-.1),E(b,s,h),E(a,s,h),wd,0,0,l/2,1);
-   const m=[(a.x+b.x)/2+nx*s*1.03,(a.z+b.z)/2+nz*s*1.03];addBuilding([[-l/2,-.06],[l/2,-.06],[l/2,.06],[-l/2,.06]].map(p=>({x:m[0]+dx/l*p[0]-dz/l*p[1],z:m[1]+dz/l*p[0]+dx/l*p[1]})));buildings[buildings.length-1].low=true}
-  if(i%4===2&&b.y-H(b.x,b.z)>1.2)rbox(S,b.x,b.z,2.2,1.3,Math.atan2(dx,dz),H(b.x,b.z)-3,b.y-.4,st2,5)}
- // steag
- const fp=L(-q,q);wood.quad([fp.x,y+22,fp.z],[fp.x+.1,y+22,fp.z],[fp.x+.1,y+30,fp.z],[fp.x,y+30,fp.z],dk,0,0,1,1);flagAt(fp.x,y+27.6,fp.z,3.6,2.4);
+ if(!FORT)return;const F=FORT,y=F.y,st=C('#cdcac0'),st2=C('#bab7ad'),st3=C('#dbd7cb'),wd=C('#8a6f52'),dk=C('#4a392c'),blk=C('#15130f'),P=(p,h)=>{const q=cP(p[0],p[1]);return[q.x,h,q.z]},lp=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u],nz=(a,b)=>rnd(a*3.1+7,b*5.3)-.5;
+ // zid ca o fâșie între fața din afară (oa→ob) și cea dinăuntru (ia→ib), cu creasta roasă de vreme
+ const zid=(oa,ob,ia,ib,y0,h0,h1,ros,o={})=>{const L=Math.hypot(ob[0]-oa[0],ob[1]-oa[1]),n=Math.max(1,Math.round(L/1.5)),H1=[];for(let i=0;i<=n;i++){const k=lp(oa,ob,i/n);H1.push(h0+(h1-h0)*i/n+(ros?ros*(nz(Math.round(k[0]/3),Math.round(k[1]/3))*1.5+nz(k[0],k[1])*.6):0))}
+  for(let i=0;i<n;i++){const a=lp(oa,ob,i/n),b=lp(oa,ob,(i+1)/n),c=lp(ia,ib,i/n),d=lp(ia,ib,(i+1)/n),yt=y+H1[i],yu=y+H1[i+1],col=(rnd(i,L)>.6?st:rnd(L,i)>.5?st2:st3).clone().multiplyScalar(.93+rnd(i*3,L)*.12),u0=L*i/n/4,u1=L*(i+1)/n/4;
+   const f=(p,q,ya,yb)=>{const m=Math.max(1,Math.ceil((Math.max(ya,yb)-y0)/5));for(let j=0;j<m;j++){const A=y0+(ya-y0)*j/m,B=y0+(yb-y0)*j/m,E=y0+(ya-y0)*(j+1)/m,G2=y0+(yb-y0)*(j+1)/m,k=col.clone().multiplyScalar(A<y-2?.80:A<y+1.5?.90:1);S.quad(P(p,A),P(q,B),P(q,G2),P(p,E),k,u0,A/4,u1,E/4)}};
+   f(a,b,yt,yu);f(c,d,yt,yu);S.quad(P(a,yt),P(b,yu),P(d,yu),P(c,yt),st3,u0,0,u1,.6);if(o.jos)S.quad(P(a,y0),P(b,y0),P(d,y0),P(c,y0),st2,u0,0,u1,.6)}
+  S.quad(P(oa,y0),P(ia,y0),P(ia,y+H1[0]),P(oa,y+H1[0]),st2,0,y0/4,.6,(y+H1[0])/4);S.quad(P(ob,y0),P(ib,y0),P(ib,y+H1[n]),P(ob,y+H1[n]),st2,0,y0/4,.6,(y+H1[n])/4);
+  if(!o.jos&&!o.liber)addBuilding([oa,ob,ib,ia].map(p=>cP(...p)))},D=y-13;
+ // tavan plin între ziduri: camerele acoperite cu piatră
+ const teras=(q,h,y0)=>{const r=q.map(p=>cP(...p));flat(S,r,y+h,st2);r.forEach((p,i)=>{const e=r[(i+1)%r.length],l=Math.hypot(e.x-p.x,e.z-p.z)/4;S.quad([p.x,y0===undefined?D:y0,p.z],[e.x,y0===undefined?D:y0,e.z],[e.x,y+h,e.z],[p.x,y+h,p.z],st2,0,0,l,h/4)});addBuilding(r)};
+ // punct pe latură + deplasare spre interior
+ const paral=(a,b,t)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]),nx=-(b[1]-a[1])/l*t,ny=(b[0]-a[0])/l*t;return[[a[0]+nx,a[1]+ny],[b[0]+nx,b[1]+ny]]},drept=(a,b,t,y0,h0,h1,r,o)=>zid(a,b,...paral(a,b,t),y0,h0,h1,r,o);
+ const A0=[-4.3,36.6],A1=[15.3,34.2],A2=[7,.4],A3=[-11.1,8.1]; // colțurile curții
+ // latura de nord: cel mai înalt zid, cu trecerea spre curte
+ const n0=[-3.1,39.8],n1=[15.7,38.1],ux=.445,uy=.605,No=u=>lp(n0,n1,u),Ni=u=>lp(A0,A1,u);
+ zid(No(0),No(ux),Ni(0),Ni(ux),D,14.6,14.2,.9);zid(No(uy),No(1),Ni(uy),Ni(1),D,14.4,15.2,.9);zid(No(ux),No(uy),Ni(ux),Ni(uy),y+3.7,14.2,14.4,.8,{jos:1});
+ // latura de vest: zid gros și încăperi cu terase, despărțite de pereți
+ const wO=[[-14,32.5],[-17,15.9],[-19,11.2]],wI=[[-5.3,30.8],[-9.0,16.2],[-11.1,8.1]];
+ drept(wO[1],wO[0],-2.6,D,12.6,13.6,1);drept(wO[2],wO[1],-2.6,D,12.2,12.6,1);drept(wI[2],wI[0],1.3,y-1,9.2,9.6,.5);teras([wO[0],wO[1],wO[2],wI[2],wI[0]],7.6);
+ for(const u of[.22,.48,.74]){const a=lp(wO[2],wO[0],u),b=lp(wI[2],wI[0],u);drept(lp(a,b,.05),lp(a,b,.95),.9,y+7,10.4,9.4,.6,{liber:1})}
+ // latura de est: încăperile mari, cu arcade spre curte
+ const eO=[[17,-4.1],[23.5,13.5],[26,25.9]],eI=[A2,[11.6,16],[14.7,26.9]];
+ drept(eO[0],eO[1],2.8,D,13.2,13.6,1);drept(eO[1],eO[2],2.8,D,13.6,14.6,1);drept(eI[2],eI[0],1.3,y-1,9.8,9.0,.5);teras([eO[0],eO[1],eO[2],eI[2],eI[0]],7.8);
+ for(const u of[.18,.40,.62,.84]){const a=lp(eO[0],eO[2],u),b=lp(eI[0],eI[2],u);drept(lp(a,b,.05),lp(a,b,.95),.9,y+7,11,9.8,.6,{liber:1})}
+ // latura de sud: terasă joasă între două turnuri rămase pe jumătate
+ teras([[-11.1,8.1],[-16.4,1.2],[7.2,-14],[14.2,-3],[7,.4]],4.6);drept([-15.9,.6],[7.6,-15.5],2.2,D,6.4,6.2,.5);
+ zid([-23.1,.8],[-18.1,-1.2],[-21.7,4.1],[-16.8,2.0],D,17.2,14.5,1.6);zid([-19,11.2],[-23.1,.8],[-16.6,10.2],[-20.7,-.1],D,12.5,17.6,1.4);zid([-18.1,-1.2],[-15.9,.6],[-19.6,.6],[-17.0,3],D,14.5,9,1);
+ zid([7.6,-15.5],[11.5,-14.8],[7.2,-12.6],[10.2,-12.2],D,10.5,17,1.4);zid([11.5,-14.8],[17,-4.1],[9.1,-13.6],[14.4,-2.9],D,17.4,13.4,1.6);teras([[7.6,-15],[11.2,-14.4],[16.4,-4.2],[9.6,-1]],8.6);
+ // turnul din nord-vest
+ teras([[-4.3,36.6],[-3.1,39.8],[-12.1,40.9],[-14,32.5],[-5.3,30.8]],10.6);drept([-14,32.5],[-12.1,40.9],-2,D,15.2,16.6,1.2);drept([-12.1,40.9],[-3.1,39.8],-2,D,16.8,15,1.2);drept([-5.3,30.8],[-14,32.5],-1.4,y+8,12.6,15,.9,{liber:1});
+ // turnul porții, cu gangul spre curte
+ const g0=29.7,g1=33.1;teras([[14.7,26.9],[26,25.9],[26.15,g0],[15,g0]],11.4);teras([[15.2,g1],[26.22,g1],[26.3,36.8],[15.7,38.1]],11.4);zid([26.15,g0],[26.22,g1],[14.9,g0],[15.15,g1],y+4,11.4,11.4,0,{jos:1});
+ drept([26,25.9],[26.3,36.8],1.9,y+11,15.4,16.8,1.2,{liber:1});drept([26.3,36.8],[15.7,38.1],1.9,y+11,16.8,15.4,1.2,{liber:1});drept([14.7,26.9],[26,25.9],1.5,y+11,13.6,15.2,1,{liber:1});
+ // contraforți
+ const spr=(p,a,h,w)=>{const k=a*Math.PI/180,dx=Math.sin(k),dy=Math.cos(k),W=w||1.5,E=(s,o,hh)=>P([p[0]+dx*o+dy*s*W,p[1]+dy*o-dx*s*W],hh),T=y+h,o1=3.6;for(const s of[1,-1]){S.quad(E(s,-.4,D),E(s,o1,D),E(s,1.1,T-1.6),E(s,-.4,T),st2,0,0,1,h/4)}S.quad(E(1,o1,D),E(-1,o1,D),E(-1,1.1,T-1.6),E(1,1.1,T-1.6),st3,0,0,W/2,h/3);S.quad(E(1,1.1,T-1.6),E(-1,1.1,T-1.6),E(-1,-.4,T),E(1,-.4,T),st3,0,0,W/2,.5);addBuilding([[1,-.2],[1,2.6],[-1,2.6],[-1,-.2]].map(q=>cP(p[0]+dx*q[1]+dy*q[0]*W,p[1]+dy*q[1]-dx*q[0]*W)))};
+ spr([-1,39.6],5,7.5);spr([11.8,38.4],5,8);spr([24.4,37.0],20,9,1.9);spr([-16,21],-80,6.5);spr([-14.8,28.5],-80,7);spr([-18.6,12],-68,6);spr([20.2,4.6],110,6);spr([24.6,18.6],101,7);spr([-4,-7.6],215,3.4);spr([4.4,-13.4],215,4);
+ // fața dinspre curte: arcade jos, ferestre cu ramă de piatră sus
+ const gol=(a,b,u,w,h0,h1,arc,off)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]),dx=(b[0]-a[0])/l,dy=(b[1]-a[1])/l,c=lp(a,b,u),n=[-dy*off,dx*off],Q=(s,h,k)=>P([c[0]+dx*s+n[0]*k,c[1]+dy*s+n[1]*k],y+h),pts=[];pts.push([-w/2,h0],[w/2,h0]);if(arc)for(let i=0;i<=8;i++){const t=i/8*Math.PI;pts.push([Math.cos(t)*w/2,h1-w/2+Math.sin(t)*w/2])}else pts.push([w/2,h1],[-w/2,h1]);
+  const fan=(k,e,col)=>{const m=pts.map(p=>[p[0]*(1+e/w*2),p[1]+(p[1]<=h0?-e:e)*(arc&&p[1]<=h0?0:1)]);for(let i=1;i<m.length-1;i++)R.plain.tri(Q(...m[0],k),Q(...m[i],k),Q(...m[i+1],k),col)};fan(1,.16,C('#d9cfb9'));fan(1.45,0,blk)};
+ for(let i=0;i<7;i++)gol(eI[2],eI[0],.10+i*.135,2.3,.05,2.9,1,-.05);for(let i=0;i<8;i++)gol(eI[2],eI[0],.08+i*.12,.95,4.9,6.5,i%3===1,-.05);
+ for(let i=0;i<4;i++)gol(wI[2],wI[0],.16+i*.22,1.3,.05,2.3,1,-.05);for(let i=0;i<5;i++)gol(wI[2],wI[0],.12+i*.19,.95,4.4,6.0,0,-.05);
+ for(const u of[.2,.5,.8])gol(eO[1],eO[2],u,.7,9.4,10.8,1,-.05);for(const u of[.25,.7])gol(wO[1],wO[0],u,.7,9,10.4,1,.05);
+ // zidul incintei din afară, cu bastioane rotunde: parapet spre curte, zid înalt spre șanț
+ {const k=CET.contur,i0=k.findIndex(p=>p[0]===26),cur=k.slice(i0,k.findIndex(p=>p[0]===-12.1)+1);let q=[];cur.forEach((p,i)=>{const a=cur[i-1],b=cur[i+1];if(!a||!b){q.push(p);return}const t=Math.abs(angle(p[0]-a[0],p[1]-a[1],b[0]-p[0],b[1]-p[1]));if(t<.95&&Math.hypot(p[0]-a[0],p[1]-a[1])<6&&Math.hypot(b[0]-p[0],b[1]-p[1])<6)q.push(lp(p,a,.28),lp(p,b,.28));else q.push(p)});
+  const poa=[38.05,37.2],pob=[39.0,42.9],seg=(a,b)=>{const[c,d]=paral(a,b,1.15);zid(a,b,c,d,D,1.25,1.25,.12)};
+  for(let i=0;i<q.length-1;i++){const a=q[i],b=q[i+1];if(b[1]<=37.2||a[1]>=42.9||a[0]<36&&a[1]>30||a[0]<37)seg(a,b);else{if(a[1]<37.2)seg(a,poa);if(b[1]>42.9)seg(pob,b)}}
+  zid(poa,pob,...paral(poa,pob,1.15),D,-.15,-.15,0,{liber:1})}
+ // pământul din incintă: piatră cubică, iarbă, fântâna
+ {const pv=new Batch(T.paver),gr=new Batch(T.grass),gc=C('#e9ead8'),pc=C('#d8d2c4'),uv=b=>{const a=b.p.a,n=b.p.length;for(let i=0;i<n;i+=3)b.u.push(a[i]/3,a[i+2]/3)};
+  // „curtea” se umple mai mică decât conturul, ca să nu iasă pe sub parapet
+  flat(pv,CET.contur.map(p=>cP(...p)),.02,C('#b9b3a6'));for(const w of CET.poteci)ribbon(pv,w.map(p=>cP(...p)),1.7,.03,pc);for(const g of CET.iarba)flat(gr,g.map(p=>cP(...p)),.04,gc);
+  for(const[b,o]of[[pv,-9.4],[gr,-9.3]]){if(b.p.a&&!b.u.length)uv(b);{const a=b.p.a;for(let i=1;i<b.p.length;i+=3)a[i]+=y}const m=b.mesh(false);m.material.depthWrite=false;m.material.polygonOffset=true;m.material.polygonOffsetFactor=-1;m.renderOrder=o;atm(m.material,'n');scene.add(m);reg(m,900)}
+  const c=cP(-2.1,25.2);prism(S,c.x,c.z,20,0,y-.3,y+.85,2.15,2.05,st3,false,3);for(let i=0;i<20;i++){const a=i*Math.PI/10,b=(i+1)*Math.PI/10,E=(t,r,h)=>[c.x+Math.sin(t)*r,h,c.z+Math.cos(t)*r];S.quad(E(a,2.05,y+.85),E(b,2.05,y+.85),E(b,1.55,y+.85),E(a,1.55,y+.85),st3,0,0,.3,.2);R.plain.tri([c.x,y+.2,c.z],E(a,1.55,y+.2),E(b,1.55,y+.2),blk)}addPole({x:c.x,z:c.z,r:2.1});
+  hard.push(CET.contur.map(p=>cP(...p)))}
+ // podul lung de lemn, pe piloni înalți de piatră
+ const g=F.g,HW=2.2;
+ for(let i=0;i<g.length-1;i++){const a=g[i],b=g[i+1],dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz),t=p=>p.t,E=(p,s,h)=>[p.x+p.nx*HW*s,p.y+h,p.z+p.nz*HW*s];
+  for(let k=0,n=Math.max(1,Math.round(l/.45));k<n;k++){const M=u=>({x:a.x+dx*u,y:a.y+(b.y-a.y)*u,z:a.z+dz*u,nx:a.nx+(b.nx-a.nx)*u,nz:a.nz+(b.nz-a.nz)*u}),p=M(k/n),r=M((k+.9)/n),r1=M((k+1)/n),c=wd.clone().multiplyScalar(.70+rnd(i,k)*.35);wood.quad(E(p,1,0),E(r,1,0),E(r,-1,0),E(p,-1,0),c,0,0,1,1);wood.quad(E(r,1,-.03),E(r1,1,-.03),E(r1,-1,-.03),E(r,-1,-.03),dk,0,0,1,1)}wood.quad(E(a,1,-.55),E(b,1,-.55),E(b,-1,-.55),E(a,-1,-.55),dk,0,0,l/2,2);
+  for(const s of[1,-1]){wood.quad(E(a,s,-.55),E(b,s,-.55),E(b,s,.02),E(a,s,.02),dk,0,0,l/2,1);if(i<1)continue;for(const h of[.5,1.05])for(const w of[1,1.04])wood.quad(E(a,s*w,h-.12),E(b,s*w,h-.12),E(b,s*w,h),E(a,s*w,h),wd,0,0,l/2,1);for(let k=0;k<2;k++){const u=k/2,x=a.x+dx*u+(a.nx+(b.nx-a.nx)*u)*HW*s,z=a.z+dz*u+(a.nz+(b.nz-a.nz)*u)*HW*s,h=a.y+(b.y-a.y)*u;rbox(wood,x,z,.07,.07,Math.atan2(dx,dz),h-.5,h+1.15,dk,1)}
+   const m=[(a.x+b.x)/2+a.nx*HW*s*1.03,(a.z+b.z)/2+a.nz*HW*s*1.03];addBuilding([[-l/2,-.06],[l/2,-.06],[l/2,.06],[-l/2,.06]].map(p=>({x:m[0]+dx/l*p[0]-dz/l*p[1],z:m[1]+dz/l*p[0]+dx/l*p[1]})));buildings[buildings.length-1].low=true}
+  // pilon: mai lat jos decât sus
+  if(i>=3&&i%2===1&&i<23){const hb=H(b.x,b.z);if(b.y-hb>1.1){const an=Math.atan2(dx,dz),s=Math.sin(an),c=Math.cos(an),V=(u,v,h)=>[b.x+u*c+v*s,h,b.z-u*s+v*c],q=[[-1,-1],[1,-1],[1,1],[-1,1]],y0=hb-2,y1=b.y-.5,k0=[3.0,1.75],k1=[2.1,1.0];q.forEach((p,j)=>{const r=q[(j+1)%4];const N=Math.max(1,Math.ceil((y1-y0)/4));for(let e=0;e<N;e++){const f=e/N,f2=(e+1)/N,m=(w,d)=>k0[d]+(k1[d]-k0[d])*w,ya=y0+(y1-y0)*f,yb=y0+(y1-y0)*f2;S.quad(V(p[0]*m(f,0),p[1]*m(f,1),ya),V(r[0]*m(f,0),r[1]*m(f,1),ya),V(r[0]*m(f2,0),r[1]*m(f2,1),yb),V(p[0]*m(f2,0),p[1]*m(f2,1),yb),(j%2?st:st2),0,ya/4,1.1,yb/4)}});if(b.y-hb>4)addPole({x:b.x,z:b.z,r:1.9,jos:b.y-3})}}}
+ // casa de la capătul podului
+ {const p=cP(8,103),a=.55,yy=H(p.x,p.z);addBuilding(rbox(S,p.x,p.z,3.6,4.4,a,yy-3,yy+3,C('#e6dfd0'),4));gable(wood,p.x,p.z,3.6,4.4,a,yy+3,2.7,dk,C('#e6dfd0'),S)}
+ // steagul, pe turnul din sud-vest
+ {const p=cP(-19.4,1.6);wood.quad([p.x,y+14,p.z],[p.x+.12,y+14,p.z],[p.x+.12,y+24,p.z],[p.x,y+24,p.z],dk,0,0,1,1);flagAt(p.x,y+21.8,p.z,3.3,2.2)}
 }
 const FLAGS=[];function flagAt(x,y,z,w,h,a,town){FLAGS.push([x,y,z,w,h,a||.8,town])}
 function drawFlags(b){for(const[x,y,z,w,h,a,tw]of FLAGS){const s=Math.sin(a),c=Math.cos(a);(tw?['#e9eef2','#7fb0d8','#e9eef2']:['#0b2f8a','#f5c400','#c8102e']).forEach((q,i)=>{const u=i*w/3,v=u+w/3;b.quad([x+s*u,y,z+c*u],[x+s*v,y,z+c*v],[x+s*v,y+h,z+c*v],[x+s*u,y+h,z+c*u],C(q),0,0,1,1)})}FLAGS.length=0}
@@ -913,7 +975,7 @@ function boulevard(w){
 function analyse(data){
  for(const w of data.ways)if(/cetat(ea|ii) neam/i.test(w.t.name||'')&&w.t.highway&&!w.t.building){w.t.highway='service';w.fort=true}
  if(FORT){let b=null,d=520;for(const w of data.ways)if(DRIVE[w.t.highway]&&w.t.area!=='yes')w.g.forEach(p=>{const e=Math.hypot(p.x-FORT.gate.x,p.z-FORT.gate.z)+Math.abs(H(p.x,p.z)-FORT.gate.y)*2;if(e<d&&Math.hypot(p.x-FORT.x,p.z-FORT.z)>70){d=e;b=p}});
-  const e=FORT.gate,q=FORT.g[23],l=Math.hypot(e.x-q.x,e.z-q.z);if(b){const c={x:e.x+(e.x-q.x)/l*14,z:e.z+(e.z-q.z)/l*14};data.ways.push({g:[{x:e.x,z:e.z},c,{x:b.x,z:b.z}],t:{highway:'service',name:'Drum acces Cetatea Neamțului',surface:'asphalt'},fort:true})}}
+  const e=FORT.gate,q=FORT.g[23],l=Math.hypot(e.x-q.x,e.z-q.z);if(b){{const v=cP(18.1,123.1);let m=6;for(const w of data.ways)if(DRIVE[w.t.highway])for(const p of w.g){const d=Math.hypot(p.x-v.x,p.z-v.z);if(d<m){m=d;b=p}}}data.ways.push({g:[{x:e.x,z:e.z},cP(18.6,111.5),{x:b.x,z:b.z}],t:{highway:'service',name:'Drum acces Cetatea Neamțului',surface:'asphalt'},fort:true})}}
  const S=data.ways.filter(w=>DRIVE[w.t.highway]&&w.t.area!=='yes'),deg=new Map();
  // drumurile tăiate de marginea hărții continuă până în zare
  const ends=new Map();for(const w of S)w.g.forEach((p,i)=>ends.set(key(p),(ends.get(key(p))||0)+(i&&i<w.g.length-1?2:1)));
@@ -1082,7 +1144,7 @@ function build(data){
  // 3. restul suprafețelor
  for(const w of data.ways){
   const t=w.t,g=w.g,closed=isRing(g);if(t.building)continue;
-  if(t.highway){if(!DRIVE[t.highway]&&t.area!=='yes'){let run=[];const go=()=>{if(run.length>1)ribbon(walk,run,2,0,C('#c0bab0'));run=[]};g.forEach((p,i)=>{if(!i){run=[p];return}const a=g[i-1],r=roadAt({x:(a.x+p.x)/2,z:(a.z+p.z)/2});if(r&&r.d<(r.s.walk?r.s.ww+.4:0)){go();run=[p]}else run.push(p)});go()}continue}
+  if(t.highway){if(!DRIVE[t.highway]&&t.area!=='yes'){let run=[];const go=()=>{if(run.length>1)ribbon(walk,run,2,0,C('#c0bab0'));run=[]};if(FORT&&g.every(p=>Math.hypot(p.x-FORT.x-10,p.z-FORT.z+25)<90))continue;g.forEach((p,i)=>{if(!i){run=[p];return}const a=g[i-1],r=roadAt({x:(a.x+p.x)/2,z:(a.z+p.z)/2});if(r&&r.d<(r.s.walk?r.s.ww+.4:0)){go();run=[p]}else run.push(p)});go()}continue}
   if(/^(fence|wall|hedge|retaining_wall|guard_rail|city_wall)$/.test(t.barrier||'')&&!t.amenity){
    if(FORT&&Math.hypot(g[0].x-FORT.x,g[0].z-FORT.z)<130)continue;
    const Hh=parseFloat(t.height)||{hedge:1.3,guard_rail:.75,city_wall:4}[t.barrier]||1.5,col=C({hedge:'#4a7339',fence:'#8a7a64',guard_rail:'#a9adb1'}[t.barrier]||'#bdb4a4');
@@ -1117,7 +1179,7 @@ function build(data){
   for(let o=-s.w/2+.6;o<s.w/2-.4;o+=1.1){const x=n.q.x-dz*o,z=n.q.z+dx*o;ribbon(marks,[{x:x-dx*1.6,z:z-dz*1.6},{x:x+dx*1.6,z:z+dz*1.6}],.5,0,white1())}}
  for(const o of loose)if(o.t.name&&!labelled.has(o.t.name)&&labelled.size<220){labelled.add(o.t.name);label(o.t.name,o.x,H(o.x,o.z)+9,o.z)}
  const sB=new Batch(X.stoneW),wB=new Batch();fortress(sB,B,wB);if(station)train(B,rails,station);
- const dry=p=>p.isl||!inBuilding(p)&&!inWater(p)&&!inLot(p)&&!(FORT&&Math.hypot(p.x-FORT.x,p.z-FORT.z)<88)&&!decks.some(d=>d.g.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<9));
+ const dry=p=>p.isl||!inBuilding(p)&&!inWater(p)&&!inLot(p)&&!(FORT&&(Math.hypot(p.x-FORT.x-10,p.z-FORT.z+25)<62||Math.hypot(p.x-FORT.x-10,p.z-FORT.z+25)<112&&cetD(p.x,p.z)<40&&p.x>FORT.x))&&!decks.some(d=>d.g.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<9));
  for(let i=0;i<blds.length;i+=2){const a=blds[i].r[0],p={x:a.x+(rnd(i,3)-.5)*14,z:a.z+(rnd(3,i)-.5)*14};if(!onRoad(p,3.5))trees.push(p)}
  lots(data.ways.filter(w=>w.r),marks);
  const okTrees=trees.filter(p=>p.isl||!onRoad(p,p.small?.3:1.5)&&dry(p)),okLamps=L.lamps.filter(p=>!onRoad(p,.25)&&dry(p)),okS=L.shrubs.filter(p=>dry(p));
@@ -1553,7 +1615,7 @@ function collide(c){
   for(const e of g){p.x+=e.p.x/g.length;p.z+=e.p.z/g.length}
   resolve(c,p,m.n,m.d,Math.max(...g.map(e=>Math.hypot(e.p.x-p.x,e.p.z-p.z))),1,g.every(e=>e.v));
  }
- for(const o of at(pgrid,c)){
+ for(const o of at(pgrid,c)){if(o.jos&&c.gy>o.jos)continue;
   if(o.down)continue;const l=toLocal(c,o);if(Math.abs(l.x)>1.5||Math.abs(l.z)>2.9)continue;
   const e=edgeNear(l,hull),inn=inside(l,hull);if(!inn&&e.d>o.r)continue;
   const w=toWorld(c,e.q),d=Math.hypot(o.x-w.x,o.z-w.z)||1e-4,s=inn?1:-1,n={x:(o.x-w.x)/d*s,z:(o.z-w.z)/d*s};
@@ -2476,7 +2538,7 @@ function makeMinimap(buildings){
  g.strokeStyle=g.fillStyle='#7fb2d0';for(const w of waters){g.beginPath();if(w.r){w.r.forEach((p,i)=>i?g.lineTo(p.x,p.z):g.moveTo(p.x,p.z));g.fill()}else{g.lineWidth=w.w;g.lineCap='round';g.moveTo(w.a.x,w.a.z);g.lineTo(w.b.x,w.b.z);g.stroke()}}
  if(HILL){g.fillStyle='#a9bf94';g.beginPath();HILL.p.forEach((p,i)=>i?g.lineTo(p.x,p.z):g.moveTo(p.x,p.z));g.fill()}
  g.fillStyle='#b9ad9a';for(const r of buildings){g.beginPath();r.forEach((p,i)=>i?g.lineTo(p.x,p.z):g.moveTo(p.x,p.z));g.fill()}
- if(FORT){g.save();g.translate(FORT.x,FORT.z);g.rotate(-FORT.a);g.fillStyle='#6d5a48';g.fillRect(-21,-21,42,42);g.restore();g.strokeStyle='#8a6f52';g.lineWidth=5;g.beginPath();FORT.g.forEach((p,i)=>i?g.lineTo(p.x,p.z):g.moveTo(p.x,p.z));g.stroke()}
+ if(FORT){g.fillStyle='#c9c2a8';g.beginPath();CET.contur.forEach((p,i)=>{const q=cP(...p);i?g.lineTo(q.x,q.z):g.moveTo(q.x,q.z)});g.fill();g.strokeStyle='#8a6f52';g.lineWidth=5;g.beginPath();FORT.g.forEach((p,i)=>i?g.lineTo(p.x,p.z):g.moveTo(p.x,p.z));g.stroke()}
  g.strokeStyle='#4b4f57';g.lineCap='round';
  for(const s of roads){g.lineWidth=s.w+1;g.beginPath();g.moveTo(s.a.x,s.a.z);g.lineTo(s.b.x,s.b.z);g.stroke()}
 }
