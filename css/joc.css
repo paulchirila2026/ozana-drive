@@ -27,7 +27,7 @@ button,.btn{font:inherit;border:0;border-radius:9px;padding:9px 13px;cursor:poin
 #start a{color:#8cc4ff}
 #start .btn{display:block;width:100%;margin-top:8px;background:#2f6fed;text-align:center}
 #start .alt{background:#3a4354}
-#err{color:#ffb4a8}
+#gata{margin:14px 0 4px}#gata[hidden]{display:none}#gata b{display:block;height:10px;border-radius:5px;background:rgba(255,255,255,.18);overflow:hidden}#gata i{display:block;height:100%;width:0;border-radius:5px;background:#f0b52c;transition:width .25s}#gata span{display:block;margin-top:7px;font-size:15px;color:#dfe6ee;font-variant-numeric:tabular-nums}.asteapta .btn,.asteapta #pick,.asteapta #alta{opacity:.45;pointer-events:none}.asteapta #gata b{height:14px}#fgpu{background:#7a2a18;border-radius:10px;padding:11px 13px;line-height:1.4;font-size:15px}#err{color:#ffb4a8}
 #fps{left:12px;top:60px;padding:4px 9px;font-size:13px;pointer-events:none;border-radius:4px}
 #joy,#hb,#sig{display:none}body.touch #joy{display:block}body.touch.more #hb{display:block}body.touch.rules #sig,body.touch.more #sig{display:flex}
 #joy{position:fixed;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:rgba(12,16,22,.38);border:2px solid rgba(255,255,255,.55);pointer-events:none}
