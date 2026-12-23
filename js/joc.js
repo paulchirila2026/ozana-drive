@@ -1,7 +1,7 @@
 "use strict";
 const $=id=>document.getElementById(id);
 const START={lat:47.203091,lon:26.359060};
-const renderer=new THREE.WebGLRenderer({antialias:true});
+const renderer=(()=>{try{return new THREE.WebGLRenderer({antialias:true})}catch(e){document.getElementById('gata').hidden=true;document.getElementById('gata').style.display='none';document.getElementById('err').textContent='Browserul nu poate afișa grafică 3D. Se activează accelerarea grafică din setările browserului sau se încearcă alt browser.';throw e}})();
 document.body.prepend(renderer.domElement);
 renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -1898,7 +1898,7 @@ function syncCar(force){if(!scene||!carMesh||!car)return;const k=carKey();if(REA
    Felul suprafeței stă pe vârfuri (kd): 0 vopsea, 1 plastic, 2 crom, 3 geam, 4 far, 5 stop, 6 semnalizare, 7 cauciuc, 8 jantă, 9 interior, 10 marșarier, 11 cu textură, 12 plăcuță. */
 const REAL={},masini=window.masini={q:[],adauga(D){this.q.push(D)}};
 const unz=async s=>{const q=atob(s),u=new Uint8Array(q.length);for(let i=0;i<q.length;i++)u[i]=q.charCodeAt(i);return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()};
-const addJs=(f,n=0)=>new Promise(ok=>{const e=document.createElement('script');e.src='masini/'+f+'.js';e.onload=()=>ok(true);e.onerror=()=>{e.remove();if(n<2)setTimeout(()=>addJs(f,n+1).then(ok),400+n*900);else{console.warn('nu s-a încărcat '+f);ok(false)}};document.head.append(e)});
+const addJs=(f,n=0)=>new Promise(ok=>{const e=document.createElement('script');e.src='masini/'+f+'.js?v=c21d1c99';e.onload=()=>ok(true);e.onerror=()=>{e.remove();if(n<2)setTimeout(()=>addJs(f,n+1).then(ok),400+n*900);else{console.warn('nu s-a încărcat '+f);ok(false)}};document.head.append(e)});
 /* [masă, cât de des apare în trafic] */
 const NC=['alhambra','jetta','tesla','octcombi','hiace','exeo','toledo','sq8','golf8','oct14','oct25','taigo'];
 const FLEET={logan:[1080,17],sandero:[1110,9],duster:[1290,10],golf4:[1180,12],octcombi:[1400,9],oct14:[1310,9],jetta:[1320,7],toledo:[1280,5],exeo:[1430,2],alhambra:[1680,5],golf8:[1350,4],taigo:[1220,4],oct25:[1420,3],audi:[1540,4],a8:[1870,1.5],sq8:[2580,1],tesla:[1980,1.5],hiace:[1680,5]};
