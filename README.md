@@ -71,6 +71,7 @@ Editorul de hartă (din meniu) pune cu mouse-ul bănci, coșuri, locuri de parca
 
 - Joc: Paul Chirilă, împreună cu Claude (Anthropic).
 - Harta: © contribuitorii [OpenStreetMap](https://www.openstreetmap.org/copyright), licența ODbL 1.0.
+- Altitudini: Copernicus DEM GLO-30, prelucrate. © DLR e.V. 2010–2014 și © Airbus Defence and Space GmbH 2014–2018, puse la dispoziție în cadrul COPERNICUS de Uniunea Europeană și ESA; toate drepturile rezervate.
 - Mașini, toate modificate (simplificate, recolorate), sub licența [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/):
   - [Dacia Logan Low Poly](https://sketchfab.com/3d-models/dacia-logan-low-poly-aedc2d2f43fb40639d17b77f3f5c8d47), de Dan ([solidmodelsproject](https://sketchfab.com/solidmodelsproject))
   - [2011 Dacia (Renault) Duster](https://sketchfab.com/3d-models/2011-dacia-renault-duster-30bc2e09de66426bb67be72c95fa2476), de [razor24](https://sketchfab.com/razor24)
