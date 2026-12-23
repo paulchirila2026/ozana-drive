@@ -56,7 +56,7 @@ Pe telefon se conduce cu joystickul din dreapta jos.
 | `date/auto.js` | texturile Daciei Logan |
 | `date/texturi.js` | texturile |
 
-Punctele puse în editorul de hartă rămân doar în browserul în care au fost făcute.
+Editorul de hartă (din meniu) pune cu mouse-ul bănci, coșuri, locuri de parcare, indicatoare, garduri, copaci și altele, și corectează străzi și clădiri. Modificările rămân în browserul în care au fost făcute; cu „Descarcă harta mea” se salvează într-un fișier care se poate încărca în alt browser.
 
 ## Autori și licențe
 
