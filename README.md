@@ -19,6 +19,11 @@ Fără internet: **Code → Download ZIP**, dezarhivare, apoi dublu click pe `in
 - Poliție pe străzi, pornită din meniu.
 - „Ca la noi”: mașini pe trecere și pe trotuar, gropi, pubele răsturnate, lucrări, câini, șoferi grăbiți. Situațiile sunt inventate. La final apare un raport de drum.
 - Ambulanță și pompieri cu sirena pornită.
+- Accidente cu urmări: vin poliția, ambulanța și pompierii, apoi platforma ridică mașina.
+- Combustibil, cu alimentare la MOL, pană și roată de rezervă, vulcanizare.
+- Parcare cu plată pe Mihai Eminescu și Ștefan cel Mare; după 5 minute fără plată, roata se blochează.
+- Radar la ieșirile din oraș.
+- Elevi și microbuz școlar în jurul școlilor, târg lunea dimineața la Obor, căruțe și tractoare pe drumurile mici. Situațiile sunt inventate.
 - Cetatea Neamțului, după planul din OpenStreetMap: se poate intra cu mașina pe pod, în incintă și în curte. Înălțimile zidurilor sunt aproximative.
 - Oameni cu treburile lor: stau de vorbă, mătură, cară cutii, plimbă câinele.
 - Zi, seară, noapte, ploaie și iarnă.
@@ -34,6 +39,7 @@ Fără internet: **Code → Download ZIP**, dezarhivare, apoi dublu click pe `in
 | Q / E | semnalizare stânga / dreapta |
 | M | harta cu traseul; la școala de șoferi, repetarea manevrei |
 | C | schimbarea camerei |
+| F / G | acțiunile care apar jos: plată, alimentare, pană, platformă |
 | R | reparare |
 | T | mutare la punctul de pornire |
 | Esc | meniu |

@@ -6,7 +6,7 @@
 <meta name="description" content="Joc 3D de condus prin Târgu Neamț, pe harta reală a orașului.">
 <title>Ozana Drive</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%238fc1e3'/%3E%3Cpath d='M0 46h64v6a12 12 0 0 1-12 12H12A12 12 0 0 1 0 52z' fill='%233b3f46'/%3E%3Cpath d='M8 14l12-7 12 7z' fill='%235a3a2e'/%3E%3Cpath d='M10 14h20v32H10z' fill='%23e4d3ad'/%3E%3Cpath d='M13 18h5v5h-5zM22 18h5v5h-5zM13 27h5v5h-5zM22 27h5v5h-5zM13 36h5v5h-5zM22 36h5v5h-5z' fill='%2333506b'/%3E%3Cpath d='M22 50v-8q0-3 4-4l5-1 5-7q1-2 4-2h9q3 0 5 3l4 7q4 1 4 5v7z' fill='%23c4202a'/%3E%3Cpath d='M36 37l4-6h6v6zM49 31h2l4 6h-6z' fill='%23dcecf7'/%3E%3Ccircle cx='31' cy='51' r='5.5' fill='%2315181c'/%3E%3Ccircle cx='53' cy='51' r='5.5' fill='%2315181c'/%3E%3Ccircle cx='31' cy='51' r='2.3' fill='%23cfd5db'/%3E%3Ccircle cx='53' cy='51' r='2.3' fill='%23cfd5db'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/joc.css?v=02e904b8">
+<link rel="stylesheet" href="css/joc.css?v=0a4c8501">
 </head>
 <body class="gol">
 <div id="bar"><button id="opt">☰ Meniu</button><button id="carB">Schimbă mașina</button><button id="more" aria-label="Mai multe butoane">⋯</button><button id="cam">Cameră</button><button id="reset">Reparare</button><button id="hornb">Claxon</button></div>
@@ -31,13 +31,16 @@
 </div>
 <label class="ck sw"><span><b>Poliție pe străzi</b><small>Oprește la abateri. Nu apare la școala de șoferi.</small></span><input type="checkbox" id="polC"></label>
 <label class="ck sw"><span><b>Ca la noi</b><small>Mașini pe trecere și pe trotuar, gropi, pubele răsturnate, lucrări, câini, șoferi grăbiți. Situațiile sunt inventate.</small></span><input type="checkbox" id="noiC"></label>
+<label class="ck sw"><span><b>Combustibil, pană și parcare cu plată</b><small>Se alimentează la MOL. Parcarea se plătește pe Mihai Eminescu și Ștefan cel Mare.</small></span><input type="checkbox" id="viuC"></label>
 <label class="ck sw"><span><b>Ambulanță și pompieri</b><small>Trec din când în când cu sirena pornită și cer loc.</small></span><input type="checkbox" id="salC"></label>
 <button id="rapB" class="alt" hidden>Raport de drum</button>
 <h3>Stilul de condus</h3><div class="seg" id="stilS"><button data-v="real">Realist</button><button data-v="fun">Distractiv</button></div>
 <h3>Mutare rapidă</h3><div class="row"><button id="goHome" class="alt">Acasă (T)</button><button id="goFort" class="alt">La Cetate</button><button id="setHome" class="alt">Aici e acasă de acum</button><button id="defHome" class="alt">Acasă pe Mihai Eminescu</button></div>
 </section>
 <section data-p="vreme" hidden>
-<h3>Ora</h3><div class="seg" id="oraS"><button data-v="zi">Zi</button><button data-v="seara">Apus</button><button data-v="noapte">Noapte</button><button data-v="ceas">Ca acum</button></div>
+<h3>Ora</h3><div class="seg" id="oraS"><button data-v="dimineata">Dimineață</button><button data-v="zi">Zi</button><button data-v="seara">Apus</button><button data-v="noapte">Noapte</button><button data-v="ceas">Ca acum</button></div>
+<h3>Ziua</h3><div class="seg" id="ziS"><button data-v="auto">Din calendar</button><button data-v="luni">Luni, zi de târg</button><button data-v="scoala">Zi de școală</button><button data-v="liber">Zi liberă</button></div>
+<p class="hint">Târgul este luni dimineața, la Obor. Elevii apar la școli și licee în jurul orei 8 și la prânz.</p>
 <h3>Vremea</h3><div class="seg" id="vremeS"><button data-v="0">Senin</button><button data-v="1">Ploaie</button><button data-v="2">Iarnă</button></div>
 <p class="hint">Pe ud mașina frânează mai greu, iar pe zăpadă alunecă. Farurile se aprind singure.</p>
 </section>
@@ -78,11 +81,11 @@
 <p id="info"></p></details>
 </section>
 <section data-p="ajutor" hidden><dl>
-<dt>W A S D / săgeți</dt><dd>condus</dd><dt>Shift</dt><dd>accelerație la maxim</dd><dt>Space</dt><dd>frână de mână</dd><dt>Q / E</dt><dd>semnalizare stânga / dreapta</dd><dt>H</dt><dd>claxon</dd><dt>C</dt><dd>schimbă camera</dd><dt>Mouse tras / rotiță</dt><dd>privit în jur / apropiere</dd><dt>R</dt><dd>reparare</dd><dt>T</dt><dd>la punctul de pornire</dd><dt>M</dt><dd>harta cu traseu; la școala de șoferi, repetarea manevrei</dd><dt>N</dt><dd>ascunde denumirile</dd><dt>Esc</dt><dd>meniu și pauză</dd><dt>Pe telefon</dt><dd>joystickul din dreapta jos: în sus accelerează, în jos frânează, lateral virează; degetul tras în rest rotește camera</dd><dt>Marșarier</dt><dd>după oprire, frâna se eliberează și se apasă din nou</dd></dl>
+<dt>W A S D / săgeți</dt><dd>condus</dd><dt>Shift</dt><dd>accelerație la maxim</dd><dt>Space</dt><dd>frână de mână</dd><dt>Q / E</dt><dd>semnalizare stânga / dreapta</dd><dt>H</dt><dd>claxon</dd><dt>C</dt><dd>schimbă camera</dd><dt>Mouse tras / rotiță</dt><dd>privit în jur / apropiere</dd><dt>F / G</dt><dd>butoanele care apar jos: plata parcării, alimentare, pană, platformă</dd><dt>R</dt><dd>reparare</dd><dt>T</dt><dd>la punctul de pornire</dd><dt>M</dt><dd>harta cu traseu; la școala de șoferi, repetarea manevrei</dd><dt>N</dt><dd>ascunde denumirile</dd><dt>Esc</dt><dd>meniu și pauză</dd><dt>Pe telefon</dt><dd>joystickul din dreapta jos: în sus accelerează, în jos frânează, lateral virează; degetul tras în rest rotește camera</dd><dt>Marșarier</dt><dd>după oprire, frâna se eliberează și se apasă din nou</dd></dl>
 <h3>Cum merge jocul pe acest calculator</h3><p id="diag"></p>
 </section>
 </div></div>
-<div id="hud"><i id="hL">◀</i><div><b id="hV">0</b><small>km/h</small></div><span id="hG">1</span><em id="hS">50</em><i id="hR">▶</i><u id="hH" hidden><s></s></u></div>
+<div id="hud"><i id="hL">◀</i><div><b id="hV">0</b><small>km/h</small></div><span id="hG">1</span><em id="hS">50</em><i id="hR">▶</i><u id="hF" title="Combustibil"><s></s></u><u id="hH" hidden><s></s></u></div>
 <div id="ed" hidden>
 <canvas id="edC"></canvas>
 <div id="edBar"><button id="edX">Înapoi la joc</button><span id="edTabs"><button data-t="obiecte">Obiecte</button><button data-t="strazi">Străzi și clădiri</button><button data-t="poze" class="on">Poze</button></span><button id="hmU" title="Ctrl+Z">Anulează</button><input id="edLink" placeholder="Link din Street View, lipit aici" autocomplete="off" spellcheck="false"><button id="edGo">Pornește</button><button id="edAdd">Punct nou</button><button id="edCar">Punct unde e mașina</button><input id="edFind" placeholder="Căutare stradă sau clădire" autocomplete="off" list="edNames"><datalist id="edNames"></datalist></div>
@@ -111,6 +114,7 @@
 <div id="task" class="box" hidden><b></b><div><strong></strong><small></small></div></div><div id="cnt" aria-live="assertive"></div><div id="expl" class="box" hidden><b></b><p></p><button id="redo">Repetă manevra (M)</button><button id="explX">Închide</button></div>
 <div id="msg" class="box"><span></span><button>Reparare (R)</button></div>
 <div id="joy" class="idle"><i>▲</i><i>▼</i><i>◀</i><i>▶</i><b id="knob"></b></div><button id="hb" aria-label="Frână de mână">P</button><div id="sig"><button id="sL" aria-label="Semnalizare stânga">◀</button><button id="sR" aria-label="Semnalizare dreapta">▶</button></div><div id="fps" class="box" hidden></div>
+<div id="act" class="box" hidden><span></span><button id="aF"></button><button id="aG"></button></div>
 <div id="poster"></div><div id="start"><div>
 <h1>Ozana Drive</h1><p>Prin Târgu Neamț, la volan</p>
 <div id="pick"><button id="pkL" aria-label="Mașina dinainte">‹</button><div><b id="pkN"></b><small id="pkS"></small></div><button id="pkR" aria-label="Mașina următoare">›</button></div>
@@ -130,11 +134,11 @@
 <details><summary>Autori și licențe</summary><p><small>Harta orașului: © contribuitorii <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, licența ODbL, 23 decembrie 2026.<br>Modele auto, modificate: „Dacia Logan Low Poly” de Dan (solidmodelsproject), „2011 Dacia Duster” de razor24, „dacia sandero stepway 2008” de GARAGISTA, „2010 Audi A5 Sportback” de Res1n, de pe Sketchfab, și „Car Concept” © Darmstadt Graphics Group și Unity Fan, Khronos glTF Sample Assets (CC BY 4.0). „Volkswagen Golf MK4” de Jay Hardy (CC0). „Audi A8 2011” de zenox3d (CC BY-SA 3.0). Golf 8, Jetta, Taigo, Octavia, Toledo, Exeo, Alhambra, SQ8 e-tron, Hiace și Tesla Model Y: modele de BloxBloger, de pe Sketchfab (CC BY-NC 4.0, doar pentru folosire necomercială). Oamenii: din modelul MakeHuman (CC0). Licența de bază: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</small></p></details>
 </div></div>
 
-<script src="date/masina.js?v=02e904b8"></script>
-<script src="date/harta.js?v=02e904b8"></script>
-<script src="date/texturi.js?v=02e904b8"></script>
-<script src="date/auto.js?v=02e904b8"></script>
-<script src="js/three.min.js?v=02e904b8"></script>
-<script src="js/joc.js?v=02e904b8"></script>
+<script src="date/masina.js?v=0a4c8501"></script>
+<script src="date/harta.js?v=0a4c8501"></script>
+<script src="date/texturi.js?v=0a4c8501"></script>
+<script src="date/auto.js?v=0a4c8501"></script>
+<script src="js/three.min.js?v=0a4c8501"></script>
+<script src="js/joc.js?v=0a4c8501"></script>
 </body>
 </html>
