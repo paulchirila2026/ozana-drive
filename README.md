@@ -11,13 +11,14 @@ Fără internet: **Code → Download ZIP**, dezarhivare, apoi dublu click pe `in
 ## Ce se poate face
 
 - Plimbare prin oraș, cu trafic și pietoni.
-- Traseu pe hartă: se alege destinația și apare drumul pe asfalt.
+- Traseu pe hartă, cu tasta M: se alege destinația și apare drumul pe asfalt.
+- Școala de șoferi, liber sau ca la examen: instructorul cere în scris viraje, parcare cu fața, cu spatele și laterală, mers înapoi, întoarcere și pornire în rampă.
 - Taxi: clienții urcă și coboară, cu timp, confort și bacșiș.
 - Garaj cu 20 de mașini: Dacia, Volkswagen, Škoda, Seat, Audi, Toyota Hiace și Tesla.
 - Cursa până la Cetate, cu trei adversari.
 - Școala de șoferi: penalizări, explicații la greșeli și repetarea manevrei.
 - Poliție pe străzi, pornită din meniu.
-- „Ca la noi”: mașini pe trecere și pe trotuar, gropi, pubele răsturnate, lucrări, câini, șoferi grăbiți. Situațiile sunt inventate. La final apare un raport de drum.
+- „Ca la noi”: mașini pe trecere și pe trotuar, gropi, lucrări, câini, șoferi grăbiți. Situațiile sunt inventate. Raportul de drum are fila lui în meniu.
 - Ambulanță și pompieri cu sirena pornită.
 - Accidente cu urmări: vin poliția, ambulanța și pompierii, apoi platforma ridică mașina.
 - Ambulanța care ajunge la spital scoate targa cu pacientul, îl duce înăuntru, apoi pleacă la stația de salvare.

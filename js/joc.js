@@ -1756,7 +1756,7 @@ const DES={ok:0,gata:0,p:0,cb:null};
  DES.inchide=()=>{document.body.classList.remove('gol');setTimeout(()=>{if(DES.w){DES.w.terminate();DES.w=null}$('desen')&&$('desen').remove()},1500)}}
 /* ================= JURNALUL =================
    Ține minte cât durează fiecare etapă, unde se blochează jocul, erorile și cadrele pe secundă. Se vede în Meniu, la Ajutor. */
-const JN={L:[],t0:performance.now(),h:'',id:'',v:'24.12.2026 02:09',on:0,js:[],ms:[],nx:0,pr:0};
+const JN={L:[],t0:performance.now(),h:'',id:'',v:'24.12.2026 02:15',on:0,js:[],ms:[],nx:0,pr:0};
 function jr(s){const t=(performance.now()-JN.t0)/1000;JN.L.push(t.toFixed(1).padStart(6)+' s  '+s);if(JN.L.length>420)JN.L.splice(60,40);JN.dirty=1}
 const jrUnde=()=>car?' · la '+(car.x|0)+','+(car.z|0)+', '+Math.round(Math.hypot(car.vx,car.vz)*3.6)+' km/h':'';
 function jrMem(){const i=renderer.info;return i.programs.length+' programe, '+i.memory.textures+' texturi, '+i.memory.geometries+' forme'}
@@ -2623,7 +2623,7 @@ function syncCar(force){if(!scene||!carMesh||!car)return;const k=carKey();{const
 const REAL={},masini=window.masini={q:[],adauga(D){this.q.push(D)}};
 const unz=async s=>{const q=atob(s),u=new Uint8Array(q.length);for(let i=0;i<q.length;i++)u[i]=q.charCodeAt(i);return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()};
 const addJs=async f=>{if(await dinMag(f)){PR.f=(PR.f||0)+1;if(PR.t==='mașinile')prog(.05+.15*Math.min(1,PR.f/20),'mașinile');return true}return addJs0(f)};
-const addJs0=(f,n=0)=>new Promise(ok=>{const e=document.createElement('script');e.src='masini/'+f+'.js?v=1c441b4b';e.onload=()=>{PR.f=(PR.f||0)+1;if(PR.t==='mașinile')prog(.05+.15*Math.min(1,PR.f/20),'mașinile');ok(true)};e.onerror=()=>{e.remove();if(n<2)setTimeout(()=>addJs0(f,n+1).then(ok),400+n*900);else{console.warn('nu s-a încărcat '+f);ok(false)}};document.head.append(e)});
+const addJs0=(f,n=0)=>new Promise(ok=>{const e=document.createElement('script');e.src='masini/'+f+'.js?v=70b1278d';e.onload=()=>{PR.f=(PR.f||0)+1;if(PR.t==='mașinile')prog(.05+.15*Math.min(1,PR.f/20),'mașinile');ok(true)};e.onerror=()=>{e.remove();if(n<2)setTimeout(()=>addJs0(f,n+1).then(ok),400+n*900);else{console.warn('nu s-a încărcat '+f);ok(false)}};document.head.append(e)});
 /* [masă, cât de des apare în trafic] */
 const NC=['alhambra','jetta','tesla','octcombi','hiace','exeo','toledo','sq8','golf8','oct14','oct25','taigo'];
 const FLEET={logan:[1080,17],sandero:[1110,9],duster:[1290,10],golf4:[1180,12],octcombi:[1400,9],oct14:[1310,9],jetta:[1320,7],toledo:[1280,5],exeo:[1430,2],alhambra:[1680,5],golf8:[1350,4],taigo:[1220,4],oct25:[1420,3],audi:[1540,4],a8:[1870,1.5],sq8:[2580,1],tesla:[1980,1.5],hiace:[1880,5]};
@@ -3271,14 +3271,14 @@ function drawSignals(){if(!sigLamps)return;const c=new THREE.Color();sigList.for
 /* ================= ȘCOALA DE ȘOFERI ================= */
 const newExam=()=>({p:0,km:0,list:[],over:false,cd:{},ov:0,side:0,walk:0,wrong:0,near:0,node:null,minV:9,sigT:{L:-9,R:-9}});
 function fault(text,pts){
- if(!opts.rules){offence(text);return}if(!exam||exam.over||!car)return;const t=clock;if(exam.cd[text]&&t-exam.cd[text]<7)return;exam.cd[text]=t;exam.p+=pts;exam.list.unshift({text,pts,t});explain(text);burst(700,.35,.16,'bandpass');
+ if(!opts.rules){offence(text);return}if(EXZ.on&&EXZ.m&&EXZ.m.st&&/contrasens|[Nn]esemnaliz|trotuar|sens interzis|carosabil/.test(text)&&EXZ.m.k!=='opreste')return;if(!exam||exam.over||!car)return;const t=clock;if(exam.cd[text]&&t-exam.cd[text]<7)return;exam.cd[text]=t;exam.p+=pts;exam.list.unshift({text,pts,t});explain(text);burst(700,.35,.16,'bandpass');
  const d=document.createElement('div');d.textContent=opts.expl?'−'+pts+' puncte':'−'+pts+'  '+text;d.className=pts>=21?'big':'';$('toasts').prepend(d);setTimeout(()=>d.remove(),5200);
  if(exam.p>=21)endExam(false);showExam();
 }
-function showExam(){$('exam').hidden=!opts.rules;if(!opts.rules||!exam)return;$('exam').firstElementChild.textContent='Penalizare: '+exam.p+' din 21';$('exam').lastElementChild.textContent=exam.km.toFixed(1).replace('.',',')+' km din 3';$('exam').className='box'+(exam.p>=12?' warn':'')}
-function endExam(ok){exam.over=true;MOD.hold=1;const b=$('result');b.hidden=false;b.querySelector('h2').textContent=ok?'ADMIS ✔':'RESPINS';b.querySelector('h2').className=ok?'ok':'no';b.querySelector('p').textContent=ok?'3 km parcurși, '+exam.p+' puncte de penalizare.':exam.p+' puncte de penalizare (limita este 21).';
+function showExam(){$('exam').hidden=!opts.rules;if(!opts.rules||!exam)return;$('exam').firstElementChild.textContent='Penalizare: '+exam.p+' din 21';$('exam').lastElementChild.textContent=(EXZ.on?'Proba '+Math.min(EXZ.i+1,EXZ.L.length)+' din '+EXZ.L.length:exam.km.toFixed(1).replace('.',',')+' km din 3');$('exam').className='box'+(exam.p>=12?' warn':'')}
+function endExam(ok){const nm=exam.nm;if(EXZ.on)exzGata();exam.over=true;MOD.hold=1;const b=$('result');b.hidden=false;b.querySelector('h2').textContent=ok?'ADMIS ✔':'RESPINS';b.querySelector('h2').className=ok?'ok':'no';b.querySelector('p').textContent=ok?(nm!==undefined?nm+(nm===1?' manevră reușită':' manevre reușite')+' din 7, ':'3 km parcurși, ')+exam.p+' puncte de penalizare.':exam.p+' puncte de penalizare (limita este 21).';
  const u=b.querySelector('ul');u.textContent='';for(const f of exam.list.slice(0,4)){const li=document.createElement('li');li.textContent=f.text+' – '+f.pts+' puncte. '+(opts.expl?why(f.text):'');u.append(li)}$('again2').hidden=false;$('again2').textContent='Probă nouă';$('free').textContent='Continuare fără probă';$('redo2').hidden=ok||!exam.redo;$('expl').hidden=true}
-function startExam(){MOD.hold=0;exam=newExam();HIST=[];$('expl').hidden=true;$('result').hidden=true;$('toasts').textContent='';showExam()}
+function startExam(){MOD.hold=0;exam=newExam();HIST=[];$('expl').hidden=true;$('result').hidden=true;$('toasts').textContent='';if(opts.exv==='examen'&&opts.rules&&net&&car)exzStart();else exzGata();showExam()}
 /* o mașină cu prioritate a trebuit să frâneze din cauza jucătorului */
 function forcedBrake(o){if(!exam||!exam.node||!exam.lane)return;const n=exam.node,l=o.path.lane?o.path:o.path.a;if(l.to!==n||l===exam.lane)return;const c=o.path.lane?o.conn:o.path;if(n.sig?signal(l)===0&&signal(exam.lane)===2:hasPriority(exam.lane,exam.turn,l,c))fault('Neacordarea priorității de trecere unui vehicul',21)}
 function rulesStep(dt){
@@ -3307,7 +3307,7 @@ function rulesStep(dt){
  // distanța față de mașina din față
  let close=false;if(v>5)for(const o of npc){if(o.free||o.robot)continue;const l=toLocal(c,o);if(Math.abs(l.x)<1.2&&l.z>0&&l.z-o.t.hl-2.3<v*.55&&Math.cos(o.a-c.a)>.8)close=true}x.near=close?x.near+dt:Math.min(0,x.near+dt);if(x.near>2){fault('Nepăstrarea distanței față de vehiculul din față',9);x.near=-6}
  // verdictul vine la urmă, după toate abaterile din acest pas
- if(!x.over&&opts.rules){if(c.fwd>0&&r&&r.d<0)x.km+=v*dt/1000;if(x.km>=3&&x.p<21)endExam(true)}
+ if(!x.over&&opts.rules){if(c.fwd>0&&r&&r.d<0)x.km+=v*dt/1000;if(x.km>=3&&x.p<21&&!EXZ.on)endExam(true)}
  showExam();
 }
 /* semnalizatoare jucător: +1 stânga, -1 dreapta */
@@ -3330,7 +3330,7 @@ function ccStep(i){if(!CC.on)return i;if(i.back||i.hand||car.dead||car.sink||car
 
 function setBlink(d){blinkP=blinkP===d?0:d}
 function blinkOff(h){if(blinkP&&Math.sign(h)===blinkP&&Math.abs(h)>.6)blinkP=0}
-function lifeStep(dt,faraDesen){clock+=dt;semStep(dt);npcStep(dt);copsStep(dt);salStep(dt);accStep(dt);vnStep(dt);curStep(dt);fugStep(dt);noiStep(dt);for(const o of parked)if(o.free){o.freeT+=dt;freeStep(o,dt)}npcAtinge(dt);separate();pedStep(dt);viataStep(dt);lesaStep(dt);rulesStep(dt);histStep(dt);modStep(dt);if(blinkP){const p=Math.floor(clock*2.5);if(p!==tick){tick=p;burst(p%2?2600:1900,.12,.03,'highpass')}}if(!faraDesen)lifeDraw()}
+function lifeStep(dt,faraDesen){clock+=dt;semStep(dt);npcStep(dt);copsStep(dt);salStep(dt);accStep(dt);vnStep(dt);curStep(dt);rapStep(dt);fugStep(dt);noiStep(dt);for(const o of parked)if(o.free){o.freeT+=dt;freeStep(o,dt)}npcAtinge(dt);separate();pedStep(dt);viataStep(dt);lesaStep(dt);rulesStep(dt);histStep(dt);modStep(dt);if(blinkP){const p=Math.floor(clock*2.5);if(p!==tick){tick=p;burst(p%2?2600:1900,.12,.03,'highpass')}}if(!faraDesen)lifeDraw()}
 function lifeDraw(){furtunDraw();drawVehicles();copDraw();salDraw();accDraw();busDraw();curDraw();drawPeds();drawDogs();drawSignals()}
 function beep(D){if(!au)return;const t=au.x.currentTime,g=au.x.createGain();g.gain.value=.14*Math.max(.1,1-D/40);g.gain.setTargetAtTime(0,t+.35,.03);g.connect(au.out);for(const f of[370,466]){const o=au.x.createOscillator();o.type='sawtooth';o.frequency.value=f;o.connect(g);o.start();o.stop(t+.6)}}
 
@@ -3594,7 +3594,7 @@ function render(dt,snap){
  camA=snap?c.a:camA+wrap(ta-camA)*(1-Math.exp(-dt*5));
  const fx=Math.sin(camA),fz=Math.cos(camA),sh=c.shake*.18;c.shake=Math.max(0,c.shake-dt*2.2);
  let fov=60;
- if(camMode===1){const hx=Math.sin(c.a),hz=Math.cos(c.a),y=s.position.y+(c.sink?c.y:0);camera.position.set(c.x+hx*.55,1.22+y+c.gy,c.z+hz*.55);{const A=c.a+orbit.y;look.set(c.x+Math.sin(A)*20,c.gy+.55+y-(c.pitch+c.tp)*20-orbit.p*14,c.z+Math.cos(A)*20)}fov=66}
+ if(camMode===1){const hx=Math.sin(c.a),hz=Math.cos(c.a),y=s.position.y+(c.sink?c.y:0);const t=CAR.t,zc=t?t.u[1]+.02:.8,yc=t?t.top(t.u[1]+.10)+.20:1.15;camera.position.set(c.x+hx*zc,yc+y+c.gy,c.z+hz*zc);{const A=c.a+orbit.y;look.set(c.x+hx*zc+Math.sin(A)*20,c.gy+yc-1.9+y-(c.pitch+c.tp)*20-orbit.p*14,c.z+hz*zc+Math.cos(A)*20)}fov=68}
  else if(camMode===3){camera.position.set(c.x-fx,110*orbit.zoom+c.gy,c.z-fz);look.set(c.x,c.gy,c.z)}
  else{
   let D=(camMode===2?11:5.9+v*.035)*orbit.zoom*(camera.aspect<1?1.45:1),el=clamp((camMode===2?.39:.17)+orbit.p,-.06,1.4);const A=camA+orbit.y,ox=Math.sin(A),oz=Math.cos(A),ce=Math.cos(el),ah=Math.cos(orbit.y)>.7?3*(1-Math.abs(orbit.y)):0;
@@ -3663,7 +3663,7 @@ async function city(school,mode){startAudio();opts.rules=school;applyOpts();if(!
 $('goTaxi').onclick=()=>city(false,'taxi');$('goGar').onclick=async()=>{await city(false);showMenu(true);document.querySelector('#menuP [data-tab=masina]').click()};
 $('goCity').onclick=()=>city(false);$('goSchool').onclick=()=>city(true);
 /* mod de joc */
-function showMode(){document.body.classList.toggle('rules',!!opts.rules);const k=opts.rules?'scoala':NAV&&MOD.k==='plimbare'?'traseu':MOD.k;document.querySelectorAll('#mode button').forEach(b=>b.className=b.dataset.m===k?'on':'')}
+function showMode(){window.exvF&&exvF();document.body.classList.toggle('rules',!!opts.rules);const k=opts.rules?'scoala':MOD.k;document.querySelectorAll('#mode button').forEach(b=>b.className=b.dataset.m===k?'on':'')}
 function setMode(r){startMod(r?'scoala':'plimbare')}
 document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{showMenu(false);const m=b.dataset.m;if(m==='traseu')return mapPick();askLeave(()=>startMod(m),m===MOD.k?'Da, de la capăt':'Da, schimb')});
 {const show=()=>document.querySelectorAll('#stilS button').forEach(b=>b.className=b.dataset.v===opts.stil?'on':'');document.querySelectorAll('#stilS button').forEach(b=>b.onclick=()=>{if(car&&raceLock())return;opts.stil=b.dataset.v;PT.n=0;stilApply();applyOpts();show()});show();setTimeout(stilApply);
@@ -3713,7 +3713,7 @@ $('cam').onclick=e=>{nextCam();e.target.blur()};
 /* repararea în cursă costă 5 secunde */
 function fixCar(){if(inRace()){if(MOD.st===1)return;MOD.t+=3;note('Reparare: +3 secunde')}else if(viu()&&VN.pk&&VN.pk.bl)return note('Roata e blocată. Întâi se plătește deblocarea');if(REP.on||RST.on||FS.st&&FS.st<5||COP.st==='walk')return;const h=car.health,k=inRace()?0:repCost(car),f=()=>{const r=roadAt(car),up=Math.abs(car.gy-groundY(car.x,car.z))<.4;if(up&&!car.lost&&r&&r.d<-.6&&!npc.some(o=>Math.hypot(o.x-car.x,o.z-car.z)<5&&Math.abs(toLocal(car,o).x)<1.7)&&!inBuilding(car)){const p={x:car.x,z:car.z,a:car.a};place(p)}else respawn(car);if(k)plata(k,'reparație')};if(car.sink||h>.985&&!car.lost&&!car.pana)return f();repStart(f)}
 $('reset').onclick=$('msg').lastChild.onclick=e=>{if(running)fixCar();e.target.blur()};
-function showMenu(on){if(on)diag();$('menuP').hidden=!on;baniArata();if(GAR.k==='garaj'&&!on)garView('');else if(on&&car&&document.querySelector('#menuP nav .on').dataset.tab==='masina')garView('garaj');if(on){for(const k in keys)keys[k]=false;joyEnd();running=false;if(au&&car)soundStep(car)}else if(car&&$('start').style.display==='none')running=true;$('goFort').hidden=!FORT}
+function showMenu(on){if(on)diag();$('menuP').hidden=!on;baniArata();if(on)rapArata();if(GAR.k==='garaj'&&!on)garView('');else if(on&&car&&document.querySelector('#menuP nav .on').dataset.tab==='masina')garView('garaj');if(on){for(const k in keys)keys[k]=false;joyEnd();running=false;if(au&&car)soundStep(car)}else if(car&&$('start').style.display==='none')running=true;$('goFort').hidden=!FORT}
 $('more').onclick=e=>{document.body.classList.toggle('more');e.target.blur()};
 $('opt').onclick=e=>{e.target.blur();if(current)showMenu(true)};$('resume').onclick=()=>showMenu(false);
 $('menuP').addEventListener('pointerdown',e=>{if(e.target===$('menuP')&&!GAR.on)showMenu(false)});
@@ -3756,8 +3756,8 @@ function navSet(dest,opt){const r=findRoute(car,car.a,dest);if(!r)return null;NA
 function navOff(){NAV=null;if(navMesh)navMesh.visible=false}
 function navProject(r,p,fw){let b=r.s,d=1e9;for(let u=Math.max(0,r.s-12);u<=Math.min(r.P.len,r.s+(fw||60));u+=2){const q=pos(r.P,u),e=Math.hypot(q.x-p.x,q.z-p.z)+Math.abs(u-r.s)*.02;if(e<d){d=e;b=u}}return{s:b,d}}
 function navStep(dt){if(!NAV)return;const n=NAV;n.t-=dt;if(n.t>0)return;n.t=.2;const q=navProject(n,car);n.s=q.s;n.off=q.d>22?n.off+.2:0;
- if(n.off>1.6&&!n.fix){n.off=0;const r=findRoute(car,car.a,n.dest);if(r)NAV=Object.assign(r,{s:0,off:0,t:0,kind:n.kind,name:n.name})}navDraw()}
-function navDraw(){if(!NAV)return;
+ if(n.off>1.6&&!n.fix){n.off=0;const r=findRoute(car,car.a,n.dest);if(r)NAV=Object.assign(r,{s:0,off:0,t:0,kind:n.kind,name:n.name,mut:n.mut})}navDraw()}
+function navDraw(){if(!NAV)return;if(NAV.mut){if(navMesh)navMesh.visible=false;return}
  if(!navMesh||navMesh.parent!==scene){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(60*18),3));navMesh=new THREE.Mesh(g,atm(new THREE.MeshBasicMaterial({color:C('#1f86ff'),transparent:true,opacity:.62,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-8}),'none'));navMesh.frustumCulled=false;navMesh.renderOrder=-4.5;scene.add(navMesh)}
  const a=navMesh.geometry.attributes.position.array;let k=0,o=null;for(let i=0;i<=60;i++){const u=NAV.s+4+i*3;if(u>NAV.P.len)break;const p=pos(NAV.P,u),y=G(p.x,p.z)+.05,w=.42,c=[p.x-p.dz*w,y,p.z+p.dx*w,p.x+p.dz*w,y,p.z-p.dx*w];if(o){a.set([...o,c[0],c[1],c[2],o[3],o[4],o[5],c[3],c[4],c[5],c[0],c[1],c[2]],k*18);k++}o=c}
  navMesh.geometry.setDrawRange(0,k*6);navMesh.geometry.attributes.position.needsUpdate=true;navMesh.visible=k>0}
@@ -3827,7 +3827,7 @@ const datornic=()=>opts.viu!==false&&!FUN()&&!opts.rules&&bani()<DATL;
 function datStep(v){if(!datornic()||MOD.k==='taxi'||MOD.k==='scoala'||v>1||car.dead||car.lost||car.sink||REP.on||COP.st!=='calm'||ACC.a&&ACC.a.t<4||VN.plt)return;startMod('taxi')}
 const FUN=()=>opts.stil==='fun';let POW=1,FG=1,DMG=1;
 function stilApply(){POW=FUN()?1.75:1;FG=FUN()?1.18:1;DMG=FUN()?.4:1}
-function startMod(k){if(!car)return;const dat=datornic()&&k!=='scoala';if(dat)k='taxi';for(let i=peds.length-1;i>=0;i--)if(peds[i].mod)peds.splice(i,1);doorSet(-1,false);COP.hold=0;for(let i=npc.length-1;i>=0;i--)if(npc[i].rival)npc.splice(i,1);modClear();navOff();$('result').hidden=true;$('expl').hidden=true;$('cnt').textContent='';$('toasts').textContent='';task(null);Object.assign(MOD,{k,st:0,t:0,hold:0,sum:0,n:0,cl:null});opts.rules=k==='scoala';syncCar();if(opts.rules){copsOff();startExam()}else exam=opts.pol?newExam():null;if(SAL.v)SAL.T=999;noiSync();$('rapB').hidden=!NOI.on;applyOpts();showMode();showCars();blinkP=0;
+function startMod(k){if(!car)return;if(EXZ.on)exzGata();const dat=datornic()&&k!=='scoala';if(dat)k='taxi';for(let i=peds.length-1;i>=0;i--)if(peds[i].mod)peds.splice(i,1);doorSet(-1,false);COP.hold=0;for(let i=npc.length-1;i>=0;i--)if(npc[i].rival)npc.splice(i,1);modClear();navOff();$('result').hidden=true;$('expl').hidden=true;$('cnt').textContent='';$('toasts').textContent='';task(null);Object.assign(MOD,{k,st:0,t:0,hold:0,sum:0,n:0,cl:null});opts.rules=k==='scoala';syncCar();if(opts.rules){copsOff();startExam()}else exam=opts.pol?newExam():null;if(SAL.v)SAL.T=999;noiSync();$('rapB').hidden=!NOI.on;applyOpts();showMode();showCars();blinkP=0;
  if(dat)setTimeout(()=>note('Datorie peste 10.000 lei: se plătește din taxi. Fiecare client scade cel puțin 1.000 lei'),900);
  if(k==='taxi')taxiNext();else if(k==='cursa')raceStart();else if(k==='traseu')mapPick()}
 /* destinații cu nume, din hartă */
@@ -3875,11 +3875,50 @@ function funStep(dt){if(!FUN()||opts.rules)return;const v=Math.hypot(car.vx,car.
 function mapPick(){edOpen(true)}
 function pickDest(w,name){const r=findRoute(car,car.a,w);if(!r){edSay('Nu există drum până acolo');return}ED.r=Object.assign(r,{name:name||''});$('edGo').className='ok';{const X=r.P.pts.map(p=>p.x),Z=r.P.pts.map(p=>p.z),x0=Math.min(...X),x1=Math.max(...X),z0=Math.min(...Z),z1=Math.max(...Z),c=$('edC');ED.x=(x0+x1)/2;ED.z=(z0+z1)/2;ED.k=clamp(Math.min((c.clientWidth-80)/(x1-x0+1),(c.clientHeight-190)/(z1-z0+1)),.12,4);ED.z-=45/ED.k}$('edTip').textContent=(name?name+': ':'')+kmT(r.P.len)+', cam '+Math.max(1,Math.round(r.P.len/9/60))+' min';edDraw()}
 function modStep(dt){navStep(dt);funStep(dt);if(copHud())return;const amb=SAL.v&&SAL.near||accMv();taskQ=!!amb;try{misStep(dt)}finally{taskQ=false}if(amb&&!(SAL.v&&salHud()))accHud()}
-function misStep(dt){
+function misStep(dt){if(EXZ.on&&opts.rules)return exzStep(dt);
  if(MOD.k==='taxi')taxiStep(dt);else if(MOD.k==='cursa')raceStep(dt);
- else if(NAV){const h=navHint(),e=NAV.end;task(h[0],h[1],h[2]+(FUN()&&PT.n?' · '+Math.round(PT.n)+' puncte':''));if(Math.hypot(car.x-e.x,car.z-e.z)<13){note(NAV.name?'Destinație atinsă: '+NAV.name:'Destinație atinsă');navOff();modClear();MOD.k='plimbare';showMode();task(null);if(NOI.on&&NOI.R.km>.4)raport()}}
+ else if(NAV){const h=navHint(),e=NAV.end;task(h[0],h[1],h[2]+(FUN()&&PT.n?' · '+Math.round(PT.n)+' puncte':''));if(Math.hypot(car.x-e.x,car.z-e.z)<13){note(NAV.name?'Destinație atinsă: '+NAV.name:'Destinație atinsă');navOff();modClear();MOD.k='plimbare';showMode();task(null)}}
  else if(FUN()&&PT.n&&!opts.rules)task('★',Math.round(PT.n)+' puncte','derapaje și treceri la milimetru');else task(null)}
 function modHit(v,isCar){if(MOD.k==='taxi'&&MOD.st===2)MOD.cf-=v*5;if(FUN()&&isCar&&v>4){PT.n+=v*6}}
+/* ================= EXAMENUL AUTO =================
+   Instructorul cere pe rând, în scris: viraje, parcare cu fața, cu spatele și laterală, mers înapoi, întoarcere, pornire în rampă, oprire pe dreapta. */
+const EXZ={on:0,L:[],i:-1,m:null,out:[],obj:[]};
+const EXN={fata:'Parcare cu fața',spate:'Parcare cu spatele',lateral:'Parcare laterală',inapoi:'Mers înapoi',intoarcere:'Întoarcerea vehiculului',rampa:'Pornire în rampă',opreste:'Oprire pe dreapta'};
+function exzGata(){for(const o of EXZ.obj)if(o.parent){o.parent.remove(o);o.traverse(m=>{if(m.geometry)m.geometry.dispose()})}EXZ.obj=[];if(EXZ.on&&NAV){navOff()}for(const o of EXZ.out)if(!parked.includes(o)&&(!car||Math.hypot(o.x-car.x,o.z-car.z)>4))parked.push(o);EXZ.out=[];EXZ.on=0;EXZ.m=null;EXZ.L=[];EXZ.i=-1}
+function exzStart(){exzGata();if(opts.exv!=='examen'||!opts.rules||!net||!GEO)return;const a=['fata','spate','lateral'].sort(()=>Math.random()-.5),b=['inapoi','intoarcere','rampa'].sort(()=>Math.random()-.5);EXZ.L=[a[0],b[0],a[1],b[1],a[2],b[2],'opreste'];EXZ.on=1;EXZ.i=-1;EXZ.t=0;EXZ.ok=0;exzUrm();note('„Bună ziua! Centura, oglinzile și pornim când e liber.”')}
+function exzUrm(){for(const o of EXZ.obj)if(o.parent){o.parent.remove(o)}EXZ.obj=[];navOff();EXZ.i++;const k=EXZ.L[EXZ.i];if(!k){const n=EXZ.ok,p=exam.p;exzGata();exam.nm=n;endExam(p<21);return}
+ let m=null;for(let i=0;i<4&&!m;i++)m=exzLoc(k,i);if(!m){exzUrm();return}EXZ.m=Object.assign(m,{k,t:0,st:0,f:0,b:0,ok:0,hint:''});
+ if(m.dest){const r=findRoute(car,car.a,m.dest);if(!r){exzUrm();return}NAV=Object.assign(r,{s:0,off:0,t:0,mut:1,name:''})}}
+/* un loc de parcare potrivit: în locul unei mașini parcate lângă stradă */
+function exzLoc(k,inc){const D=inc?900:520;
+ if(k==='fata'||k==='spate'||k==='lateral'){const L=[];for(const o of parked){if(o.bad||o.cp||o.amb||o.mol||o.trg||o.ev||inLocatar(o))continue;const d=Math.hypot(o.x-car.x,o.z-car.z);if(d<70||d>D)continue;const r=nearestRoad(o);if(!r||!r.s||r.d>(k==='lateral'?2.2:4.5))continue;const s=r.s,l=Math.hypot(s.b.x-s.a.x,s.b.z-s.a.z)||1,c=Math.abs(((s.b.x-s.a.x)*Math.sin(o.a)+(s.b.z-s.a.z)*Math.cos(o.a))/l);if(k==='lateral'?c<.96:c>.80)continue;
+   // cât loc e în față și în spate
+   let g=9;for(const q of parked)if(q!==o&&Math.abs(q.x-o.x)<12&&Math.abs(q.z-o.z)<12){const e=toLocal(o,q);if(k==='lateral'){if(Math.abs(e.x)<1.6)g=Math.min(g,Math.abs(e.z))}else if(Math.abs(e.z)<3)g=Math.min(g,Math.abs(e.x))}if(k==='lateral'?g<5.6:g<2.5)continue;if(!laneNear(o,undefined,k==='lateral'?9:14))continue;L.push({o,w:Math.abs(d-190)+(k==='lateral'?-Math.min(g,8)*18:0)+Math.random()*90})}
+  if(!L.length)return null;L.sort((a,b)=>a.w-b.w);let B=null;for(const{o}of L.slice(0,9)){const r=findRoute(car,car.a,o);if(r&&(!B||r.P.len<B[1]))B=[o,r.P.len];if(B&&B[1]<560)break}if(B){const o=B[0];parked.splice(parked.indexOf(o),1);EXZ.out.push(o);const m={loc:o,x:o.x,z:o.z,a:o.a,hw:k==='lateral'?1.35:1.42,hl:k==='lateral'?3.05:2.75,dest:o};exzDesen(m);return m}return null}
+ if(k==='inapoi'||k==='intoarcere'){const L=net.lanes.filter(l=>l.c>=1&&l.c<=2&&l.len>46&&!l.e.w.r.one&&!l.e.w.r.round&&!l.e.w.long&&l.W>5.2&&!l.ob&&(()=>{const p=pos(l,l.len/2),d=Math.hypot(p.x-car.x,p.z-car.z);return d>60&&d<D&&Math.abs(G(p.x,p.z))<.05})());let B=null;for(let i=0;i<14&&L.length;i++){const l=L[Math.random()*L.length|0],p=pos(l,l.len*.5),r=findRoute(car,car.a,p);if(r&&(!B||r.P.len<B[1]))B=[p,r.P.len];if(B&&B[1]<480)break}return B&&B[1]<1500?{dest:B[0],x:B[0].x,z:B[0].z,R:12}:null}
+ if(k==='rampa'){const h=p=>(REL.on?T0(p.x,p.z):0)+G(p.x,p.z),L=[];for(const l of net.lanes){if(l.len<30||l.c<1||l.e.w.r.round||l.e.w.fort)continue;const u=l.len*.5,a=pos(l,u-6),b=pos(l,u+6),d=Math.hypot(a.x-car.x,a.z-car.z);if(d<80||d>D*1.8)continue;const g=(h(b)-h(a))/12;if(g>.035&&g<.16)L.push([d-g*2500,pos(l,u)])}if(!L.length)return null;L.sort((a,b)=>a[0]-b[0]);let B=null;for(const q of L.slice(0,8)){const r=findRoute(car,car.a,q[1]);if(r&&(!B||r.P.len<B[1]))B=[q[1],r.P.len]}return B?{dest:B[0],x:B[0].x,z:B[0].z,R:14}:null}
+ return{x:car.x,z:car.z,R:1e9}}
+/* locul se vede de departe: chenar galben pe asfalt și o lumină slabă */
+function exzDesen(m){const g=new THREE.Group(),mt=atm(new THREE.MeshBasicMaterial({color:C('#ffcf2e'),transparent:true,opacity:.9,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-12}),'none'),P=[],I=[],add=(x0,x1,z0,z1)=>{const o=P.length/3;for(const[x,z]of[[x0,z0],[x1,z0],[x1,z1],[x0,z1]]){const q=toWorld(m,{x,z});P.push(q.x,groundY(q.x,q.z)+.035,q.z)}I.push(o,o+1,o+2,o,o+2,o+3)},w=m.hw,l=m.hl;add(-w,w,l-.12,l);add(-w,w,-l,-l+.12);add(-w,-w+.12,-l,l);add(w-.12,w,-l,l);
+ const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute(P,3));q.setIndex(I);const e=new THREE.Mesh(q,mt);e.frustumCulled=false;e.renderOrder=-4;g.add(e);const b=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,9,20,1,true),atm(new THREE.MeshBasicMaterial({color:C('#ffcf2e'),transparent:true,opacity:.16,depthWrite:false,side:THREE.DoubleSide,fog:false}),'none'));b.position.set(m.x,G(m.x,m.z)+4.5,m.z);g.add(b);scene.add(g);EXZ.obj.push(g);m.lum=b}
+const exzBun=t=>{EXZ.ok++;note('„'+(t||['Bine.','Foarte bine.','Corect.','În regulă, mergem mai departe.'][Math.random()*4|0])+'”');burst(1200,.2,.05);exzUrm()};
+function exzRau(t,p){const m=EXZ.m;fault(t,p||6);if(exam.over){return}note('„Mergem mai departe.”');exzUrm()}
+const exzSari=()=>{if(EXZ.on&&EXZ.m)exzRau('Manevră neexecutată: '+EXN[EXZ.m.k].toLowerCase(),9)};
+/* ce spune instructorul despre drum */
+function exzDrum(){const n=NAV,t=n&&n.T.find(q=>q.s>n.s-3);if(!n)return['▲','Înainte',''];if(n.off>.5)return['↺','Nu pe aici. Se întoarce unde se poate',''];const L=n.P.len-n.s;if(!t||t.s-n.s>L)return['▲','Înainte, încă '+kmT(L),''];const d=t.s-n.s;if(d>170)return['▲','Mergem înainte',''];const c=d>45?'În '+kmT(d)+', ':'Aici, ';if(t.ring)return['⟲',c+'în sensul giratoriu ieșirea '+t.ex,''];return[t.ang>=2.6?'↶':t.ang>0?'↰':'↱',c+(t.ang>=2.6?'întoarcem':t.ang>0?'la stânga':'la dreapta'),'']}
+function exzStep(dt){const m=EXZ.m;if(!m||!exam||exam.over)return task(null);const v=Math.hypot(car.vx,car.vz),d=Math.hypot(car.x-m.x,car.z-m.z),nr=(EXZ.i+1)+' din '+EXZ.L.length+' · '+EXN[m.k];m.t+=dt;
+ if(NAV&&NAV.off>1.4&&!m.gr){m.gr=1;fault('Nerespectarea traseului indicat',3)}else if(NAV&&!NAV.off)m.gr=0;
+ if(m.t>420)return exzRau('Timp depășit la: '+EXN[m.k].toLowerCase(),6);
+ if(m.loc){if(m.lum)m.lum.material.opacity=.10+.07*Math.sin(clock*3);if(d>26){m.st=0;const h=exzDrum();return task(h[0],h[1],nr)}if(!m.st){m.st=1;m.t1=0;navOff()}m.t1+=dt;if(d<3.4){if(car.fwd>.15)m.f+=car.fwd*dt;else if(car.fwd<-.15)m.b-=car.fwd*dt}else if(d>7)m.f=m.b=0;
+  const hl=CAR.t?CAR.t.hl:2.2,hw=CAR.t?CAR.t.hw:.9;let ix=0,iz=0;for(const[a,b]of[[1,1],[-1,1],[1,-1],[-1,-1]]){const q=toLocal(m,toWorld(car,{x:a*(hw-.06),z:b*(hl-.1)}));if(Math.abs(q.x)>Math.abs(ix))ix=q.x;if(Math.abs(q.z)>Math.abs(iz))iz=q.z}const pe=Math.abs(ix)<m.hw+.12&&Math.abs(iz)<m.hl+.35,dr=Math.abs(Math.sin(car.a-m.a))<.17;
+  task('P',m.k==='fata'?'Parcăm cu fața în locul marcat':m.k==='spate'?'Parcăm cu spatele în locul marcat':'Parcare laterală, cu spatele, în locul marcat',v<.15&&d<6?(pe&&dr?'Stăm pe loc…':!dr&&d<3.5?'Mașina e strâmbă':'Mai e puțin de potrivit'):nr);
+  if(pe&&dr&&v<.15){m.ok+=dt;if(m.ok>1.4){if(m.k==='spate'&&m.b<m.f)return exzRau('Parcarea cerută era cu spatele',6);if(m.k==='fata'&&m.f<m.b)return exzRau('Parcarea cerută era cu fața',6);const g=Math.abs(toLocal(m,car).x);exzBun(g<.18?'Perfect la mijloc.':undefined)}}else m.ok=0;if(m.t1>150)exzRau('Parcarea nu a fost terminată la timp',6);return}
+ if(m.k==='opreste'){task('■','Oprim pe dreapta, unde se poate',nr);if(v>3)m.st=1;if(m.st&&v<.12){m.ok+=dt;if(m.ok>1.2){const r=roadAt(car),g=r&&r.d<0?-r.d-(CAR.t?CAR.t.hw:.9)-(r.s.park||0):0;if(net.crosses.some(k=>Math.hypot(k.x-car.x,k.z-car.z)<9)||net.nodes.some(n=>n.real&&Math.hypot(n.p.x-car.x,n.p.z-car.z)<n.R+5))return exzRau('Oprire în loc nepermis: prea aproape de trecere sau de intersecție',6);if(g>1.3)return exzRau('Oprirea nu s-a făcut lângă marginea din dreapta',3);exzBun('Oprim aici. Motorul, frâna de mână.')}}else m.ok=0;return}
+ if(!m.st){if(d>m.R&&!(d<m.R+14&&v<.3)){const h=exzDrum();return task(h[0],h[1],nr)}m.st=1;navOff();m.t1=0}
+ m.t1+=dt;
+ if(m.k==='inapoi'){if(m.st===1){task('■','Oprim aici, apoi mergem înapoi 15 metri, drept',nr);if(v<.15){m.st=2;m.o={x:car.x,z:car.z,a:car.a};m.dev=0}return}const l=toLocal(m.o,car);m.dev=Math.max(m.dev,Math.abs(l.x));task('▼','Înapoi, drept: '+Math.max(0,-l.z).toFixed(0)+' din 15 m',m.dev>.6?'Se abate din linie':nr);if(l.z>6)return exzRau('Mersul înapoi nu a fost executat',6);if(m.dev>1.3)return exzRau('Mers înapoi în afara liniei',6);if(-l.z>=15)return exzBun('Bine. Oprim.');if(m.t1>110)exzRau('Mersul înapoi nu a fost terminat la timp',6);return}
+ if(m.k==='intoarcere'){if(!m.o){m.o={x:car.x,z:car.z,a:car.a};m.sch=0;m.sg=1}const D=Math.hypot(car.x-m.o.x,car.z-m.o.z),h=Math.abs(wrap(car.a-m.o.a)),sg=car.fwd>.3?1:car.fwd<-.3?-1:m.sg;if(sg!==m.sg){m.sg=sg;m.sch++}task('↶','Întoarcem aici, din mai multe mișcări',h>2.75?'Drept și înainte':'Cât de puține mișcări · '+nr);if(h>2.8&&v>1.2){exzBun(m.sch<=2?'Din trei mișcări, bine.':undefined);return}if(D>45&&h<1)return exzRau('Întoarcerea nu a fost executată',6);if(m.t1>130)exzRau('Întoarcerea nu a fost terminată la timp',6);return}
+ if(m.k==='rampa'){if(m.st===1){task('■','Oprim în rampă și așteptăm',nr);if(v<.12){m.ok+=dt;if(m.ok>2.6){m.st=2;m.o={x:car.x,z:car.z,a:car.a};m.mn=0}}else m.ok=0;return}const l=toLocal(m.o,car);m.mn=Math.min(m.mn,l.z);task('▲','Pornim fără să dăm înapoi',m.mn<-.12?'Mașina a dat înapoi '+Math.round(-m.mn*100)+' cm':nr);if(m.mn<-.6)return exzRau('Mașina a coborât înapoi la pornirea în rampă',6);if(l.z>5)return exzBun();if(m.t1>90)exzRau('Pornirea în rampă nu a fost făcută la timp',6)}}
 /* ================= POLIȚIA ================= */
 const COP={st:'calm',t:0,uns:0,near:0,list:[],g:[]},PA=216.25; // valoarea punctului-amendă din a doua jumătate a anului 2026
 /* abaterea → puncte-amendă, la minimul clasei */
@@ -4207,10 +4246,19 @@ function combStep(dt){const v=Math.hypot(car.vx,car.vz);if(!viu()||car.sink)retu
    Un buget de joc: din el ies amenzile, parcarea, deblocarea, plinul și reparațiile; intră din taxi, din cursă și din condus fără abateri. Poate trece și pe minus. */
 const BANI0=1500,BN={L:[],km:0};
 const bani=()=>{if(opts.baniV!==2){opts.baniV=2;opts.bani=BANI0;opts.baniL=[]}return opts.bani===undefined?(opts.bani=BANI0):opts.bani};
-function plata(v,ce,ori){if(!v||!viu()&&!(ori&&opts.viu!==false))return;opts.bani=Math.round((bani()-v)*100)/100;BN.L.unshift((v>0?'−':'+')+lei(Math.abs(v))+' · '+ce);BN.L.length=Math.min(BN.L.length,12);opts.baniL=BN.L;baniArata();const e=$('bani');e.classList.remove('sus','jos');void e.offsetWidth;e.classList.add(v>0?'jos':'sus');note((v>0?'−':'+')+lei(Math.abs(v))+' · '+ce);try{localStorage.setItem('tgneamt',JSON.stringify(opts))}catch(_){}}
+/* ================= RAPORTUL DE DRUM ================= */
+const rap0=()=>({km:0,t:0,vm:0,am:0,na:0,rep:0,cs:0,al:0,cz:0}),RAP={z:rap0(),s:0};
+const rapT=()=>opts.rapT||(opts.rapT=rap0());
+function rapStep(dt){if(!car||GAR.on)return;const v=Math.hypot(car.vx,car.vz);if(v<.3)return;for(const R of[RAP.z,rapT()]){R.km+=v*dt/1000;R.t+=dt;if(v*3.6>R.vm&&!car.air)R.vm=v*3.6}if((RAP.s+=dt)>20){RAP.s=0;try{localStorage.setItem('tgneamt',JSON.stringify(opts))}catch(_){}}}
+function rapBani(v,ce){for(const R of[RAP.z,rapT()]){if(v<0)R.cs-=v;else if(/amend|accident|radar|deblocarea/i.test(ce)){R.am+=v;R.na++}else if(/repara|platform|vulcaniz/i.test(ce))R.rep+=v;else R.al+=v}}
+const rapAcc=()=>{for(const R of[RAP.z,rapT()])R.cz++};
+function rapArata(){const e=$('rapT');if(!e)return;const T=rapT(),Z=RAP.z,km=v=>v.toFixed(1).replace('.',',')+' km',ore=s=>s<3600?secT(s)+' min':Math.floor(s/3600)+' h '+Math.floor(s%3600/60)+' min',L=[['Drum parcurs',r=>km(r.km)],['Timp la volan',r=>ore(r.t)],['Viteza cea mai mare',r=>Math.round(r.vm)+' km/h'],['Viteza medie',r=>r.t>5?Math.round(r.km/r.t*3600)+' km/h':'–'],['Amenzi',r=>r.na?r.na+' · '+lei(r.am):'niciuna'],['Accidente',r=>r.cz||'niciunul'],['Reparații și platformă',r=>r.rep?lei(r.rep):'–'],['Bani câștigați',r=>r.cs?lei(r.cs):'–'],['Combustibil, parcare, altele',r=>r.al?lei(r.al):'–']];e.textContent='';const tr=(a,h)=>{const r=document.createElement('tr');for(const t of a){const c=document.createElement(h||'td');c.textContent=t;r.append(c)}e.append(r)};tr(['','Acum','De la început'],'th');for(const[n,f]of L)tr([n,f(Z),f(T)]);
+ const R=NOI.R,u=$('rapL');u.textContent='';const a=(n,s,m)=>{if(n){const l=document.createElement('li');l.textContent=n===1?s:n+(n%100>=20||n%100===0?' de ':' ')+m;u.append(l)}};a(R.trec,'o mașină parcată pe trecere','mașini parcate pe trecere');a(R.trot,'o mașină pe trotuar','mașini pe trotuar');a(R.gropi,'o groapă luată în plin','gropi luate în plin');a(R.lucr,'un loc cu lucrări','locuri cu lucrări');a(R.dep,'o depășire riscată','depășiri riscate');a(R.caini,'un câine alergat după mașină','câini alergați după mașină');a(R.loc,'loc făcut unei sirene','sirene cărora li s-a făcut loc');a(R.sal,'o sirenă ținută în loc','sirene ținute în loc');$('rapH').hidden=!u.children.length}
+function plata(v,ce,ori){if(!v||!viu()&&!(ori&&opts.viu!==false))return;rapBani(v,ce);opts.bani=Math.round((bani()-v)*100)/100;BN.L.unshift((v>0?'−':'+')+lei(Math.abs(v))+' · '+ce);BN.L.length=Math.min(BN.L.length,12);opts.baniL=BN.L;baniArata();const e=$('bani');e.classList.remove('sus','jos');void e.offsetWidth;e.classList.add(v>0?'jos':'sus');note((v>0?'−':'+')+lei(Math.abs(v))+' · '+ce);try{localStorage.setItem('tgneamt',JSON.stringify(opts))}catch(_){}}
 function baniArata(){const e=$('bani'),b=bani();e.hidden=opts.viu===false||!!opts.rules;e.textContent=(b<0?'−':'')+lei(Math.abs(b));e.classList.toggle('minus',b<0);const u=$('baniL');if(u&&!$('menuP').hidden){$('baniT').textContent=(b<0?'Datorie: ':'În buzunar: ')+lei(Math.abs(b));u.textContent='';for(const t of BN.L){const l=document.createElement('li');l.textContent=t;u.append(l)}if(!BN.L.length){const l=document.createElement('li');l.textContent='Nicio plată încă';u.append(l)}}}
 if(Array.isArray(opts.baniL))BN.L=opts.baniL;
-$('bani').onclick=()=>{showMenu(true);document.querySelector('#menuP [data-tab=joc]').click();baniArata();$('baniT').scrollIntoView({block:'center'})};
+$('bani').onclick=()=>{showMenu(true);document.querySelector('#menuP [data-tab=raport]').click();baniArata()};$('rapZ').onclick=()=>{RAP.z=rap0();opts.rapT=rap0();applyOpts();rapArata()};
+{const f=()=>{$('exvB').hidden=!opts.rules;document.querySelectorAll('#exvS button').forEach(b=>b.className=b.dataset.v===(opts.exv||'liber')?'on':'')};document.querySelectorAll('#exvS button').forEach(b=>b.onclick=()=>{opts.exv=b.dataset.v;applyOpts();f();if(car&&opts.rules){showMenu(false);startExam()}});f();window.exvF=f}
 $('baniR').onclick=()=>{opts.bani=BANI0;BN.L=opts.baniL=[];applyOpts();baniArata()};
 /* 3 km fără abateri și fără lovituri aduc un mic bonus */
 function baniStep(dt){if(!viu())return;const v=Math.hypot(car.vx,car.vz);datStep(v);if(COP.st!=='calm'||ACC.a&&ACC.a.t<2||v*3.6>(car.limit||50)+12||car.health<(BN.h||0)-.02)BN.km=0;else BN.km+=v*dt/1000;BN.h=car.health;if(BN.km>=3){BN.km=0;plata(-100,'3 km fără abateri')}}
@@ -4335,7 +4383,7 @@ function vnStep(dt){usaStep(dt);if(!net||!GEO||!REAL.ok||!VN.sco)return;plinStep
  {const Q=VN.plt;if(Q&&Q.g){const o=Q.o,g=Q.g;g.visible=Math.hypot(o.x-car.x,o.z-car.z)<340;g.position.set(o.x,G(o.x,o.z),o.z);g.rotation.set(o.pitch||0,o.a,(o.roll||0)*.5,'YXZ');for(const w of g.w)w.rotation.x=o.spin;const on=performance.now()%700<350;g.f.material.color.setRGB(...(on?[2.4,1.1,.05]:[.4,.16,.01]))}}
  VN.t-=dt;if(VN.t<0){VN.t=.8;scoalaStep(dt);carutaStep(dt);const k=eTarg()?'T':'';if(k!==VN.key){VN.key=k;targPune(!!k)}if(VN.trg&&!VN.zis&&Math.hypot(VN.trg.x-car.x,VN.trg.z-car.z)<VN.trg.R+130){VN.zis=1;note('Zi de târg: aglomerație la Obor')}}
  // ce se poate face acum
- const v=Math.hypot(car.vx,car.vz),K=VN.pk,V=viu();let a=null,evL=null;if(COP.st==='calm'&&V&&!car.sink){const f=FUEL(),dM=VN.mol?Math.hypot(VN.mol.x-car.x,VN.mol.z-car.z):1e9,vz=VN.vul.concat(VN.srv).some(q=>q&&Math.hypot(q.x-car.x,q.z-car.z)<30);
+ const v=Math.hypot(car.vx,car.vz),K=VN.pk,V=viu();let a=null,evL=null;if(EXZ.on&&EXZ.m&&EXZ.m.st&&opts.rules)a=[EXN[EXZ.m.k],['Sari peste, 9 puncte',exzSari]];else if(COP.st==='calm'&&V&&!car.sink){const f=FUEL(),dM=VN.mol?Math.hypot(VN.mol.x-car.x,VN.mol.z-car.z):1e9,vz=VN.vul.concat(VN.srv).some(q=>q&&Math.hypot(q.x-car.x,q.z-car.z)<30);
   if(RST.on)a=[RST.pas+'…'];else if(VN.lucru){const w=VN.lucru;w.t-=dt;if(v>1.2)VN.lucru=null;else if(w.t<=0){VN.lucru=null;w.f()}a=[w.n+'… '+Math.max(0,Math.ceil(w.t))+' s']}
   else if((car.dead||car.lost)&&v<.8)a=[VN.plt?'Platforma vine':'Mașina nu mai merge',VN.plt?null:['Cheamă platforma, 400 lei + reparația de '+lei(repCost(car)),()=>{if(!platCheama(null))note('Platforma nu ajunge aici')}],['Repară pe loc',()=>fixCar()]];
   else if(K&&K.bl)a=K.cer?[VN.crew?VN.crew.sosit?'Se scoate clema…':'Plătit. Echipajul e la '+Math.round(Math.hypot(VN.crew.x-car.x,VN.crew.z-car.z)/10)*10+' m':'Plătit. Echipajul e chemat…']:['Roată blocată: '+ZNT[K.zn],['Plătește 100 lei și cheamă echipajul',()=>{plata(100,'deblocarea roții');K.cer=.01}]];
@@ -4475,7 +4523,7 @@ function accGata(){const A=ACC.a;if(!A)return;for(const p of A.om)actGone(p);for
 function accNou(o,v){if(!net||!GEO||!REAL.ok||opts.rules||MOD.k==='cursa'||!car||o&&(o.cop||o.cp||o.sal||o.pz||o.acu||o.rival||o.robot||o.anm||o.tel||o.elv))return;const gr=v>13?3:v>8?2:1,w=o||car,A=ACC.L.find(q=>o&&o===q.o||Math.hypot(w.x-q.x,w.z-q.z)<30);if(A){if(gr>A.gr&&A.st<2){if(A.cer)A.cer.push(...['amb'].slice(A.gr-1,gr-1));A.gr=gr}return}
  // cel mult trei deodată: cel mai vechi, dacă nu se mai vede, se încheie
  if(ACC.L.length>2){const z=ACC.L.find(q=>Math.hypot(q.x-car.x,q.z-car.z)>70);if(!z)return;ACC.a=z;accGata()}
- const N=ACC.a={o,x:o?o.x:car.x,z:o?o.z:car.z,gr,t:0,u:[],om:[],st:0,stat:0,fug:0,v};ACC.L.push(N);if(o){o.acc=1;o.bl=o.br=1;o.on=1}N.eu=car;ACC.am=null}
+ const N=ACC.a={o,x:o?o.x:car.x,z:o?o.z:car.z,gr,t:0,u:[],om:[],st:0,stat:0,fug:0,v};ACC.L.push(N);rapAcc();if(o){o.acc=1;o.bl=o.br=1;o.on=1}N.eu=car;ACC.am=null}
 function accPune(A){const o=A.o;if(!o)return;A.x=o.x;A.z=o.z;const s=onRoad(toWorld(o,{x:o.t.hw+1.2,z:0}),-.4)?-1:1,q=toWorld(o,{x:s*(o.t.hw+.9),z:.3}),p=actor(q.x,q.z,o.a+s*Math.PI/2,null,{do:'telefon',mod:0,h:.95+Math.random()*.1});p.look=null;A.om.push(p);A.sof=p;
  // conurile și ocolirea celorlalte mașini
  const g=A.con=new THREE.Group(),m=atm(new THREE.MeshLambertMaterial({vertexColors:true}),'n');for(const[x,z]of[[-1.3,-4.2],[0,-6],[1.3,-4.2]]){const w=toWorld(o,{x,z}),c=new THREE.Mesh(noiShapes().con,m);c.position.set(w.x,G(w.x,w.z)+surface(w).h,w.z);c.castShadow=true;g.add(c)}scene.add(g);
