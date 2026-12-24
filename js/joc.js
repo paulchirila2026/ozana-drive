@@ -1756,7 +1756,7 @@ const DES={ok:0,gata:0,p:0,cb:null};
  DES.inchide=()=>{document.body.classList.remove('gol');setTimeout(()=>{if(DES.w){DES.w.terminate();DES.w=null}$('desen')&&$('desen').remove()},1500)}}
 /* ================= JURNALUL =================
    Ține minte cât durează fiecare etapă, unde se blochează jocul, erorile și cadrele pe secundă. Se vede în Meniu, la Ajutor. */
-const JN={L:[],t0:performance.now(),h:'',id:'',v:'24.12.2026 09:13',on:0,js:[],ms:[],nx:0,pr:0};
+const JN={L:[],t0:performance.now(),h:'',id:'',v:'24.12.2026 11:04',on:0,js:[],ms:[],nx:0,pr:0};
 function jr(s){const t=(performance.now()-JN.t0)/1000;JN.L.push(t.toFixed(1).padStart(6)+' s  '+s);if(JN.L.length>420)JN.L.splice(60,40);JN.dirty=1}
 const jrUnde=()=>car?' · la '+(car.x|0)+','+(car.z|0)+', '+Math.round(Math.hypot(car.vx,car.vz)*3.6)+' km/h':'';
 function jrMem(){const i=renderer.info;return i.programs.length+' programe, '+i.memory.textures+' texturi, '+i.memory.geometries+' forme'}
@@ -2124,7 +2124,94 @@ function crushField(p,n,depth,spread,pole){
   return[dx,dy,dz,k+Math.abs(A*fold)*2.2];
  };
 }
-function deform(p,n,depth,spread,pole){
+/* ================= TABLA ÎNDOITĂ =================
+   Fiecare față a mașinii (bot, spate, cele două laterale) ține minte cât a fost împinsă, pe o rețea de puncte. Obstacolul lasă urma formei lui:
+   zidul turtește tot, stâlpul intră îngust, altă mașină apasă la înălțimea barei. Din aceste urme se calculează apoi toată caroseria, mereu
+   de la forma nouă, ca loviturile să se adune fără să se întindă tabla. Capota este piesă separată: se frânge și se ridică la mijloc. */
+const DEF={on:0,f:null,s:null,mot:null,k:'',pn:null};
+const DA=33,DY=11,defNou=()=>[0,1,2,3].map(()=>new Float32Array(DA*DY));
+const fata=i=>i<2?{long:1,s:i?-1:1}:{long:0,s:i===2?1:-1};
+/* înainte de prima lovitură: triunghiurile mari se împart, iar capota se desparte de aripi */
+function taieTabla(){const q=carParts[0];if(q.taiat)return;q.taiat=1;const g=q.m.geometry,t=CAR.t,A=g.attributes,no=Object.keys(A).filter(k=>k!=='position'),S={},Z={};
+ S.position=Array.from(q.o);for(const k of no){S[k]=Array.from(A[k].array);Z[k]=A[k].itemSize}Z.position=3;let I=Array.from(g.ix0||g.index.array);const P=S.position,K=S.kd,zF=t.u[1]-.16,zB=t.u[2]+.12,hw=t.hw;
+ const reg=v=>{const x=Math.abs(P[v*3]),y=P[v*3+1],z=P[v*3+2];return z>zF||z<zB||x>hw*.62&&y<t.belt(0)+.03};
+ for(let pas=0;pas<3;pas++){const M=new Map(),N=[],mij=(a,b)=>{const k=a<b?a*262144+b:b*262144+a;let m=M.get(k);if(m!==undefined)return m;const dx=P[a*3]-P[b*3],dy=P[a*3+1]-P[b*3+1],dz=P[a*3+2]-P[b*3+2];if(dx*dx+dy*dy+dz*dz<.0076||!reg(a)||!reg(b)){M.set(k,-1);return -1}m=P.length/3;for(const n in S){const s=S[n],w=Z[n];for(let i=0;i<w;i++)s.push(n==='kd'||n==='dr'?s[a*w+i]:(s[a*w+i]+s[b*w+i])/2)}M.set(k,m);return m};
+  for(let i=0;i<I.length;i+=3){const a=I[i],b=I[i+1],c=I[i+2],k=K[a];if(k===3||k===9&&Math.abs(P[a*3])<hw*.6||k===12||a===b){N.push(a,b,c);continue}const x=mij(a,b),y=mij(b,c),z=mij(c,a),n=(x>=0)+(y>=0)+(z>=0);
+   if(!n)N.push(a,b,c);else if(n===3)N.push(a,x,z,x,b,y,z,y,c,x,y,z);else if(n===1){if(x>=0)N.push(a,x,c,x,b,c);else if(y>=0)N.push(b,y,a,y,c,a);else N.push(c,z,b,z,a,b)}else if(x<0)N.push(c,z,y,z,a,b,z,b,y);else if(y<0)N.push(a,x,z,x,b,c,x,c,z);else N.push(b,y,x,y,c,a,y,a,x)}
+  I=N}
+ // capota: ce se vede de sus, între parbriz și grilă
+ const zr=t.u[1]-.03,pn=[],du=new Map();
+ for(let i=0;i<I.length;i+=3){const a=I[i],b=I[i+1],c=I[i+2];if(K[a]!==0&&K[a]!==11&&K[a]!==1)continue;const zc=(P[a*3+2]+P[b*3+2]+P[c*3+2])/3,xc=Math.abs(P[a*3]+P[b*3]+P[c*3])/3,yc=(P[a*3+1]+P[b*3+1]+P[c*3+1])/3;if(zc<zr||xc>hw*(.80-.09*(zc-zr)/(t.hl-zr))||yc<t.top(zc)-.16)continue;
+  const ux=P[b*3]-P[a*3],uy=P[b*3+1]-P[a*3+1],uz=P[b*3+2]-P[a*3+2],vx=P[c*3]-P[a*3],vy=P[c*3+1]-P[a*3+1],vz=P[c*3+2]-P[a*3+2],nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;if(Math.abs(ny)<.62*Math.hypot(nx,ny,nz))continue;
+  for(let j=0;j<3;j++){const v=I[i+j];let m=du.get(v);if(m===undefined){m=P.length/3;for(const n in S){const s=S[n],w=Z[n];for(let e=0;e<w;e++)s.push(s[v*w+e])}pn[m]=1;du.set(v,m)}I[i+j]=m}}
+ // marginea capotei devine o linie dreaptă, nu în zimți
+ {const fo=new Uint8Array(P.length/3);for(const v of I)fo[v]=1;for(const[v,m]of du){if(!fo[v])continue;const z=P[v*3+2],x=P[v*3],l=hw*(.80-.09*(z-zr)/(t.hl-zr)),d=l-Math.abs(x);if(z>zr+.05&&z<t.hl-.38&&Math.abs(d)<.075){const X=x<0?-l:l;P[v*3]=P[m*3]=X;const y=P[v*3+1]-d*.12;P[v*3+1]=P[m*3+1]=y}}}
+ const n=P.length/3,G2=new THREE.BufferGeometry();for(const k in S)G2.setAttribute(k,new THREE.BufferAttribute(new Float32Array(S[k]),Z[k]));G2.setIndex(new THREE.BufferAttribute(n>65535?new Uint32Array(I):new Uint16Array(I),1));
+ carMesh.traverse(o=>{if(o.geometry===g)o.geometry=G2});g.dispose();q.o=G2.attributes.position.array.slice();q.n=n;q.t=q.g=null;q.anim=0;q.nr=G2.attributes.normal.array.slice();DEF.pn=new Uint8Array(n);for(let i=0;i<n;i++)if(pn[i])DEF.pn[i]=1;
+ // până unde ajunge caroseria pe fiecare față, ca să se știe ce atinge obstacolul
+ DEF.e=[0,1,2,3].map(()=>new Float32Array(DA*DY).fill(-9));const O=q.o,D=DEF;D.L=t.hl;D.W=t.hw;D.zr=zr;D.hf=new Float32Array(DA).fill(-9);
+ for(let v=0;v<n;v++){const k=S.kd[v];if(k===3||k===9||k===12)continue;const x=O[v*3],y=O[v*3+1],z=O[v*3+2],iy=clamp(Math.round(defY(y)),0,DY-1);
+  if(Math.abs(x)<hw+.02){const ia=clamp(Math.round((x/hw+1)*.5*(DA-1)),0,DA-1);for(let f=0;f<2;f++){const e=f?-z:z;if(e>1&&e>D.e[f][ia*DY+iy])D.e[f][ia*DY+iy]=e}if(DEF.pn[v]&&z>D.hf[ia])D.hf[ia]=z;
+   const iz=clamp(Math.round((z/t.hl+1)*.5*(DA-1)),0,DA-1),f=x>0?2:3,e=Math.abs(x);if(e>D.e[f][iz*DY+iy])D.e[f][iz*DY+iy]=e}}
+ for(const E of D.e){for(let pas=0;pas<8;pas++){const c=E.slice();for(let a=0;a<DA;a++)for(let y=0;y<DY;y++)if(c[a*DY+y]<-1){let m=-9;for(const[i,j]of[[1,0],[-1,0],[0,1],[0,-1]]){const u=a+i,w=y+j;if(u>=0&&u<DA&&w>=0&&w<DY)m=Math.max(m,c[u*DY+w])}E[a*DY+y]=m}}for(let i=0;i<E.length;i++)if(E[i]<0)E[i]=0}
+ for(let p=0;p<DA;p++)for(let a=0;a<DA;a++)if(D.hf[a]<0){const m=Math.max(a?D.hf[a-1]:-9,a<DA-1?D.hf[a+1]:-9);if(m>0)D.hf[a]=m}}
+const defY=y=>(y-.2)/.13;
+const defIa=(G,a,y)=>{a=clamp(a,0,DA-1.001);y=clamp(y,0,DY-1.001);const i=a|0,j=y|0,u=a-i,v=y-j,k=i*DY+j;return(G[k]*(1-v)+G[k+1]*v)*(1-u)+(G[k+DY]*(1-v)+G[k+DY+1]*v)*u};
+/* zgomot fix, din colț în colț: rupe simetria */
+const defZ=(a,b,s)=>{const h=(i,j)=>{const v=Math.sin(i*127.1+j*311.7+s*74.7)*43758.5453;return v-Math.floor(v)},i=Math.floor(a),j=Math.floor(b),u=a-i,v=b-j;return((h(i,j)*(1-u)+h(i+1,j)*u)*(1-v)+(h(i,j+1)*(1-u)+h(i+1,j+1)*u)*v)*2-1};
+/* o lovitură nouă: fel = zid, stâlp sau mașină */
+function defLoveste(p,n,depth,spread,fel){const D=DEF,ox=-n.x,oz=-n.z,long=Math.abs(oz)>.62,f=long?(oz>0?0:1):(ox>0?2:3),G=D.f[f],E=D.e[f],F=fata(f),half=long?D.W:D.L,oN=Math.max(.45,Math.abs(long?oz:ox)),oT=long?ox:oz,pa=long?p.x:p.z,spr=fel==='zid'?9:fel==='stalp'?.12:Math.max(.5,spread),cab=long?CAB[f]:.42;
+ let m=-9;const S=(i,j)=>{const a=(i/(DA-1)*2-1)*half;return a*oT+(E[i*DY+j]-G[i*DY+j])*oN},over=j=>{const y=.2+j*.13;return fel==='masina'?Math.max(0,y-.72)*.9+Math.max(0,.36-y)*.5:fel==='stalp'?Math.max(0,y-1)*.5:0};
+ const r=i=>Math.max(0,Math.abs((i/(DA-1)*2-1)*half-pa)-spr);
+ for(let i=0;i<DA;i++)if(r(i)<.12)for(let j=0;j<DY;j++)if(E[i*DY+j]>.3)m=Math.max(m,S(i,j)-over(j));
+ if(m<-8)return;const PL=m-depth,pan=fel==='stalp'?.95:1.7;let mx=0;
+ for(let i=0;i<DA;i++)for(let j=0;j<DY;j++){const k=i*DY+j,a=(i/(DA-1)*2-1)*half;if(E[k]<.3)continue;let c=(S(i,j)-over(j)-PL-r(i)*pan)/oN;if(c<=0)continue;c*=1+.10*defZ(a*3.1,j*.45,D.s[0]);const mxc=long?(E[k]-cab)*.86:Math.min(.21,Math.max(.05,E[k]-.56));{const v=G[k]+c;G[k]=long?Math.min(mxc,v):mxc*(1-Math.exp(-v/mxc*1.15))};mx=Math.max(mx,G[k])}
+ // tabla din jur este trasă după partea lovită
+ const N=G.slice();for(let i=0;i<DA;i++)for(let j=0;j<DY;j++){let v=0;for(const[u,w]of[[1,0],[-1,0],[0,1],[0,-1]]){const a=i+u,b=j+w;if(a>=0&&a<DA&&b>=0&&b<DY)v=Math.max(v,N[a*DY+b])}G[i*DY+j]=Math.max(N[i*DY+j],v*(long?.62:.66)-.012)}
+ D.on=1;return mx}
+/* unde ajunge un punct al caroseriei; R = [x, y, z, cât e mototolit, cât e zgâriat] */
+const DR=[0,0,0,0,0];
+function defPunct(x,y,z,K,pn){const D=DEF,R=DR,hw=D.W,s1=D.s[1],s2=D.s[2],ax=Math.abs(x),sx=x<0?-1:1;let X=x,Y=y,Z=z,cr=0,zg=0;const ia=(x/hw+1)*.5*(DA-1),iz=(z/D.L+1)*.5*(DA-1),iy=defY(y);
+ for(let f=0;f<2;f++){const S=f?-1:1,za=z*S,cab=CAB[f];if(za<=cab)continue;const E=Math.max(cab+.2,defIa(D.e[f],ia,iy));
+  if(!f&&pn){ // capota: două bucăți drepte, prinse la mijloc
+   const h=clamp(ia,0,DA-1.001),i=h|0,hf=D.hf[i]*(1-h+i)+D.hf[i+1]*(h-i),L=Math.max(.3,hf-D.zr),hy=defY(CAR.t.top(hf)-.05),ch=Math.max(0,.4*defIa(D.f[0],ia,hy)+.2*(defIa(D.f[0],ia-4,hy)+defIa(D.f[0],ia+4,hy)+defIa(D.f[0],ia<16?ia+8:ia-8,hy))-.025),w=clamp((z-D.zr)/L,0,1.05);if(ch<=0)continue;
+   const a=L*(.50+.07*s1)+x*.16*s2+.012*defZ(x*5,1,s1),b=L-a,bz=Math.max(L-ch,Math.abs(a-b)+.02,.3*L),pr=(a*a-b*b+bz*bz)/(2*bz),H=Math.min(.36,Math.sqrt(Math.max(0,a*a-pr*pr))*.80);let q=w*L;if(Math.abs(q-a)<.035)q=a;
+   const zc=q<=a?pr*q/a:pr+(bz-pr)*(q-a)/b,u=q<=a?q/a:1-(q-a)/b,fr=Math.min(.028,ch*.10)*tri(z/.26+x*.9*s2)*sat(w*3)*(q>a?1:.35);
+   Z=D.zr+zc;Y+=H*u*(1-.10*Math.pow(ax/hw,2))+fr+Math.max(0,ch-.42)*.35*w;cr=Math.max(cr,sat(ch*1.1+Math.abs(fr)*9)*(.35+.65*sat(1-Math.abs(q-a)/.22)));zg=Math.max(zg,sat(H*3.2)*sat(1-Math.abs(q-a)/.045)*.62,sat(ch*2)*sat((w-.93)*14)*.6);continue}
+  const c=defIa(D.f[f],ia,iy);if(c<.002)continue;const u=(za-cab)/(E-cab),g=sat((u-.08)/.74),m=1-Math.abs(clamp(u,0,1)-.5)*2;let dz=c*g;
+  if(K!==12&&K!==9){const j=Math.min(.032,c*.09)*sat((u-.7)*5);dz+=j*defZ(x*7,y*8,s1);Y+=j*.8*defZ(x*6+4,y*7,s2)}
+  if(y<.6)Y-=c*.05*g;
+  if(ax>hw*.6&&K!==9){const k=tri(.5*u+.25+.08*s2+y*.12),t=sat(m*1.35-.1)*sat((y-.28)*3.2),b=Math.min(.10,c*.30)*t;X+=sx*b*(.75+.25*k);Y+=b*.55*sat((y-.62)*4);cr=Math.max(cr,b*5);zg=Math.max(zg,b*5*sat(1-Math.abs(u-.5)/.05)*.5)}
+  if(f&&y>.8)Y+=Math.min(.16,c*.42)*sat(m*1.4)*sat((y-.8)*6);
+  Z-=S*dz;cr=Math.max(cr,sat(c*1.25)*sat((u-.35)*2.2));zg=Math.max(zg,sat(.25+c*1.5)*sat((za-E+.09)/.06)*(K===9?0:1))}
+ for(let f=2;f<4;f++){const S=f===2?1:-1;if(x*S<.12)continue;const c=defIa(D.f[f],iz,iy);if(c<.002)continue;const E=Math.max(.5,defIa(D.e[f],iz,iy)),q=sat((ax-.14)/(E-.14));let d=c*q*(.35+.65*q);
+  if(K!==9&&K!==3){const w=Math.min(.02,c*.11);d+=w*tri(z/.31+y*1.1*s1+.2*defZ(z*3,y*3,s2))*sat(c*12);Y+=w*.5*defZ(z*5,y*6,s1)}
+  if(E-ax>.03)d=Math.max(d,ax-(E-c)+Math.min(.07,(E-ax)*.8)+(K===9||E-ax>.06?Math.min(.09,c*.6):0)); // ce e în spatele tablei rămâne în spatele ei
+  X-=S*d;cr=Math.max(cr,sat(c*1.7)*(.4+.6*Math.abs(defZ(z*4,y*4,s1))));zg=Math.max(zg,sat(.2+c*1.6)*sat((ax-E+.07)/.05)*sat((c-.02)*20)*(K===9?0:1));}
+ // portiera lovită nu mai stă la fel cu restul: marginea din spate rămâne ieșită
+ if(D.us&&ax>hw*.62&&K!==9)for(const u of D.us)if(u.s===sx&&z>u.a&&z<u.b&&y>.24&&y<CAR.t.top(0)-.1)X+=sx*u.d*sat((u.b-z)/(u.b-u.a));
+ R[0]=X;R[1]=Math.max(.05,Y);R[2]=Z;R[3]=cr;R[4]=zg;return R}
+function defCalc(acum){const D=DEF,q=carParts[0],n=q.n,o=q.o,gm=q.m.geometry,A=gm.attributes,K=A.kd.array,dg=A.dmg.array,P=q.t||(q.t=new Float32Array(n*3)),g=q.g||(q.g=new Float32Array(n*2));
+ // cât sunt strâmbate portierele
+ D.us=[];{const r=carU.fdR.value,b=r.y-.02,a=r.x+.02,a2=a-.98;for(const s of[1,-1])for(const[x,y]of[[a,b],[a2,a-.03]]){let m=0;for(let z=x+.1;z<y;z+=.12)for(const h of[.45,.7])m=Math.max(m,defIa(D.f[s>0?2:3],(z/D.L+1)*.5*(DA-1),defY(h)));if(m>.05)D.us.push({s,a:x,b:y,d:Math.min(.045,m*.2)})}}
+ for(let i=0,j=0;i<n;i++,j+=3){const R=defPunct(o[j],o[j+1],o[j+2],K[i],D.pn[i]);P[j]=R[0];P[j+1]=R[1];P[j+2]=R[2];g[i*2]=Math.max(g[i*2],R[3]);g[i*2+1]=Math.max(g[i*2+1],dg[i*2+1],R[4])}
+ // lumina: normala veche plus schimbarea de înclinare a tablei
+ const I=gm.ix0||gm.index.array,N=[o,P].map(V=>{const N=new Float32Array(n*3);for(let i=0;i<I.length;i+=3){const a=I[i]*3,b=I[i+1]*3,c=I[i+2]*3,ux=V[b]-V[a],uy=V[b+1]-V[a+1],uz=V[b+2]-V[a+2],vx=V[c]-V[a],vy=V[c+1]-V[a+1],vz=V[c+2]-V[a+2],x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;for(const k of[a,b,c]){N[k]+=x;N[k+1]+=y;N[k+2]+=z}}for(let i=0;i<n*3;i+=3){const l=Math.hypot(N[i],N[i+1],N[i+2])||1;N[i]/=l;N[i+1]/=l;N[i+2]/=l}return N}),nr=A.normal.array;
+ for(let i=0;i<n*3;i+=3){if(g[i/3*2]<.004)continue;let s=N[0][i]*q.nr[i]+N[0][i+1]*q.nr[i+1]+N[0][i+2]*q.nr[i+2]<0?-1:1;const x=q.nr[i]+s*(N[1][i]-N[0][i]),y=q.nr[i+1]+s*(N[1][i+1]-N[0][i+1]),z=q.nr[i+2]+s*(N[1][i+2]-N[0][i+2]),l=Math.hypot(x,y,z)||1;nr[i]=x/l;nr[i+1]=y/l;nr[i+2]=z/l}A.normal.needsUpdate=true;
+ hull=HULL0.map(h=>{const R=defPunct(h[0],.47,h[1],1,0);return{x:R[0],z:R[2]}});
+ defMotor();if(acum){A.position.array.set(P);dg.set(g);A.position.needsUpdate=A.dmg.needsUpdate=true;q.anim=0}else q.anim=.3}
+/* ce se vede sub capota ridicată */
+function defMotor(){const D=DEF,c=defIa(D.f[0],(DA-1)/2,defY(.72)),l=Math.max(c,defIa(D.f[0],5,defY(.72)),defIa(D.f[0],DA-6,defY(.72)));if(l<.06)return;if(!D.mot){const G=[],W=D.W,b=(x,y,z,sx,sy,sz,c)=>{const g=new THREE.BoxGeometry(sx,sy,sz);g.translate(x,y,z);G.push([g,c])};
+  b(0,.36,.5,W*1.5,.10,1,'#0b0c0d');b(-.05,.56,.52,.62,.30,.50,'#25272a');b(-.05,.72,.52,.46,.05,.34,'#17181a');b(W*.52,.58,.26,.24,.24,.24,'#101113');b(W*.52,.705,.26,.20,.02,.18,'#3a3d41');b(-W*.52,.60,.38,.20,.20,.30,'#43464a');b(-W*.50,.70,.72,.16,.10,.16,'#c9ccc6');b(0,.56,.96,W*1.15,.34,.05,'#33373b');b(0,.62,.03,W*1.55,.34,.05,'#0d0e10');for(let i=0;i<5;i++)b(-.24+i*.10,.755,.52,.025,.03,.30,'#4a4e53');
+  const m=new THREE.Mesh(mergeGeo(G),atm(new THREE.MeshLambertMaterial({vertexColors:true}),'veh'));m.frustumCulled=false;carMesh.susp.add(m);PIE.L.push(m);D.mot=m}
+ const z0=CAB[0]+.12,z1=Math.max(z0+.18,defIa(D.e[0],(DA-1)/2,defY(.6))-l-.12);D.mot.position.z=z0;D.mot.scale.z=z1-z0;D.mot.position.y=Math.min(0,CAR.t.top(z0+.3)-.93)}
+function defGata(){const q=carParts[0],D=DEF;D.on=0;D.f=defNou();D.us=null;D.mot=null;D.s=[Math.random()*9,Math.random()*2-1,Math.random()*2-1];if(q&&q.taiat){const a=q.m.geometry.attributes.normal;a.array.set(q.nr);a.needsUpdate=true}}
+function deform(p,n,depth,spread,pole,fel){if(!CAR.t||!CAR.t.real||!carParts[0].m.geometry.attributes.kd)return deformV(p,n,depth,spread,pole);
+ taieTabla();if(!DEF.f||DEF.k!==carMesh.uuid){DEF.k=carMesh.uuid;defGata()}const mx=defLoveste(p,n,depth,spread,fel||(pole?'stalp':'zid'));if(!mx)return;defCalc();
+ for(const w of wheels){if(w.off)continue;const q=w.pivot.position,R=defPunct(w.base.x,.36,w.base.z,9,0),d=Math.hypot(R[0]-w.base.x,R[2]-w.base.z);if(d<.012)continue;q.x=w.base.x+clamp((R[0]-w.base.x)*.6,-.16,.16);q.z=w.base.z+clamp((R[2]-w.base.z)*.9,-.30,.30);w.toe=clamp(w.toe+(Math.random()-.5)*Math.min(.6,d*2.2),-.5,.5);w.camber=clamp(w.camber+d*.5,0,.35)}}
+
+/* mașinile desenate simplu păstrează îndoirea veche */
+function deformV(p,n,depth,spread,pole){
  const F=crushField(p,n,depth,spread,pole);
  for(const q of carParts){
   const a=q.m.geometry.attributes.position,P=q.t||(q.t=a.array.slice()),o=q.o,G=q.m.geometry.attributes.dmg,g=q.g||(q.g=G.array.slice());let ch=false;for(let i=1;i<g.length;i+=2)g[i]=Math.max(g[i],G.array[i]);
@@ -2166,7 +2253,7 @@ function cioburi(p,n,v){if(!CIOB.m||CIOB.m.parent!==scene){const g=new THREE.Buf
  const N=Math.min(120,Math.round(14+v*6)),col=new THREE.Color();for(let i=0;i<N;i++){const a=Math.random()*6.283,r=Math.pow(Math.random(),.7)*(1.1+v*.10),x=p.x+Math.cos(a)*r+n.x*v*.07,z=p.z+Math.sin(a)*r+n.z*v*.07,s=.018+Math.random()*Math.random()*.075,j=CIOB.n++%420;E3.set((Math.random()-.5)*.35,Math.random()*6.28,(Math.random()-.5)*.35);Q.setFromEuler(E3);CIOB.m.setMatrixAt(j,M4.compose(V3.set(x,groundY(x,z,car.gy+1)+.022+Math.random()*.012,z),Q,S3.set(s,1,s*(.6+Math.random()*.8))));S3.set(1,1,1);const u=Math.random();CIOB.m.setColorAt(j,u<.62?col.setRGB(.72,.82,.84):u<.78?col.setRGB(.05,.05,.055):u<.9?col.copy(C(paintHex())):col.setRGB(.75,.08,.05))}CIOB.m.instanceMatrix.needsUpdate=CIOB.m.instanceColor.needsUpdate=true}
 /* ce se desprinde la o izbitură: lp = unde, ln = din ce parte, d = cât s-a îndoit */
 function piese(p,lp,ln,d,v,n){if(v>4.5)cioburi(p,n,v);const f=lp.z>0,sd=lp.x>=0?1:-1;
- if(Math.abs(ln.z)>.6&&Math.abs(lp.z)>1.2){if(d>.16)piesaBara(f,-sd,d>.55||PIE.b[f?'f':'s']&&d>.2,v,n);if(f&&d>.22){if(Math.abs(lp.x)>.25||d>.5)piesaFar(sd,v,n);if(d>.62&&Math.abs(lp.x)<.5)piesaFar(-sd,v,n)}}
+ if(Math.abs(ln.z)>.6&&Math.abs(lp.z)>1.2){if(d>.21)piesaBara(f,-sd,d>.55||PIE.b[f?'f':'s']&&d>.2,v,n);if(f&&d>.22){if(Math.abs(lp.x)>.25||d>.5)piesaFar(sd,v,n);if(d>.62&&Math.abs(lp.x)<.5)piesaFar(-sd,v,n)}}
  else if(Math.abs(ln.x)>.6&&d>.10&&lp.z>-.4)piesaOglinda(sd,v,n)}
 /* bara atârnată se leagănă și scoate scântei pe asfalt */
 function pieseStep(dt){for(const k of['f','s']){const B=PIE.b[k];if(!B||!B.on)continue;const v=Math.abs(car.fwd);B.w+=(-(B.a-B.to)*60-B.w*5)*dt+(Math.random()-.5)*Math.min(8,v)*dt*1.6;B.a=clamp(B.a+B.w*dt,0,B.to+.02);if(B.a>=B.to&&B.w>0)B.w*=-.25;B.p.rotation.z=B.sd*B.a;B.km+=v*dt;if(v>4&&B.a>B.to*.85&&Math.random()<dt*Math.min(30,v*2)){const q=toWorld(car,{x:-B.sd*CAR.t.hw*.8,z:B.P.c[2]});spark(q.x,car.gy+.05,q.z,-car.vx*.1+(Math.random()-.5),.6+Math.random(),-car.vz*.1+(Math.random()-.5),[1,.72,.3])}
@@ -2183,7 +2270,7 @@ function scratch(p,n,amount,spread){
    g[i*2+1]=Math.min(1,g[i*2+1]+amount*f);ch=true}
   if(ch)G.needsUpdate=true}
 }
-function repair(){if(RST.on)roataFin();pieseGata();
+function repair(){if(RST.on)roataFin();pieseGata();if(DEF.f)defGata();carU.shR&&carU.shR.value.set(0,.9,2,.5);
  for(const q of carParts){const g=q.m.geometry;g.attributes.position.array.set(q.o);g.attributes.dmg.array.fill(0);q.t=q.g=null;q.anim=0;g.attributes.position.needsUpdate=g.attributes.dmg.needsUpdate=true}
  hull=HULL0.map(p=>({x:p[0],z:p[1]}));carU.shock.value=carU.dead.value=0;carMesh.plate.visible=true;
  for(const w of wheels){w.pivot.position.copy(w.base);w.toe=w.camber=0;w.off=false;w.pivot.visible=true}
@@ -2197,7 +2284,7 @@ function loseWheel(c,w){
 }
 const plateGeo=(()=>{const g=new THREE.PlaneGeometry(.42,.26,5,3),p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,tri(p.getX(i)*6+p.getY(i)*3)*.03+p.getX(i)*p.getX(i)*.7);const q=g.toNonIndexed();q.computeVertexNormals();return q})();
 function shed(p,n,count,v){for(let i=0;i<count;i++){const m=new THREE.Mesh(plateGeo,new THREE.MeshStandardMaterial({color:C(i%3?paintHex():'#17181a'),roughness:.5,metalness:.4,side:THREE.DoubleSide,envMap:environment()}));
- const s=.35+Math.random()*.9;m.scale.set(s,s*(.5+Math.random()),s);m.castShadow=true;loose(m,p.x,.4+Math.random()*.4,p.z,n.x*v*.25+(Math.random()-.5)*v*.4,2+Math.random()*4,n.z*v*.25+(Math.random()-.5)*v*.4,.04)}}
+ const s=.12+Math.random()*Math.random()*.55;m.scale.set(s,s*(.5+Math.random()),s);m.castShadow=true;loose(m,p.x,.4+Math.random()*.4,p.z,n.x*v*.25+(Math.random()-.5)*v*.4,2+Math.random()*4,n.z*v*.25+(Math.random()-.5)*v*.4,.04)}}
 function wreckStep(dt){for(const d of wreck){const p=d.o.position;d.vy-=9.8*dt;p.x+=d.vx*dt;p.y+=d.vy*dt;p.z+=d.vz*dt;
  const g0=groundY(p.x,p.z,p.y+1);if(p.y<d.r+g0){p.y=d.r+g0;d.vy=Math.abs(d.vy)>1?-d.vy*.35:0;const k=Math.exp(-dt*(d.r>.2?.9:5));d.vx*=k;d.vz*=k;const s=Math.hypot(d.vx,d.vz);if(s<.4){d.sx*=.85;d.sz*=.85}
   if(d.r<.2&&s<1){d.o.rotation.x+=(-Math.PI/2-d.o.rotation.x)*Math.min(1,dt*6);d.sx=d.sz=0}}
@@ -2328,6 +2415,7 @@ function resolve(c,p,n,depth,spread,give,pole){
  c.vx+=(j*n.x+jt*tx)/K.m;c.vz+=(j*n.z+jt*tz)/K.m;c.r+=(j*arm+jt*at)/K.I;
  hit(c,-vn*(give||1),p,n,spread,pole,Math.abs(vt));return-vn;
 }
+let FEL='';
 function hit(c,v,p,n,spread,pole,slide){
  const lp=toLocal(c,p),s=Math.sin(c.a),k=Math.cos(c.a),ln={x:n.x*k-n.z*s,z:n.x*s+n.z*k};
  if(v>.25||slide>1.2){
@@ -2340,7 +2428,7 @@ function hit(c,v,p,n,spread,pole,slide){
   const ox=-ln.x,oz=-ln.z,ex=Math.max(...hull.map(h=>h.x*ox+h.z*oz)),dd=.1+Math.min(.5,crushDepth(v)),T=hull.filter(h=>h.x*ox+h.z*oz>ex-dd).map(h=>h.x*oz-h.z*ox),lo=Math.min(...T),hi=Math.max(...T),mid=(lo+hi)/2;
   if(hi-lo>.5){lp.x=ex*ox+mid*oz;lp.z=ex*oz-mid*ox;spread=(hi-lo)/2}}
  const long=Math.abs(ln.z)>.7,front=lp.z>1&&ln.z<-.3,depth=DMG*Math.min(crushDepth(v)*(pole?1.25:1),long?1.35:.52);
- deform(lp,ln,depth,spread,pole);piese(p,lp,ln,depth,v,n);{const w=carU.shR.value,r=.5+Math.min(1.35,depth)*1.5;if(r>w.w*.8)w.set(lp.x,.95,lp.z,r)}
+ deform(lp,ln,depth,spread,pole,FEL);piese(p,lp,ln,depth,v,n);{const w=carU.shR.value,r=.5+Math.min(1.35,depth)*1.5;if(r>w.w*.8)w.set(lp.x,.95,lp.z,r)}
  c.health=Math.max(0,c.health-depth*(long?.72:.9));
  if(front)c.engine=Math.max(0,c.engine-depth*1.05);
  if(lp.z>.6)c.pull=clamp(c.pull+(lp.x>=0?1:-1)*depth*.06,-.09,.09);
@@ -2628,9 +2716,10 @@ const DOOR={g:null,m:null,s:0,a:0,want:0};
 function doorSet(side,open){if(!DOOR.g||!carMesh.seat)return;if(open){DOOR.s=side;const h={x:side*(CAR.t.hwf(-.2)-.02),z:-.2};DOOR.g.position.set(h.x,0,h.z);DOOR.m.position.set(-h.x,0,-h.z);DOOR.g.visible=true;carU.doorU.value=side;if(carU.fdU)carU.fdU.value=0}DOOR.want=open?1.1:0;if(open)burst(900,.25,.07)}
 function doorStep(dt){if(!DOOR.g||!DOOR.s)return;const o=DOOR.a;DOOR.a+=clamp(DOOR.want-DOOR.a,-3.4*dt,2.6*dt);DOOR.g.rotation.y=-DOOR.s*DOOR.a;if(!DOOR.want&&DOOR.a<.01){if(o>=.01||!DOOR.a)thump(4);DOOR.s=0;DOOR.g.visible=false;carU.doorU.value=0;if(carU.fdU)carU.fdU.value=0}}
 /* schimbă mașina pe loc, fără să refacă orașul */
-function stareIa(){return{c:{...car},msg:$('msg').style.display,hull:hull.map(h=>({...h})),pl:carMesh.plate.visible,shock:carU.shock.value,dead:carU.dead.value,p:carParts.map(q=>({n:q.n,m:q.mat,t:(q.t||q.m.geometry.attributes.position.array).slice(),g:(q.g||q.m.geometry.attributes.dmg.array).slice()})),w:wheels.map(w=>({p:w.pivot.position.clone(),toe:w.toe,camber:w.camber,off:w.off,b:w.base.clone()}))}}
+function stareIa(){return{c:{...car},msg:$('msg').style.display,hull:hull.map(h=>({...h})),pl:carMesh.plate.visible,shock:carU.shock.value,dead:carU.dead.value,p:carParts.map(q=>({n:q.n,m:q.mat,t:(q.t||q.m.geometry.attributes.position.array).slice(),g:(q.g||q.m.geometry.attributes.dmg.array).slice()})),w:wheels.map(w=>({p:w.pivot.position.clone(),toe:w.toe,camber:w.camber,off:w.off,b:w.base.clone()})),def:DEF.on&&carParts[0].taiat?{f:DEF.f.map(a=>a.slice()),s:DEF.s.slice()}:null}}
 function starePune(S){Object.assign(car,S.c);$('msg').style.display=S.msg;hull=S.hull;carMesh.plate.visible=S.pl;carU.shock.value=S.shock;carU.dead.value=S.dead;
  wheels.forEach((w,i)=>{const o=S.w[i];if(!o)return;w.pivot.position.copy(w.base).add(o.p.sub(o.b));w.toe=o.toe;w.camber=o.camber;w.off=o.off;w.pivot.visible=!o.off});
+ if(S.def&&CAR.t&&CAR.t.real){taieTabla();DEF.k=carMesh.uuid;defGata();DEF.f=S.def.f;DEF.s=S.def.s;DEF.on=1;defCalc(true);hull=S.hull;return}
  // tabla îndoită se mută pe noua formă numai dacă are aceleași puncte
  if(S.p.length===carParts.length&&S.p.every((q,i)=>q.n===carParts[i].n))carParts.forEach((q,i)=>{const A=q.m.geometry.attributes;A.position.array.set(S.p[i].t);A.dmg.array.set(S.p[i].g);q.t=S.p[i].t;q.g=S.p[i].g;A.position.needsUpdate=A.dmg.needsUpdate=true})}
 function syncCar(force){if(!scene||!carMesh||!car)return;const k=carKey();{const t=VT[REAL[k]];if(REAL[k]!==undefined&&!t.real.full){loadFull(k).then(ok=>{if(!ok)t.fara=1;if(carKey()===k)syncCar(true)});if(!t.fara&&carNow!==undefined&&carNow!==null&&k!==carNow&&!force)return}}if(k!==carNow||force){const c=car,ac=k===carNow&&stareIa();if(!ac)for(const d of wreck)scene.remove(d.o);const wk=wreck;if(ac)wreck=[];scene.remove(carMesh);carMesh.traverse(o=>{if(o.isMesh){o.geometry.dispose();for(const m of[].concat(o.material))m.dispose()}});makeCar();addDriver();place({x:c.x,z:c.z,a:c.a});car.vx=c.vx;car.vz=c.vz;car.fwd=c.fwd;if(ac){wreck=wk;starePune(ac)}}else{taxiKit()}
@@ -2642,7 +2731,7 @@ function syncCar(force){if(!scene||!carMesh||!car)return;const k=carKey();{const
 const REAL={},masini=window.masini={q:[],adauga(D){this.q.push(D)}};
 const unz=async s=>{const q=atob(s),u=new Uint8Array(q.length);for(let i=0;i<q.length;i++)u[i]=q.charCodeAt(i);return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()};
 const addJs=async f=>{if(await dinMag(f)){PR.f=(PR.f||0)+1;if(PR.t==='mașinile')prog(.05+.15*Math.min(1,PR.f/20),'mașinile');return true}return addJs0(f)};
-const addJs0=(f,n=0)=>new Promise(ok=>{const e=document.createElement('script');e.src='masini/'+f+'.js?v=8dad96fd';e.onload=()=>{PR.f=(PR.f||0)+1;if(PR.t==='mașinile')prog(.05+.15*Math.min(1,PR.f/20),'mașinile');ok(true)};e.onerror=()=>{e.remove();if(n<2)setTimeout(()=>addJs0(f,n+1).then(ok),400+n*900);else{console.warn('nu s-a încărcat '+f);ok(false)}};document.head.append(e)});
+const addJs0=(f,n=0)=>new Promise(ok=>{const e=document.createElement('script');e.src='masini/'+f+'.js?v=7c0a57c1';e.onload=()=>{PR.f=(PR.f||0)+1;if(PR.t==='mașinile')prog(.05+.15*Math.min(1,PR.f/20),'mașinile');ok(true)};e.onerror=()=>{e.remove();if(n<2)setTimeout(()=>addJs0(f,n+1).then(ok),400+n*900);else{console.warn('nu s-a încărcat '+f);ok(false)}};document.head.append(e)});
 /* [masă, cât de des apare în trafic] */
 const NC=['alhambra','jetta','tesla','octcombi','hiace','exeo','toledo','sq8','golf8','oct14','oct25','taigo'];
 const FLEET={logan:[1080,17],sandero:[1110,9],duster:[1290,10],golf4:[1180,12],octcombi:[1400,9],oct14:[1310,9],jetta:[1320,7],toledo:[1280,5],exeo:[1430,2],alhambra:[1680,5],golf8:[1350,4],taigo:[1220,4],oct25:[1420,3],audi:[1540,4],a8:[1870,1.5],sq8:[2580,1],tesla:[1980,1.5],hiace:[1880,5]};
@@ -2707,8 +2796,15 @@ function realMaterial(t,part,simplu){
   bool sigF=(K==4.||K==6.||(K==11.&&lamp>.5&&z>1.62&&ax>.62&&y>.6&&y<.86))&&z>0.,sigR=(K==6.||(${tx?'(K==5.||K==11.&&lamp>.5&&z<-1.5)&&y>.62&&y<1.02':'K==5.'}&&ax>hwU))&&z<0.;
   if((K==6.||sigF&&ax>hwU||sigR)&&K!=0.)em+=vec3(1.,.33,.01)*(vO.x>0.?vT.y:vT.z)*1.05;
   ${pl&&!wh?`if(livU>.5&&(K==0.||K==11.)&&ax>.6&&abs(y-.66)<.05&&CC>.5){bc=vec3(.015+.75*mod(floor(z/.05)+floor((y-.66)/.05),2.));}`:''}
-  float sc=smoothstep(.6,.9,nn(vO.zy*vec2(9.,34.)+ax*5.)*.6+vD*.5)*smoothstep(.1,.4,vD);${pl&&!wh?'sc=max(sc,smoothstep(1.02-vE*.55,1.16-vE*.55,nn(vO.zy*vec2(2.6,58.)+ax*9.)*.62+.38*nn(vO.zy*vec2(6.,21.))+.12)*smoothstep(.02,.1,vE));':''}
-  sc*=CC;bc=mix(bc,vec3(.33),sc);R0=mix(R0,.7,max(sc,vD*.6*CC));CC*=1.-max(sc,vD);float ok=1.-smoothstep(.25,.5,vD);em*=ok;
+  ${pl&&!wh?`
+  // zgârieturi lungi pe direcția frecării, vopsea sărită cu margine clară, tablă la vedere pe muchii
+  float sc,px;{float lat=step(hwU+.02,ax)*step(abs(z),1.75);vec2 sp=mix(vec2(vO.x,y+z*.55),vec2(z,y),lat);px=max(fwidth(sp.x),fwidth(sp.y));
+   float f1=1.-smoothstep(.006,.02,px),s1=mix(.5,nn(sp*vec2(5.,120.)+3.),f1)*.42+nn(sp*vec2(6.,34.))*.33+nn(sp*vec2(11.,13.))*.25,s2=nn(sp*vec2(17.,19.)+7.)*.6+mix(.5,nn(sp*vec2(55.,49.)),f1)*.4,aw=.02+px*3.;
+   float t1=.93-vE*.50,t2=1.0-vE*.34-vD*.18,z1=smoothstep(t1,t1+aw,s1)*step(.02,vE),c1=smoothstep(t2,t2+aw,s2)*step(.05,vE+vD),c2=smoothstep(t2+.055,t2+.055+aw,s2)*step(.05,vE+vD);
+   float pl0=K==1.?1.:0.;sc=max(z1,c1)*max(step(.01,CC),pl0*.6);bc*=1.-.22*smoothstep(.2,.9,vD);
+   vec3 gr=mix(vec3(.30,.30,.29),vec3(.12,.12,.125),step(y,.60)*step(1.7,abs(z)));bc=mix(bc,gr,z1*.8*sc);bc=mix(bc,vec3(.36,.36,.35),c1*sc);bc=mix(bc,mix(vec3(.13,.125,.12),vec3(.075,.045,.03),nn(sp*40.)),c2*sc*.8);}
+  bool fz=K==4.||K==5.||(K==11.&&lamp>.5&&z>1.62&&ax>.36&&y>.6&&y<.86);if(fz&&vD>.12){float cz=1.-smoothstep(0.,.06,crack(vO.xy*22.+z*9.)),sp0=step(.42-vD*.5,nn(vO.xy*13.+z*5.));bc=mix(bc,vec3(.55),cz*.7);if(vD>.3){bc=mix(bc,vec3(.018),sp0);CC*=1.-sp0;M0*=1.-sp0;R0=mix(R0,.8,sp0);}}
+  R0=mix(R0,.62,max(sc,vD*.25*CC));CC*=1.-max(sc,vD*.35);`:`float sc=smoothstep(.6,.9,nn(vO.zy*vec2(9.,34.)+ax*5.)*.6+vD*.5)*smoothstep(.1,.4,vD);sc*=CC;bc=mix(bc,vec3(.33),sc);R0=mix(R0,.7,max(sc,vD*.6*CC));CC*=1.-max(sc,vD);`}float ok=1.-smoothstep(.25,.5,vD);em*=ok;
   if(!gl&&K!=12.)bc*=1.-.2*(1.-smoothstep(.25,.6,y));
   ${rl?`
   // relieful: fața cea mai apropiată de direcția suprafeței (lateral, sus, față, spate)
@@ -2727,7 +2823,7 @@ function realMaterial(t,part,simplu){
   .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
   ${tx?`if(vK>10.5&&vK<11.5){vec3 q0=dFdx(-vViewPosition),q1=dFdy(-vViewPosition);vec2 s0=dFdx(vU),s1=dFdy(vU);vec3 S=q0*s1.y-q1*s0.y,Tt=-q0*s1.x+q1*s0.x;float dd=max(dot(S,S),dot(Tt,Tt));if(dd>1e-20){float sg=sign(s0.x*s1.y-s1.x*s0.y);float iv=sg*inversesqrt(dd);vec3 mn=texture2D(cN,vU).xyz*2.-1.;mn.y=-mn.y;mn.xy*=.9;normal=normalize(S*iv*mn.x+Tt*iv*mn.y+normal*mn.z);}}`:''}
   ${rl?'if(ro>0.)normal=normalize(mix(normal,normalize(vNm*rq),ro));':''}
-  {vec3 fn=normalize(cross(dFdx(vViewPosition),dFdy(vViewPosition)));normal=normalize(mix(normal,fn,.85*smoothstep(.05,.3,vD)));}`);
+  {vec3 fn=normalize(cross(dFdx(vViewPosition),dFdy(vViewPosition)));normal=normalize(mix(normal,fn,${pl&&!wh?'.72*smoothstep(.10,.45,vD)':'.85*smoothstep(.05,.3,vD)'}));}`);
   if(rl)g=g.replace('#include <clearcoat_normal_fragment_begin>','#ifdef CLEARCOAT\nvec3 clearcoatNormal=normal;\n#endif');if(simplu)g=g.replace('#include <lights_phong_fragment>',`#include <lights_phong_fragment>
   material.specularShininess=mix(110.,7.,R0);material.specularStrength=(gl?.9:CC>.01?.55:.12);material.specularColor=vec3(.5);material.diffuseColor*=1.-.5*M0;`).replace('#include <envmap_fragment>',`
   {vec3 V=normalize(vViewPosition),n2=dot(normal,V)<0.?-normal:normal,r2=reflect(-V,n2);float up=dot(r2,(viewMatrix*vec4(0.,1.,0.,0.)).xyz),nv=max(0.,dot(n2,V));
@@ -2993,7 +3089,7 @@ function collideCars(c){
   c.vx+=jx/K.m;c.vz+=jz/K.m;c.r+=(az*jx-ax*jz)/K.I;f.vx-=jx/t.m;f.vz-=jz/t.m;f.r-=(bz*jx-bx*jz)/Io;
   const v=-vn*.72,l=toLocal(o,p),s=Math.sin(o.a),k=Math.cos(o.a),wx=n.x*k-n.z*s,wz=n.x*s+n.z*k,dp=Math.min(Math.abs(wz)>.7?.95:.45,crushDepth(v)*.95);
   if(dp>o.dent[2])o.dent=[l.x,l.z,dp,Math.atan2(wx,wz)];if(v>2)o.hurt=true;if(v>4.2)accNou(o,v);else accAtins(o,v);
-  hit(c,v,p,n,Math.max(.25,...g.map(e=>Math.hypot(e.p.x-p.x,e.p.z-p.z))),g.length<3,Math.abs(vt));
+  FEL='masina';hit(c,v,p,n,Math.max(.25,...g.map(e=>Math.hypot(e.p.x-p.x,e.p.z-p.z))),g.length<3,Math.abs(vt));FEL='';
  }
 }
 /* două mașini care se ating: se împing pe direcția cea mai scurtă și își împart viteza */
