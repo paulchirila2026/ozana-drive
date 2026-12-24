@@ -72,6 +72,7 @@ Pe telefon se conduce cu joystickul din dreapta jos.
 | `masini/trafic-*.js`, `masini/plin-*.js` | modelele mașinilor, simplificate |
 | `masini/nc-*.js` | mașinile cu licență necomercială; se poate șterge și jocul merge fără ele |
 | `masini/oameni.js` | oamenii |
+| `masini/copaci.js` | copacii și pădurea de pe deal |
 | `date/auto.js` | texturile Daciei Logan |
 | `date/texturi.js` | texturile |
 
@@ -87,6 +88,8 @@ Editorul de hartă (din meniu) pune cu mouse-ul bănci, coșuri, locuri de parca
   - [2011 Dacia (Renault) Duster](https://sketchfab.com/3d-models/2011-dacia-renault-duster-30bc2e09de66426bb67be72c95fa2476), de [razor24](https://sketchfab.com/razor24)
   - [dacia sandero stepway 2008](https://sketchfab.com/3d-models/dacia-sandero-stepway-2008-486eb449d3b343a1ad86bdf3bfc9bcad), de [GARAGISTA](https://sketchfab.com/-garagista1753d1)
   - [2010 Audi A5 Sportback](https://sketchfab.com/3d-models/2010-audi-a5-sportback-6cc9ad5e96454be29bcd9bac66aa5320), de [Res1n](https://sketchfab.com/Res1n)
+  - [Mercedes-Benz Sprinter](https://sketchfab.com/3d-models/mercedes-benz-sprinter-152f62800be34652af0545487129ca2e), de [Savelliy 07](https://sketchfab.com/savelliy07)
+  - [Realistic Trees Collection](https://sketchfab.com/3d-models/realistic-trees-collection-fe67c886eebf4bcb988d7c45e69995ad), de Jungle Jim: copacii și pădurea (`masini/copaci.js`)
   - „Car Concept”, © Darmstadt Graphics Group și Unity Fan, colecția Khronos glTF Sample Assets
 - „Volkswagen Golf MK4”, de Jay Hardy (Jay-Artist), CC0.
 - „Audi A8 2011”, de zenox3d, licența [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); fișierul modificat din acest proiect (`masini/plin-a8.js` și `masini/trafic-a8.js`) are aceeași licență.
