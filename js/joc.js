@@ -1862,7 +1862,7 @@ const DES={ok:0,gata:0,p:0,cb:null};
  DES.inchide=()=>{document.body.classList.remove('gol');setTimeout(()=>{if(DES.w){DES.w.terminate();DES.w=null}$('desen')&&$('desen').remove()},1500)}}
 /* ================= JURNALUL =================
    Ține minte cât durează fiecare etapă, unde se blochează jocul, erorile și cadrele pe secundă. Se vede în Meniu, la Ajutor. */
-const JN={L:[],t0:performance.now(),h:'',id:'',v:'24.12.2026 13:10',on:0,js:[],ms:[],nx:0,pr:0};
+const JN={L:[],t0:performance.now(),h:'',id:'',v:'24.12.2026 13:20',on:0,js:[],ms:[],nx:0,pr:0};
 function jr(s){const t=(performance.now()-JN.t0)/1000;JN.L.push(t.toFixed(1).padStart(6)+' s  '+s);if(JN.L.length>420)JN.L.splice(60,40);JN.dirty=1}
 const jrUnde=()=>car?' · la '+(car.x|0)+','+(car.z|0)+', '+Math.round(Math.hypot(car.vx,car.vz)*3.6)+' km/h':'';
 function jrMem(){const i=renderer.info;return i.programs.length+' programe, '+i.memory.textures+' texturi, '+i.memory.geometries+' forme'}
@@ -2837,7 +2837,7 @@ function syncCar(force){if(!scene||!carMesh||!car)return;const k=carKey();{const
 const REAL={},masini=window.masini={q:[],adauga(D){this.q.push(D)}};
 const unz=async s=>{const q=atob(s),u=new Uint8Array(q.length);for(let i=0;i<q.length;i++)u[i]=q.charCodeAt(i);return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()};
 const addJs=async f=>{if(await dinMag(f)){PR.f=(PR.f||0)+1;if(PR.t==='mașinile')prog(.05+.15*Math.min(1,PR.f/20),'mașinile');return true}return addJs0(f)};
-const addJs0=(f,n=0)=>new Promise(ok=>{const e=document.createElement('script');e.src='masini/'+f+'.js?v=fa4e4683';e.onload=()=>{PR.f=(PR.f||0)+1;if(PR.t==='mașinile')prog(.05+.15*Math.min(1,PR.f/20),'mașinile');ok(true)};e.onerror=()=>{e.remove();if(n<2)setTimeout(()=>addJs0(f,n+1).then(ok),400+n*900);else{console.warn('nu s-a încărcat '+f);ok(false)}};document.head.append(e)});
+const addJs0=(f,n=0)=>new Promise(ok=>{const e=document.createElement('script');e.src='masini/'+f+'.js?v=43c258d6';e.onload=()=>{PR.f=(PR.f||0)+1;if(PR.t==='mașinile')prog(.05+.15*Math.min(1,PR.f/20),'mașinile');ok(true)};e.onerror=()=>{e.remove();if(n<2)setTimeout(()=>addJs0(f,n+1).then(ok),400+n*900);else{console.warn('nu s-a încărcat '+f);ok(false)}};document.head.append(e)});
 /* [masă, cât de des apare în trafic] */
 const NC=['alhambra','jetta','tesla','octcombi','hiace','exeo','toledo','sq8','golf8','oct14','oct25','taigo'];
 const FLEET={logan:[1080,17],sandero:[1110,9],duster:[1290,10],golf4:[1180,12],octcombi:[1400,9],oct14:[1310,9],jetta:[1320,7],toledo:[1280,5],exeo:[1430,2],alhambra:[1680,5],golf8:[1350,4],taigo:[1220,4],oct25:[1420,3],audi:[1540,4],a8:[1870,1.5],sq8:[2580,1],tesla:[1980,1.5],hiace:[1880,5]};
@@ -3305,6 +3305,33 @@ function omBones(h){ // OE = unghiuri x,y,z; rezultat 3x4 pentru fiecare os, în
   else{const p=q*12;for(let k=0;k<3;k++){const u=OB[p+k*4],v=OB[p+k*4+1],w=OB[p+k*4+2];OB[o+k*4]=u*r0+v*r3+w*r6;OB[o+k*4+1]=u*r1+v*r4+w*r7;OB[o+k*4+2]=u*r2+v*r5+w*r8;OB[o+k*4+3]=u*tx+v*ty+w*tz+OB[p+k*4+3]}}}}
 const omPt=(b,x,y,z)=>{const o=b*12;return[OB[o]*x+OB[o+1]*y+OB[o+2]*z+OB[o+3],OB[o+4]*x+OB[o+5]*y+OB[o+6]*z+OB[o+7],OB[o+8]*x+OB[o+9]*y+OB[o+10]*z+OB[o+11]]};
 function omFloor(h){let m=9;for(const b of[15,16]){const J=h.J[b];for(const z of[-.055,.13]){const y=omPt(b,J[0],0,J[2]+z*h.H/1.75)[1];if(y<m)m=y}}return m}
+/* telefonul ținut cu adevărat în mână: se alege locul telefonului (la ureche, în dreptul pieptului, în fața ochilor), apoi se îndoaie brațul până acolo */
+const TELB=new THREE.Matrix4(),IK={a:new THREE.Vector3(),b:new THREE.Vector3(),c:new THREE.Vector3(),d:new THREE.Vector3(),e:new THREE.Vector3(),f:new THREE.Vector3(),m:new THREE.Matrix4(),r:new THREE.Matrix4()};
+// matricea care duce cele trei axe din repaus peste cele trei axe dorite
+function ikRot(d0,h0,d,h){const c0=IK.e.copy(d0).cross(h0),c=IK.f.copy(d).cross(h);IK.r.makeBasis(d0,h0,c0).transpose();return IK.m.makeBasis(d,h,c).multiply(IK.r)}
+function ikOs(b,M,J,w){const e=M.elements,o=b*12;for(let r=0;r<3;r++){for(let c=0;c<3;c++)OB[o+r*4+c]=e[c*4+r];OB[o+r*4+3]=(r?r>1?w.z:w.y:w.x)-(e[r]*J[0]+e[4+r]*J[1]+e[8+r]*J[2])}}
+const ikv=(x,y,z)=>new THREE.Vector3(x,y,z),IKF0=ikv(0,-.8,.6),IKT0=ikv(0,.6,.8);
+/* k: 1 dreapta, 0 stânga; C = mijlocul telefonului, u = spre partea de sus a lui, s = încotro privește ecranul; cot = încotro cade cotul */
+function bratTel(h,k,C,u,s,cot,q,df,dn){const g=k?1:-1,J=h.J,S0=J[5+k],E0=J[7+k],W0=J[9+k],n0=ikv(g,0,0),f=ikv().copy(s).cross(u).multiplyScalar(g).normalize();
+ // încheietura: palma stă în spatele telefonului, degetele îl cuprind de o margine
+ const W=ikv().copy(C).addScaledVector(f,-(.085+(df||0))*q).addScaledVector(u,-.030*q).addScaledVector(s,-(.040+(dn||0))*q),S=ikv(...omPt(OMP[5+k],...S0)),a=ikv(E0[0]-S0[0],E0[1]-S0[1],E0[2]-S0[2]),b=ikv(W0[0]-E0[0],W0[1]-E0[1],W0[2]-E0[2]),la=a.length(),lb=b.length();
+ const D=ikv().copy(W).sub(S);let L=D.length();const mx=(la+lb)*.985;D.normalize();if(L>mx){L=mx;W.copy(S).addScaledVector(D,L)}
+ const ca=clamp((la*la+L*L-lb*lb)/(2*la*L),-1,1),p=ikv().copy(cot).addScaledVector(D,-cot.dot(D)).normalize(),E=ikv().copy(S).addScaledVector(D,la*ca).addScaledVector(p,la*Math.sqrt(1-ca*ca));
+ const h0=ikv().copy(a).cross(b).normalize(),d1=ikv().copy(E).sub(S).normalize(),d2=ikv().copy(W).sub(E).normalize(),h1=ikv().copy(d1).cross(d2).normalize();
+ ikOs(5+k,ikRot(a.normalize(),h0,d1,h1),S0,S);ikOs(7+k,ikRot(b.normalize(),h0,d2,h1),E0,E);
+ ikOs(9+k,ikRot(IKF0,IKT0,f,u),W0,W)}
+function telPoza(p,h){const W=p.do,q=h.H/1.75,J4=h.J[4],pt=(x,y,z)=>ikv(...omPt(4,J4[0]+x*q,J4[1]+y*q,J4[2]+z*q)),O=pt(0,0,0),dir=(x,y,z)=>pt(x,y,z).sub(O).normalize();let C,u,s;
+ if(W==='telefon'){const e=pt(-.094,.052,.012);u=dir(-.16,.80,-.58);s=dir(1,.10,-.06);s.addScaledVector(u,-s.dot(u)).normalize();C=e.addScaledVector(u,-.050);bratTel(h,1,C,u,s,ikv(-.70,-1,.05),q)}
+ else{const oc=pt(0,.045,.10),poza=W==='poza',b=2,J=h.J[2],T=h.J[6];
+  C=poza?ikv(-.01*q,oc.y-.03*q,oc.z+.33*q):ikv(...omPt(b,-.035*q,T[1]-.135*q,J[2]+.30*q));C.y+=.006*Math.sin(clock*1.3+(p.ps||0)*9);s=ikv().copy(oc).sub(C).normalize();u=ikv(0,1,0).addScaledVector(s,-s.y).normalize();
+  const doua=poza||(p.ps||0)>.45;bratTel(h,1,C,u,s,ikv(-.45,-1,-.15),q,doua?.006:0);if(doua)bratTel(h,0,C,u,s,ikv(.45,-1,-.15),q,.012,.010)}
+ IK.c.copy(u).cross(s);TELB.makeBasis(IK.c,u,s).setPosition(C)}
+/* telefonul: colțuri rotunjite, ecran cu imagine, husă colorată, camere pe spate */
+function telGeo(){const R=(w,h,r,z,d)=>{const s=new THREE.Shape(),a=w/2,b=h/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.quadraticCurveTo(a,-b,a,-b+r);s.lineTo(a,b-r);s.quadraticCurveTo(a,b,a-r,b);s.lineTo(-a+r,b);s.quadraticCurveTo(-a,b,-a,b-r);s.lineTo(-a,-b+r);s.quadraticCurveTo(-a,-b,-a+r,-b);const g=d?new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:false,curveSegments:4}):new THREE.ShapeGeometry(s,4);g.translate(0,0,z);return g},B=(x,y,w,h,z)=>{const g=new THREE.PlaneGeometry(w,h);g.translate(x,y,z);return g},E=.0046;
+ const ec=[[R(.074,.152,.010,.0008,.0034),'#17191c'],[R(.069,.147,.008,E,0),'#0b0d10'],[B(0,.0,.064,.134,E+.0003),'#dfe7ee'],[B(0,.059,.064,.016,E+.0006),'#2f6db3'],[B(0,.030,.056,.030,E+.0006),'#7fa9c9'],[B(-.008,.004,.040,.010,E+.0006),'#ffffff'],[B(.010,-.012,.036,.010,E+.0006),'#9fd3a8'],[B(-.010,-.028,.036,.010,E+.0006),'#ffffff'],[B(0,-.052,.056,.024,E+.0006),'#b8c2cb']],
+  hu=[[R(.077,.155,.011,-.0046,.0060),'#ffffff'],[R(.026,.030,.006,-.0070,.0026),'#9a9a9a']];hu[1][0].translate(.020,.054,0);for(const[x,y]of[[.014,.061],[.026,.061],[.014,.048]]){const c=new THREE.CylinderGeometry(.0046,.0046,.002,10);c.rotateX(Math.PI/2);c.translate(x,y,-.0076);hu.push([c,'#141414'])}
+ return[mergeGeo(ec),mergeGeo(hu)]}
+const HUSE=['#1a1c20','#23324d','#7c2330','#d9d5cc','#2e4d43','#c98fa0','#34363a','#5b7fa6'].map(c=>new THREE.Color(c).convertSRGBToLinear());
 /* poza unui om: mers, stat, șezut și ce face cu mâinile */
 const oe=(b,x,y,z)=>{OE[b*3]=x;OE[b*3+1]=y||0;OE[b*3+2]=z||0};
 function omPose(p,h){const t=p.t,mv=p.mv||0,run=Math.min(1,Math.max(0,((p.vv||0)-2)/1.4))*mv,s=Math.sin(t),c=Math.cos(t),A=(.40+.24*run)*mv,ps=p.ps||0,id=(1-mv),q=clock*.9+ps*6,W=p.do,old=p.k==='mb'||p.k==='fs'?1:0,br=Math.sin(clock*1.5+ps*9)*.012;
@@ -3317,10 +3344,10 @@ function omPose(p,h){const t=p.t,mv=p.mv||0,run=Math.min(1,Math.max(0,((p.vv||0)
  else if(W==='vorba'){const g=Math.sin(clock*2.3+ps*5),e=Math.sin(clock*1.3+ps*3);if(e>-.2)R(-.35-.18*g,.2,-.18,-.95-.3*g);if(e<.2)L(-.25+.14*g,.15,-.12,-.8+.25*Math.sin(clock*2.9+ps));OE[12]=.06*Math.sin(clock*3.1+ps*2)}
  else if(p.st==='dodge'){const j=p.t0<.55;if(j){const u=Math.sin(p.t0*15);R(-.45,.05,-.25,-.8);L(-.35,.05,-.2,-.8);for(const k of[0,1]){OE[(11+k)*3]=(k?-1:1)*u*.42;OE[(13+k)*3]=.22+Math.max(0,(k?1:-1)*u)*.4}}else if(p.ciuda>0){R(-1.75,.15,-.35,-.95+.35*Math.sin(clock*13));if(p.ps>.5)L(-.9,.1,-.55,-.7+.2*Math.sin(clock*9));OE[12]=-.06}}
  else if(W==='ceas'){L(-.75,.75,-.05,-1.25);oe(4,.38,.18,0)}
- else if(W==='poza'){R(-1.15,.25,-.02,-.75);L(-1.15,.25,-.02,-.75)}
+ else if(W==='poza')OE[13]=0;
  else if(W==='salut')R(-.6,.1,-1.5,-1.45+w*.2);
- else if(W==='telefon')R(-.70,.30,-.30,-2.15);
- else if(W==='mesaj'||W==='scrie'){if(W==='scrie')oe(8,-1.15+.10*Math.sin(clock*9),0,0);R(-.42,.38,-.05,-1.15);L(-.42,.38,-.05,-1.05);oe(4,.42,0,0)}
+ else if(W==='telefon'){OE[12]=.05;OE[14]=.09}
+ else if(W==='mesaj'||W==='scrie'){if(W==='scrie')oe(8,-1.15+.10*Math.sin(clock*9),0,0);R(-.42,.38,-.05,-1.15);if(W==='scrie'||ps>.45)L(-.42,.38,-.05,-1.05);oe(4,.42,0,0)}
  else if(W==='bratele'){R(-.50,1.0,.12,-1.30);L(-.42,1.05,.12,-1.42)}
  else if(W==='matura'){const g=Math.sin(clock*2.6+ps);oe(1,.20,.22*g,0);oe(2,.14,.16*g,0);R(-.72+.10*g,.25,-.05,-.55);L(-1.02+.12*g,.55,-.05,-.75);oe(4,.25,0,0)}
  else if(W==='duce'||W==='sacose'){for(const k of[0,1])if(k||W==='duce'||ps>.5){OE[(5+k)*3]*=.35;OE[(7+k)*3]=.68}oe(2,.06,OE[7],0)}
@@ -3336,7 +3363,7 @@ function omPose(p,h){const t=p.t,mv=p.mv||0,run=Math.min(1,Math.max(0,((p.vv||0)
  else if(W==='lesa'){R(-.32,.0,-.10,-.35)}
  if(p.low||W==='sade'){const f=p.low||1,e=p.vol?1:0;fl=0;for(const k of[0,1]){const g=k?-1:1;const kn=p.kn===undefined?1.42-.35*e:p.kn,kd=e?1.07-kn:0;oe(11+k,(-1.48-.13*kd)*f,-g*.06,-g*.03);oe(13+k,kn*f,0,0);oe(15+k,.02+(.25*e+.30*kd)*f,0,0)}if(W==='nervi'){const u=ps/.75-.5;R(-.88,.5,-.32,-1.2+u*.3);L(-.88,.5,-.32,-1.2-u*.3);oe(4,.10,u*1.15,0);oe(3,.04,u*.3,0)}else if(e){R(-.95,.16,-.06,-.62);L(-.95,.16,-.06,-.62)}else if(!W||W==='sade'){R(-.50,.12,-.03,-.75);L(-.50,.12,-.03,-.75)}oe(1,-.10*f*e-.02,0,0);if(p.seatY!==undefined)OX.y=p.seatY-h.J[11][1]+.085*h.H/1.75;else OX.y=-.42*f}
  if(p.fallK)for(const k of[5,6,7,8])OE[k*3]-=.8*p.fallK;
- omBones(h);if(fl){OX.y=-omFloor(h);if(mv>.5&&run>.3)OX.y+=Math.abs(c)*.035*run}}
+ omBones(h);if(W==='telefon'||W==='mesaj'||W==='poza')telPoza(p,h);if(fl){OX.y=-omFloor(h);if(mv>.5&&run>.3)OX.y+=Math.abs(c)*.035*run}}
 /* ---------- desen ---------- */
 function makePeds(){const T=new THREE.DataTexture(new Float32Array(64*OMR*4),64,OMR,THREE.RGBAFormat,THREE.FloatType);T.magFilter=T.minFilter=THREE.NearestFilter;T.generateMipmaps=false;pm={T,M:[],D:T.image.data};
  const dep=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking});dep.onBeforeCompile=s=>{s.uniforms.bT={value:T};s.vertexShader=OMSK+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed=(sK()*vec4(position,1.)).xyz;')};dep.customProgramCacheKey=()=>'omd';
@@ -3345,7 +3372,7 @@ function makePeds(){const T=new THREE.DataTexture(new Float32Array(64*OMR*4),64,
 /* ce au oamenii în mâini */
 const PROP={};
 function makeProps(){const B=(x,y,z,a,b,c)=>{const g=new THREE.BoxGeometry(a,b,c);g.translate(x,y,z);return g},Y=(x,y,z,r1,r2,h,n)=>{const g=new THREE.CylinderGeometry(r1,r2,h,n||8);g.translate(x,y,z);return g},S=(x,y,z,a,b,c)=>{const g=new THREE.SphereGeometry(1,12,8);g.scale(a,b,c);g.translate(x,y,z);return g},tor=(y,r)=>{const g=new THREE.TorusGeometry(r,.006,5,12,Math.PI);g.rotateY(Math.PI/2);g.translate(0,y,0);return g},m=()=>atm(new THREE.MeshLambertMaterial({color:0xffffff,vertexColors:true}),'prop');
- const G={ghiozdan:mergeGeo([[(g=>{const p=g.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i),z=p.getZ(i);if(y>.1)p.setZ(i,z*.7);p.setX(i,p.getX(i)*(1-.10*Math.abs(z)/.08))}g.computeVertexNormals();return g})(new THREE.BoxGeometry(.29,.40,.17,2,4,2)),'#ffffff'],[B(0,-.07,-.095,.22,.17,.05),'#d8d8d8'],[B(.10,.12,.10,.045,.30,.03),'#3a3d42'],[B(-.10,.12,.10,.045,.30,.03),'#3a3d42']]),sacosa:mergeGeo([[tor(-.10,.07),'#d8d8d8'],[(g=>{const p=g.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i),k=1+.16*(-y-.10)+.03*Math.sin(p.getZ(i)*40);p.setX(i,p.getX(i)*k);p.setZ(i,p.getZ(i)*k)}g.computeVertexNormals();return g})(new THREE.BoxGeometry(.13,.32,.27,3,4,4).translate(0,-.27,0)),'#ffffff']]),cutie:mergeGeo([[B(0,0,0,.44,.30,.34),'#b28a58'],[B(0,.151,0,.45,.004,.06),'#d9c08e']]),matura:mergeGeo([[Y(0,.10,0,.013,.013,1.35),'#c29a5c'],[(g=>{g.scale(1,1,.35);g.translate(0,-.72,0);return g})(new THREE.CylinderGeometry(.035,.17,.36,12)),'#b7a045']]),baston:mergeGeo([[Y(0,-.40,0,.011,.009,.80),'#5b3a20'],[B(0,.0,.02,.022,.022,.12),'#3c2716']]),lesa:mergeGeo([[Y(0,.5,0,.006,.006,1,5),'#7a1f22']]),carnet:mergeGeo([[B(0,0,0,.15,.012,.21),'#23272c'],[B(0,.008,-.008,.135,.006,.18),'#f4f2ea'],[B(.05,.03,.02,.008,.05,.008),'#1f3fa0']]),canistra:mergeGeo([[B(0,-.24,0,.15,.32,.26),'#b3231d'],[B(0,-.06,-.03,.035,.03,.15),'#8f1a16'],[B(0,-.09,-.095,.03,.06,.025),'#8f1a16'],[B(0,-.09,.035,.03,.06,.025),'#8f1a16'],[Y(0,-.05,.10,.022,.026,.07),'#1b1d20'],[B(.077,-.24,0,.004,.20,.16),'#d9d4c4']]),tel:mergeGeo([[B(0,0,0,.072,.15,.01),'#111317']]),pahar:mergeGeo([[Y(0,0,0,.036,.028,.095,12),'#f2efe8']])};
+ const G={ghiozdan:mergeGeo([[(g=>{const p=g.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i),z=p.getZ(i);if(y>.1)p.setZ(i,z*.7);p.setX(i,p.getX(i)*(1-.10*Math.abs(z)/.08))}g.computeVertexNormals();return g})(new THREE.BoxGeometry(.29,.40,.17,2,4,2)),'#ffffff'],[B(0,-.07,-.095,.22,.17,.05),'#d8d8d8'],[B(.10,.12,.10,.045,.30,.03),'#3a3d42'],[B(-.10,.12,.10,.045,.30,.03),'#3a3d42']]),sacosa:mergeGeo([[tor(-.10,.07),'#d8d8d8'],[(g=>{const p=g.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i),k=1+.16*(-y-.10)+.03*Math.sin(p.getZ(i)*40);p.setX(i,p.getX(i)*k);p.setZ(i,p.getZ(i)*k)}g.computeVertexNormals();return g})(new THREE.BoxGeometry(.13,.32,.27,3,4,4).translate(0,-.27,0)),'#ffffff']]),cutie:mergeGeo([[B(0,0,0,.44,.30,.34),'#b28a58'],[B(0,.151,0,.45,.004,.06),'#d9c08e']]),matura:mergeGeo([[Y(0,.10,0,.013,.013,1.35),'#c29a5c'],[(g=>{g.scale(1,1,.35);g.translate(0,-.72,0);return g})(new THREE.CylinderGeometry(.035,.17,.36,12)),'#b7a045']]),baston:mergeGeo([[Y(0,-.40,0,.011,.009,.80),'#5b3a20'],[B(0,.0,.02,.022,.022,.12),'#3c2716']]),lesa:mergeGeo([[Y(0,.5,0,.006,.006,1,5),'#7a1f22']]),carnet:mergeGeo([[B(0,0,0,.15,.012,.21),'#23272c'],[B(0,.008,-.008,.135,.006,.18),'#f4f2ea'],[B(.05,.03,.02,.008,.05,.008),'#1f3fa0']]),canistra:mergeGeo([[B(0,-.24,0,.15,.32,.26),'#b3231d'],[B(0,-.06,-.03,.035,.03,.15),'#8f1a16'],[B(0,-.09,-.095,.03,.06,.025),'#8f1a16'],[B(0,-.09,.035,.03,.06,.025),'#8f1a16'],[Y(0,-.05,.10,.022,.026,.07),'#1b1d20'],[B(.077,-.24,0,.004,.20,.16),'#d9d4c4']]),tel:telGeo()[0],husa:telGeo()[1],pahar:mergeGeo([[Y(0,0,0,.036,.028,.095,12),'#f2efe8']])};
  for(const k in G){const im=new THREE.InstancedMesh(G[k],m(),60);im.setColorAt(0,new THREE.Color(1,1,1));im.count=0;im.visible=false;im.castShadow=true;im.frustumCulled=false;scene.add(im);PROP[k]=im;im.n=0}}
 const WHITE=new THREE.Color(1,1,1);
 function prop(k,M,c){const m=PROP[k];if(!m||m.n>=60)return;m.setMatrixAt(m.n,M);m.setColorAt(m.n++,c||WHITE)}
@@ -3372,7 +3399,7 @@ function omProps(p,h){if(p.ruc)rucsac(p,h);if(p.cop)copProps(p,h);const W=p.do;i
  else if(W==='cutie'){const a=omPt(9,h.J[9][0],h.J[9][1]-.08,h.J[9][2]+.05),b=omPt(10,h.J[10][0],h.J[10][1]-.08,h.J[10][2]+.05);prop('cutie',OH.makeTranslation((a[0]+b[0])/2,(a[1]+b[1])/2+.06,(a[2]+b[2])/2+.06).premultiply(PM))}
  else if(W==='matura'){const a=omPt(10,h.J[10][0],h.J[10][1]-.08,h.J[10][2]+.05),V=OV.set(a[0],a[1],a[2]).applyMatrix4(PM),g=Math.sin(clock*2.6+p.ps);E3.set(-.42,p.a,g*.28,'YXZ');Q.setFromEuler(E3);prop('matura',OH.compose(V.setY(V.y-.02),Q,S3.set(1,1,1)))}
  else if(W==='baston')prop('baston',hang(PM,h,1,.02,-.10*Math.sin(p.t)*p.mv,p.a));
- else if(W==='telefon'){prop('tel',omHand(PM,h,1,.09,-.02))}else if(W==='mesaj'||W==='poza')prop('tel',omHand(PM,h,1,.09,-.03));
+ else if(W==='telefon'||W==='mesaj'||W==='poza'){OH.copy(TELB).premultiply(PM);prop('tel',OH);prop('husa',OH,HUSE[Math.floor((p.ps||0)*53)%8])}
  else if(W==='scrie'){const a=omPt(9,h.J[9][0],h.J[9][1]-.10,h.J[9][2]+.05),b=omPt(10,h.J[10][0],h.J[10][1]-.10,h.J[10][2]+.05);prop('carnet',OH.makeRotationX(.65).setPosition((a[0]+b[0])/2,(a[1]+b[1])/2+.03,(a[2]+b[2])/2+.05).premultiply(PM))}
  else if(W==='canistra')prop('canistra',hang(PM,h,1,.02,0,p.a));
  else if(W==='toarna')prop('canistra',OH.copy(omHand(PM,h,1,.10,.02)).multiply(RM.makeRotationX(1.25)));
@@ -4683,7 +4710,7 @@ function busDraw(){const o=VN.bus;let g=VN.busG;if(!o){if(g)g.visible=false;retu
 /* ================= OAMENII OCOLESC CLĂDIRILE ȘI MAȘINILE =================
    Un drum pe jos, pas cu pas, printre ziduri, mașini și stâlpi. */
 function liberSeg(a,b,B){const d=Math.hypot(b.x-a.x,b.z-a.z),n=Math.ceil(d/.35);for(let i=1;i<n;i++)if(B(a.x+(b.x-a.x)*i/n,a.z+(b.z-a.z)*i/n))return false;return true}
-function piedici(a,b,R){const x0=Math.min(a.x,b.x)-R,x1=Math.max(a.x,b.x)+R,z0=Math.min(a.z,b.z)-R,z1=Math.max(a.z,b.z)+R,V=[];for(const L of[npc,parked,[car]])for(const o of L)if(o.x>x0-3&&o.x<x1+3&&o.z>z0-3&&o.z<z1+3&&Math.hypot(o.vx||0,o.vz||0)+(o.v||0)<2){const t=o===car?CAR.t:o.t;V.push([o.x,o.z,Math.sin(o.a),Math.cos(o.a),(t?t.hw:.95)+.34,(t?t.hl:2.2)+.34])}
+function piedici(a,b,R,mg){if(mg===undefined)mg=.34;const x0=Math.min(a.x,b.x)-R,x1=Math.max(a.x,b.x)+R,z0=Math.min(a.z,b.z)-R,z1=Math.max(a.z,b.z)+R,V=[];for(const L of[npc,parked,[car]])for(const o of L)if(o.x>x0-3&&o.x<x1+3&&o.z>z0-3&&o.z<z1+3&&Math.hypot(o.vx||0,o.vz||0)+(o.v||0)<2){const t=o===car?CAR.t:o.t;V.push([o.x,o.z,Math.sin(o.a),Math.cos(o.a),(t?t.hw:.95)+mg,(t?t.hl:2.2)+mg])}
  return(x,z)=>{for(const v of V){const dx=x-v[0],dz=z-v[1];if(Math.abs(dx*v[3]-dz*v[2])<v[4]&&Math.abs(dx*v[2]+dz*v[3])<v[5])return true}const p={x,z};if(inBuilding(p)||inBuilding({x:x+.32,z})||inBuilding({x:x-.32,z})||inBuilding({x,z:z+.32})||inBuilding({x,z:z-.32}))return true;for(const q of at(pgrid,p))if(Math.hypot(q.x-x,q.z-z)<(q.r||.15)+.22)return true;return false}}
 function drumPas(a,b){const D=Math.hypot(b.x-a.x,b.z-a.z);if(D<.4||D>90)return[b];
  for(const R of[7,18]){const B0=piedici(a,b,R),B=(x,z)=>Math.hypot(x-a.x,z-a.z)>.75&&Math.hypot(x-b.x,z-b.z)>.6&&B0(x,z);if(liberSeg(a,b,B))return[b];const c=D>35?.7:.45,x0=Math.min(a.x,b.x)-R,z0=Math.min(a.z,b.z)-R,W=Math.ceil((Math.abs(a.x-b.x)+2*R)/c)+1,H1=Math.ceil((Math.abs(a.z-b.z)+2*R)/c)+1,N=W*H1;if(N>40000)return[b];
@@ -4693,7 +4720,15 @@ function drumPas(a,b){const D=Math.hypot(b.x-a.x,b.z-a.z);if(D<.4||D>90)return[b
   if(!ok)continue;const P=[b];for(let i=fr[E];i!==S&&i>=0;i=fr[i])P.push({x:x0+(i%W)*c,z:z0+(i/W|0)*c});P.push(a);P.reverse();const O=[];let k=0;while(k<P.length-1){let m=P.length-1;while(m>k+1&&!liberSeg(P[k],P[m],B))m--;O.push(P[m]);k=m}return O}
  return[b]}
 /* înainte de fiecare drum, omul caută pe unde se poate trece */
-function actDrum(p){const q=p.path[0];if(p.pq===q)return;const L=drumPas(p,q);if(L.length>1){p.path.shift();p.path.unshift(...L);for(const e of L)e.ok=1}p.pq=p.path[0]}
+/* un loc unde chiar se poate sta: cât mai aproape de T, dar nu într-o mașină, într-un zid sau peste altcineva */
+function locOm(T,de,r,L,p0){const B=piedici(T,T,r+3.5,.30);let b=null,bc=1e9;for(let k=0;k<5;k++){const R=r+k*.45;for(let i=0;i<20;i++){const t=i*.31416,q={x:T.x+Math.sin(t)*R,z:T.z+Math.cos(t)*R};if(B(q.x,q.z)||(L||[]).some(o=>o!==p0&&Math.hypot(o.x-q.x,o.z-q.z)<.95))continue;const c=Math.hypot(q.x-de.x,q.z-de.z)+k*1.2+(liberSeg(T,q,B)?0:1.6);if(c<bc){bc=c;b=q}}if(b&&k)break}return b}
+function actDrum(p){const q=p.path[0],o=p.mers||(p.mers={t:0,x:p.x,z:p.z,n:0});
+ // a stat pe loc o secundă, deși are drum: îl caută din nou; dacă nici așa nu merge, se oprește unde poate
+ if(clock-o.t>1){const st=clock-o.t<1.6&&Math.hypot(p.x-o.x,p.z-o.z)<.30&&!p.wait;o.t=clock;o.x=p.x;o.z=p.z;if(st){o.n++;p.pq=null;q.ok=0;if(o.n>3){const F=p.path[p.path.length-1],L=locOm(p,F,.8);o.n=0;if(Math.hypot(F.x-p.x,F.z-p.z)<4){p.path=[{x:p.x,z:p.z,ok:1}];p.pq=p.path[0];return}if(L){p.x=L.x;p.z=L.z}}}else o.n=0}
+ if(p.pq===q)return;if(q.ok){p.pq=q;return}
+ // ținta a ajuns într-o mașină: se ia cel mai apropiat loc liber de lângă ea
+ let E=q;if(piedici(q,q,3.5,.02)(q.x,q.z)){const l=locOm(q,p,.35);if(l)E=l}
+ const L=drumPas(p,E);if(L.length>1||E!==q){p.path.shift();p.path.unshift(...L);for(const e of L)e.ok=1}p.pq=p.path[0]}
 /* ================= OAMENII SE FERESC ȘI DE CELELALTE MAȘINI ================= */
 let PMV=[];function pmvStep(){PMV=npc.filter(o=>(o.v||0)>1.4&&(o.chase||o.acu||o.sal||o.pz||o.fug||o.tel||o.deb!==undefined||o.free||o.cop)&&Math.abs(o.x-car.x)<230&&Math.abs(o.z-car.z)<230)}
 function pedMasini(p){for(const o of PMV){const dx=p.x-o.x,dz=p.z-o.z;if(Math.abs(dx)>30||Math.abs(dz)>30)continue;const s=Math.sin(o.a),c=Math.cos(o.a),al=dx*s+dz*c,la=dx*c-dz*s,hw=o.t.hw+.45,v=o.v;
@@ -4825,7 +4860,7 @@ function accDrive(o,dt){const A=o.A;if(o.pleaca){if(o.ps>o.P.len-6){o.v=Math.max
  const s=Math.sin(o.a),c=Math.cos(o.a);for(const m of npc){if(m===o||m.free||m.drv||m.av)continue;const dx=m.x-o.x,dz=m.z-o.z,f=dx*s+dz*c,la=dx*c-dz*s;if(Math.abs(la)<7&&f>-2&&f<45&&Math.abs(Math.cos(m.a-o.a))>.5)m.give=Math.max(m.give||0,1.1)}
  o.st0=o.v<.5?(o.st0||0)+dt:0;if(o.st0>9&&d<70){o.sosit=1;o.ts=0}}
 /* cine coboară și ce face */
-function accCoboara(u){const A=ACC.a,T=A.sof||{x:A.x,z:A.z},add=(x,z,L,fa)=>{const q=toWorld(u,{x,z}),p=actor(q.x,q.z,u.a,L,{v:2.2,mod:0});const g={x:T.x+(q.x-T.x)*.0,z:T.z},dx=q.x-T.x,dz=q.z-T.z,d=Math.hypot(dx,dz)||1,k=fa.d||1;g.x=T.x+dx/d*k+(fa.l||0)*dz/d;g.z=T.z+dz/d*k-(fa.l||0)*dx/d;p.path=[g];p.cb=()=>{p.look=T;p.do=fa.do||null};A.om.push(p);return p};
+function accCoboara(u){const A=ACC.a,T=A.sof||{x:A.x,z:A.z},add=(x,z,L,fa)=>{const q=toWorld(u,{x,z}),p=actor(q.x,q.z,u.a,L,{v:2.2,mod:0});const g={x:T.x+(q.x-T.x)*.0,z:T.z},dx=q.x-T.x,dz=q.z-T.z,d=Math.hypot(dx,dz)||1,k=fa.d||1;g.x=T.x+dx/d*k+(fa.l||0)*dz/d;g.z=T.z+dz/d*k-(fa.l||0)*dx/d;{const l=locOm(T,q,Math.max(1,k),A.loc=A.loc||[]);if(l){g.x=l.x;g.z=l.z;A.loc.push(l)}}p.path=[g];p.cb=()=>{p.look=T;p.do=fa.do||null};A.om.push(p);return p};
  if(u.acu==='pol'){const p=add(u.t.hw+.6,.3,COPL(),{d:1.3,do:'vorba'});p.cop=1}
  else if(u.acu==='amb'){add(u.t.hw+.6,.8,ACCL.amb(),{d:.9,l:.4,do:'apleaca'});add(-u.t.hw-.6,.8,ACCL.amb(),{d:1.2,l:-.7,do:'cutie'})}
  else{const o=A.o||A.eu,q=toWorld(o,{x:-2.6,z:(o.t?o.t.hl:2.2)+1.6});for(const x of[1,-1]){const e=toWorld(u,{x:x*1.9,z:2.4}),p=actor(e.x,e.z,u.a,ACCL.fire(),{v:2.5,mod:0});p.path=[{x:q.x+x*.8,z:q.z}];p.cb=()=>{p.look=o;p.do=x>0?'mana':'bratele';if(x>0)A.stinge=1};A.om.push(p)}}}
