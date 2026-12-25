@@ -2,7 +2,7 @@
 
 # Ozana Drive
 
-Versiunea 0.1.08
+Versiunea 0.1.09
 
 Joc 3D de condus, în browser, pe harta reală a orașului Târgu Neamț. Nu are nevoie de instalare.
 
@@ -108,6 +108,9 @@ Editorul de hartă (din meniu) pune cu mouse-ul bănci, coșuri, locuri de parca
   - [Hyundai ix35/Tucson 2011](https://sketchfab.com/3d-models/hyundai-ix35-tucson-2011-72b04d8695464c159564bf11d152a38a), de Nieve5677
   - [BMW X5](https://sketchfab.com/3d-models/bmw-x5-c2f3fc3c9ffb435b937f09bc16606360), de Nieve5677
   - [Realistic Trees Collection](https://sketchfab.com/3d-models/realistic-trees-collection-fe67c886eebf4bcb988d7c45e69995ad), de Jungle Jim: copacii și pădurea (`masini/copaci.js`)
+  - [Chs-2 electric locomotive](https://sketchfab.com/3d-models/chs-2-electric-locomotive-474233385dd0436dbac52eb774d04dac), de Randonavt: locomotiva, modificat (`index.html`)
+  - [Bombardier S Train Carriage - London Underground](https://sketchfab.com/3d-models/bombardier-s-train-carriage-london-underground-09c298622ed74c46bd85d6969396943f), de timblewee: boghiurile vagonului de călători, modificat (`index.html`)
+  - [Train Freight Compartment](https://sketchfab.com/3d-models/train-freight-compartment-2cd8d1032b53426a92abb64a71743aa6), de Prabhu Ram: vagoanele de marfă, modificat (`index.html`)
   - „Car Concept”, © Darmstadt Graphics Group și Unity Fan, colecția Khronos glTF Sample Assets
 - „Volkswagen Golf MK4”, de Jay Hardy (Jay-Artist), CC0.
 - „Audi A8 2011”, de zenox3d, licența [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); fișierul modificat din acest proiect (`masini/plin-a8.js` și `masini/trafic-a8.js`) are aceeași licență.
