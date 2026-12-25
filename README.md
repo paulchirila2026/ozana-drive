@@ -2,7 +2,7 @@
 
 # Ozana Drive
 
-Versiunea 0.1.15
+Versiunea 0.1.16
 
 Joc 3D de condus, în browser, pe harta reală a orașului Târgu Neamț. Nu are nevoie de instalare.
 
@@ -15,11 +15,11 @@ Fără internet: **Code → Download ZIP**, dezarhivare, apoi dublu click pe `in
 ## Ce se poate face
 
 - Plimbare prin oraș, cu trafic și pietoni.
-- Traseu pe hartă, cu tasta M: se alege destinația și apare drumul pe asfalt.
+- Traseu pe hartă, cu tasta M: se alege destinația și apare drumul pe asfalt; „Adu-mă aici” mută mașina direct în locul ales.
 - Școala de șoferi, liber sau ca la examen: instructorul cere în scris viraje, parcare cu fața, cu spatele și laterală, mers înapoi, întoarcere și pornire în rampă.
 - Taxi: clienții urcă și coboară, cu timp, confort și bacșiș.
 - Garaj cu 20 de mașini: Dacia, Volkswagen, Škoda, Seat, Audi, Toyota Hiace și Tesla.
-- Cursa până la Cetate, cu trei adversari.
+- Trei curse cu miză, patru mașini la start: până la Cetate, de la podul peste Ozana la gară și din Humulești la poliție.
 - Școala de șoferi: penalizări, explicații la greșeli și repetarea manevrei.
 - Poliție pe străzi, pornită din meniu.
 - „Ca la noi”: mașini pe trecere și pe trotuar, gropi, lucrări, câini, șoferi grăbiți. Situațiile sunt inventate. Raportul de drum are fila lui în meniu.
@@ -38,7 +38,7 @@ Fără internet: **Code → Download ZIP**, dezarhivare, apoi dublu click pe `in
 - Elevi și microbuz școlar în jurul școlilor, târg lunea dimineața la Obor, căruțe și tractoare pe drumurile mici. Situațiile sunt inventate.
 - Cetatea Neamțului, după planul din OpenStreetMap: se poate intra cu mașina pe pod, în incintă și în curte. Înălțimile zidurilor sunt aproximative.
 - Oameni cu treburile lor: stau de vorbă, mătură, cară cutii, plimbă câinele.
-- Zi, seară, noapte, ploaie și iarnă.
+- Ora, soarele și vremea ca afară, în Târgu Neamț, după [Open-Meteo](https://open-meteo.com); se pot alege și de mână: zi, seară, noapte, ploaie, iarnă.
 - Stil realist sau distractiv.
 
 ## Comenzi
@@ -47,7 +47,8 @@ Fără internet: **Code → Download ZIP**, dezarhivare, apoi dublu click pe `in
 |---|---|
 | W A S D sau săgeți | condus |
 | Shift | accelerație la maxim |
-| Space | frână de mână |
+| Space | frână de mână, cât e ținută |
+| B | frâna de mână trasă; încă o dată o eliberează |
 | Q / E | semnalizare stânga / dreapta |
 | Z | faza scurtă (seara se aprinde singură) |
 | X | faza lungă |
