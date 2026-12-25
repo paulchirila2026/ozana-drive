@@ -2,7 +2,7 @@
 
 # Ozana Drive
 
-Versiunea 0.1.14
+Versiunea 0.1.15
 
 Joc 3D de condus, în browser, pe harta reală a orașului Târgu Neamț. Nu are nevoie de instalare.
 
@@ -29,7 +29,7 @@ Fără internet: **Code → Download ZIP**, dezarhivare, apoi dublu click pe `in
 - Jurnal cu timpii de pornire, blocaje și cadre pe secundă, la Despre; în versiunea publică rămâne doar în browser.
 - Combustibil: la MOL vine un angajat, deschide capacul și alimentează; la rezervorul gol, un șofer aduce o canistră. Electricele se încarcă la stațiile din parcări.
 - Poliția apare rar, uneori cu radar; polițistul coboară din mașină, vine la geam și scrie procesul-verbal.
-- Bord digital sau cu ace, cu martori, avarii și viteză constantă.
+- Borduri diferite, după mașină, cu ora și temperatura din Târgu Neamț ([Open-Meteo](https://open-meteo.com), CC BY 4.0), martori, avarii și viteză constantă.
 - Ozana mică și limpede, prin care se poate trece cu mașina.
 - Combustibil: un plin ține 100–150 km; pană și roată de rezervă, vulcanizare.
 - Parcare cu plată pe Mihai Eminescu și Ștefan cel Mare; fără plată, roata se blochează. La fel pe locurile locatarilor, din spatele blocurilor.
@@ -56,7 +56,6 @@ Fără internet: **Code → Download ZIP**, dezarhivare, apoi dublu click pe `in
 | H | lista cu taste |
 | P | raport: o problemă, cu captură |
 | V | viteză constantă; frâna o oprește |
-| B | bord digital, cu ace sau doar viteza |
 | M | deschide și închide harta cu traseul; la școala de șoferi, repetarea manevrei |
 | C | schimbarea camerei |
 | F / G / J | acțiunile care apar jos: plată, alimentare, pană, platformă, discuția după accident |
@@ -108,6 +107,13 @@ Editorul de hartă (din meniu) pune cu mouse-ul bănci, coșuri, locuri de parca
   - [Toyota Auris Wagon](https://sketchfab.com/3d-models/toyota-auris-wagon-21b2d277397049879e2756b63199ded8), de Lassi Kaukonen
   - [Hyundai ix35/Tucson 2011](https://sketchfab.com/3d-models/hyundai-ix35-tucson-2011-72b04d8695464c159564bf11d152a38a), de Nieve5677
   - [BMW X5](https://sketchfab.com/3d-models/bmw-x5-c2f3fc3c9ffb435b937f09bc16606360), de Nieve5677
+  - [indonesian bus Ecoline](https://sketchfab.com/3d-models/fda12812ab1147b79c1a6c7aa3adc5f8), de agungkuncoro13021986: autocarul, modificat
+  - [2011 Mercedes E350](https://sketchfab.com/3d-models/8d3d8f116c814eb3b1f59f115bf731d2), de vasilebetivu62: mașina mortuară, alungită, modificat
+  - [Box-truck](https://sketchfab.com/3d-models/b0e8788b6b774fe3a18eda1895a2b8fe), de Cristian Rus: camionul frigorific și cel de curierat, modificat
+  - [Semi Truck](https://sketchfab.com/3d-models/51797d86753e4192a66eb4dabf23ff40), de vividvision0274: semiremorca tirului, modificat
+  - [MAN TGX 2010 V8](https://sketchfab.com/3d-models/34ce748d9a4b4de7b035cfe5cb97f5d1), de DevPoly3D: cabina tirului, a camionului cu lemne și a utilajului de zăpadă, modificat
+  - [Garbage Truck](https://sketchfab.com/3d-models/5d505fdbcc594cb3b3f1b30be8240ad7), de Lung_ong (cardboard): gunoiera, modificat
+  - [Hyundai Tucson And Toyota Hilux](https://sketchfab.com/3d-models/b16f223aaa974c4d85ae2c89e082082b), de Aerosama CFD: Tucson și Hilux, modificat
   - [Realistic Trees Collection](https://sketchfab.com/3d-models/realistic-trees-collection-fe67c886eebf4bcb988d7c45e69995ad), de Jungle Jim: copacii și pădurea (`masini/copaci.js`)
   - [Chs-2 electric locomotive](https://sketchfab.com/3d-models/chs-2-electric-locomotive-474233385dd0436dbac52eb774d04dac), de Randonavt: locomotiva, modificat (`index.html`)
   - [Bombardier S Train Carriage - London Underground](https://sketchfab.com/3d-models/bombardier-s-train-carriage-london-underground-09c298622ed74c46bd85d6969396943f), de timblewee: boghiurile vagonului de călători, modificat (`index.html`)
