@@ -71,6 +71,7 @@ Pe telefon se conduce cu joystickul din dreapta jos.
 | `date/masina.js` | modelul mașinii sport |
 | `masini/trafic-*.js`, `masini/plin-*.js` | modelele mașinilor, simplificate |
 | `masini/nc-*.js` | mașinile cu licență necomercială; se poate șterge și jocul merge fără ele |
+| `masini/speciale.js` | autospeciala de pompieri și platforma |
 | `masini/oameni.js` | oamenii |
 | `masini/copaci.js` | copacii și pădurea de pe deal |
 | `date/auto.js` | texturile Daciei Logan |
@@ -89,6 +90,16 @@ Editorul de hartă (din meniu) pune cu mouse-ul bănci, coșuri, locuri de parca
   - [dacia sandero stepway 2008](https://sketchfab.com/3d-models/dacia-sandero-stepway-2008-486eb449d3b343a1ad86bdf3bfc9bcad), de [GARAGISTA](https://sketchfab.com/-garagista1753d1)
   - [2010 Audi A5 Sportback](https://sketchfab.com/3d-models/2010-audi-a5-sportback-6cc9ad5e96454be29bcd9bac66aa5320), de [Res1n](https://sketchfab.com/Res1n)
   - [Mercedes-Benz Sprinter](https://sketchfab.com/3d-models/mercedes-benz-sprinter-152f62800be34652af0545487129ca2e), de [Savelliy 07](https://sketchfab.com/savelliy07)
+  - [Firetruck](https://sketchfab.com/3d-models/firetruck-cb0c3a0c2dcb4b68a8de4ffb3265157d), de Niclas
+  - [2012 Mercedes-Benz Sprinter Tow](https://sketchfab.com/3d-models/2012-mercedes-benz-sprinter-tow-ca8895c45272400d96388278900d388a), de tonielpro520
+  - [Mercedes Vito Ambulanță](https://sketchfab.com/3d-models/mercedes-vito-ambulanta-c72f3a8962d847949e607e12fb18600f), de solid3DDD
+  - [Toyota Prius 2012](https://sketchfab.com/3d-models/toyota-prius-2012-04eaf6b288cc466785365b7d985e3b29), de Doz3
+  - [VW Passat 2004](https://sketchfab.com/3d-models/vw-passat-2004-cff2afcd290a46869897abe568a0856b), de LEON (elenaisakova248)
+  - [VW Polo 2004](https://sketchfab.com/3d-models/vw-polo-2004-cdcbcf1fe5b84d559c36bd69a7373b76), de LEON (elenaisakova248)
+  - [VW Transporter T5](https://sketchfab.com/3d-models/vw-transporter-t5-a4dd3ce2c56046d98b03b665ad4657a1), de SphereBall20
+  - [Toyota Auris Wagon](https://sketchfab.com/3d-models/toyota-auris-wagon-21b2d277397049879e2756b63199ded8), de Lassi Kaukonen
+  - [Hyundai ix35/Tucson 2011](https://sketchfab.com/3d-models/hyundai-ix35-tucson-2011-72b04d8695464c159564bf11d152a38a), de Nieve5677
+  - [BMW X5](https://sketchfab.com/3d-models/bmw-x5-c2f3fc3c9ffb435b937f09bc16606360), de Nieve5677
   - [Realistic Trees Collection](https://sketchfab.com/3d-models/realistic-trees-collection-fe67c886eebf4bcb988d7c45e69995ad), de Jungle Jim: copacii și pădurea (`masini/copaci.js`)
   - „Car Concept”, © Darmstadt Graphics Group și Unity Fan, colecția Khronos glTF Sample Assets
 - „Volkswagen Golf MK4”, de Jay Hardy (Jay-Artist), CC0.
