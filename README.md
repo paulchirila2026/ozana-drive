@@ -1,4 +1,8 @@
+<img src="icoane/icon-192.png" width="120" alt="Ozana Drive">
+
 # Ozana Drive
+
+Versiunea 0.1.01
 
 Joc 3D de condus, în browser, pe harta reală a orașului Târgu Neamț. Nu are nevoie de instalare.
 
@@ -20,9 +24,9 @@ Fără internet: **Code → Download ZIP**, dezarhivare, apoi dublu click pe `in
 - Poliție pe străzi, pornită din meniu.
 - „Ca la noi”: mașini pe trecere și pe trotuar, gropi, lucrări, câini, șoferi grăbiți. Situațiile sunt inventate. Raportul de drum are fila lui în meniu.
 - Ambulanță și pompieri cu sirena pornită.
-- Accidente cu urmări: vin poliția, ambulanța și pompierii, apoi platforma ridică mașina.
+- Accidente cu urmări: se poate discuta cu celălalt șofer, chema poliția sau pleca de la fața locului; vin poliția, ambulanța sau pompierii, după caz, apoi platforma ridică mașina.
 - Ambulanța care ajunge la spital scoate targa cu pacientul, îl duce înăuntru, apoi pleacă la stația de salvare.
-- Jurnal cu timpii de pornire, blocaje și cadre pe secundă, la Ajutor; în versiunea publică rămâne doar în browser.
+- Jurnal cu timpii de pornire, blocaje și cadre pe secundă, la Despre; în versiunea publică rămâne doar în browser.
 - Combustibil: la MOL vine un angajat, deschide capacul și alimentează; la rezervorul gol, un șofer aduce o canistră. Electricele se încarcă la stațiile din parcări.
 - Poliția apare rar, uneori cu radar; polițistul coboară din mașină, vine la geam și scrie procesul-verbal.
 - Bord digital sau cu ace, cu martori, avarii și viteză constantă.
@@ -45,14 +49,17 @@ Fără internet: **Code → Download ZIP**, dezarhivare, apoi dublu click pe `in
 | Shift | accelerație la maxim |
 | Space | frână de mână |
 | Q / E | semnalizare stânga / dreapta |
-| Z | faza lungă: o apăsare o aprinde, încă una o stinge |
-| L | luminile (seara se aprind singure) |
-| X | avarii |
+| Z | faza scurtă (seara se aprinde singură) |
+| X | faza lungă |
+| L | avarii |
+| K | claxon |
+| H | lista cu taste |
+| P | raport: o problemă, cu captură |
 | V | viteză constantă; frâna o oprește |
 | B | bord digital, cu ace sau doar viteza |
 | M | deschide și închide harta cu traseul; la școala de șoferi, repetarea manevrei |
 | C | schimbarea camerei |
-| F / G | acțiunile care apar jos: plată, alimentare, pană, platformă |
+| F / G / J | acțiunile care apar jos: plată, alimentare, pană, platformă, discuția după accident |
 | R | reparare |
 | T | mutare la punctul de pornire |
 | Esc | meniu |
