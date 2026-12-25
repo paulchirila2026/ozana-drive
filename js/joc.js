@@ -275,7 +275,7 @@ async function loadPhotos(text){
 }
 function photoMeshes(){atlases.forEach((t,p)=>{const b=new Batch(t);for(const w of photoWalls)if(w.uv.p===p)b.quad(...w.q,C('#ffffff'),w.uv.u0,w.uv.v0,w.uv.u1,w.uv.v1)
  if(b.p.length)scene.add(b.mesh(true))});
- $('credit').textContent='Date hartă © contribuitorii OpenStreetMap'+(photoWalls.length&&photos.credits?' · Fațade: '+photos.credits.slice(0,3).join(', ')+(photos.credits.length>3?' ș.a.':'')+' / Mapillary, CC BY-SA 4.0':'')}
+ $('credT').textContent='Date hartă © contribuitorii OpenStreetMap'+(photoWalls.length&&photos.credits?' · Fațade: '+photos.credits.slice(0,3).join(', ')+(photos.credits.length>3?' ș.a.':'')+' / Mapillary, CC BY-SA 4.0':'')}
 /* ================= STRĂZILE: garduri, stâlpi cu fire, petice, după pozele din oraș ================= */
 let macTex=null,plateAtlas=null;
 /* o textură cu pete mari (roșu) și crăpături (verde), ca asfaltul și iarba să nu se repete vizibil */
@@ -2350,7 +2350,7 @@ async function warm(cb){const gl=renderer.getContext(),x=gl.getExtension('KHR_pa
  for(const m of mats)m.dispose();delete gl.deleteProgram;setTimeout(()=>{for(const p of held)gl.deleteProgram(p)},20000)}
 /* ---------- mersul încărcării ---------- */
 const PR={t0:0,L:[],p:0};
-function prog(p,t){if(t&&t!==PR.t){const n=performance.now();if(PR.t){PR.L.push(PR.t+' '+((n-PR.ts)/1000).toFixed(1)+' s');jr('Etapa „'+PR.t+'”: '+((n-PR.ts)/1000).toFixed(2)+' s')}PR.t=t;PR.ts=n;if(!PR.t0)PR.t0=n}PR.p=Math.max(PR.p,p);DES.pas(PR.p);const e=$('gata');e.hidden=false;e.querySelector('i').style.transform='scaleX('+PR.p.toFixed(3)+')';e.querySelector('span').textContent='Se pregătește: '+PR.t;e.querySelector('u').textContent=Math.round(PR.p*100)+'%';if(PR.p>.34)fotPorneste()}
+function prog(p,t){if(t&&t!==PR.t){const n=performance.now();if(PR.t){PR.L.push(PR.t+' '+((n-PR.ts)/1000).toFixed(1)+' s');jr('Etapa „'+PR.t+'”: '+((n-PR.ts)/1000).toFixed(2)+' s')}PR.t=t;PR.ts=n;if(!PR.t0)PR.t0=n}PR.p=Math.max(PR.p,p);DES.pas(PR.p);const e=$('gata');e.hidden=false;e.querySelector('i').style.transform='scaleX('+PR.p.toFixed(3)+')';e.querySelector('span').textContent='Se pregătește: '+PR.t;e.querySelector('u').textContent=Math.round(PR.p*100)+'%';if(PR.p>.34&&!FOTM.adus){FOTM.adus=1;fotIa(CARS[opts.car]?opts.car:'logan');veciniIa()}}
 function progEnd(){const n=performance.now();if(PR.t)PR.L.push(PR.t+' '+((n-PR.ts)/1000).toFixed(1)+' s');PR.s='Pornire în '+((n-PR.t0)/1000).toFixed(0)+' s: '+PR.L.join(', ')+'.\nPlaca video folosită de browser: '+(gpuN()||'necunoscută');PR.L=[];PR.t='';PR.t0=0;PR.p=1;setTimeout(()=>{PR.p=0},3000);$('gata').hidden=true;jr('Gata. '+PR.s.split('\n')[0]);diag()}
 function diag(){$('diag').textContent=(PR.s||'')+'\n'+(stat.f?'Acum: '+Math.round(stat.f)+' cadre pe secundă'+(cap30()?' (limitat la 30)':'')+', imagine '+Math.round(innerWidth*resNow)+'×'+Math.round(innerHeight*resNow)+', grafică '+({eco:'Economic',echil:'Echilibrat',calit:'Calitate'}[opts.gp]||'reglată manual'):'')}
 function gpuN(){try{const g=renderer.getContext(),e=g.getExtension('WEBGL_debug_renderer_info');return String(g.getParameter(e?e.UNMASKED_RENDERER_WEBGL:g.RENDERER)||'')}catch(_){return''}}
@@ -2453,7 +2453,7 @@ const DES={ok:0,gata:0,p:0,cb:null};
  DES.inchide=()=>{fotStinge();veciniIa();document.body.classList.remove('gol');setTimeout(()=>{if(DES.w){DES.w.terminate();DES.w=null}$('desen')&&$('desen').remove()},1500)}}
 /* ================= JURNALUL =================
    Ține minte cât durează fiecare etapă, unde se blochează jocul, erorile și cadrele pe secundă. Se vede în Meniu, la Ajutor. */
-const VERS='0.1.11';$('lgS').src=document.querySelector('#menuP .lgo').src;const JN={L:[],t0:performance.now(),h:'',id:'',v:'25.12.2026 21:18',on:0,js:[],ms:[],nx:0,pr:0};
+const VERS='0.1.12';$('lgS').src=document.querySelector('#menuP .lgo').src;const JN={L:[],t0:performance.now(),h:'',id:'',v:'25.12.2026 21:45',on:0,js:[],ms:[],nx:0,pr:0};
 function jr(s){const t=(performance.now()-JN.t0)/1000;JN.L.push(t.toFixed(1).padStart(6)+' s  '+s);if(JN.L.length>420)JN.L.splice(60,40);JN.dirty=1}
 const jrUnde=()=>car?' · la '+(car.x|0)+','+(car.z|0)+', '+Math.round(Math.hypot(car.vx,car.vz)*3.6)+' km/h':'';
 function jrMem(){const i=renderer.info;return i.programs.length+' programe, '+i.memory.textures+' texturi, '+i.memory.geometries+' forme'}
@@ -3513,7 +3513,7 @@ function syncCar(force){if(!scene||!carMesh||!car)return;const k=carKey();{const
 const REAL={},masini=window.masini={q:[],adauga(D){this.q.push(D)}};
 const unz=async s=>{const q=atob(s),u=new Uint8Array(q.length);for(let i=0;i<q.length;i++)u[i]=q.charCodeAt(i);return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()};
 const addJs=async f=>{if(await dinMag(f)){PR.f=(PR.f||0)+1;if(PR.t==='mașinile')prog(.05+.15*Math.min(1,PR.f/20),'mașinile');return true}return addJs0(f)};
-const addJs0=(f,n=0)=>new Promise(ok=>{const e=document.createElement('script');e.src='masini/'+f+'.js?v=40dacb36';e.onload=()=>{PR.f=(PR.f||0)+1;if(PR.t==='mașinile')prog(.05+.15*Math.min(1,PR.f/20),'mașinile');ok(true)};e.onerror=()=>{e.remove();if(n<2)setTimeout(()=>addJs0(f,n+1).then(ok),400+n*900);else{console.warn('nu s-a încărcat '+f);ok(false)}};document.head.append(e)});
+const addJs0=(f,n=0)=>new Promise(ok=>{const e=document.createElement('script');e.src='masini/'+f+'.js?v=fe80f779';e.onload=()=>{PR.f=(PR.f||0)+1;if(PR.t==='mașinile')prog(.05+.15*Math.min(1,PR.f/20),'mașinile');ok(true)};e.onerror=()=>{e.remove();if(n<2)setTimeout(()=>addJs0(f,n+1).then(ok),400+n*900);else{console.warn('nu s-a încărcat '+f);ok(false)}};document.head.append(e)});
 /* [masă, cât de des apare în trafic] */
 const NC=['alhambra','jetta','tesla','octcombi','hiace','exeo','toledo','sq8','golf8','oct14','oct25','taigo'];
 const JANA={prius:'jetta',t5:'hiace',ix35:'taigo',x5:'sq8',vito:'hiace',passat04:'exeo',polo04:'golf4',auris:'oct25'};
@@ -4798,8 +4798,7 @@ async function fotArata(){const cv=$('fotM'),k=CARS[opts.car]?opts.car:'logan';i
  const W=im.width,H=im.height/2,g=cv.getContext('2d'),t=FOTM.c||(FOTM.c=document.createElement('canvas')),q=t.getContext('2d');cv.width=t.width=W;cv.height=t.height=H;q.globalCompositeOperation='copy';q.drawImage(im,0,H,W,H,0,0,W,H);q.globalCompositeOperation='multiply';q.fillStyle=typeof paintHex==='function'?paintHex():'#9c0f16';q.fillRect(0,0,W,H);q.globalCompositeOperation='destination-in';q.drawImage(im,0,0,W,H,0,0,W,H);
  g.clearRect(0,0,W,H);g.save();g.translate(W*.5,H*.86);g.scale(1,.15);const s=g.createRadialGradient(0,0,10,0,0,W*.44);s.addColorStop(0,'rgba(0,4,10,.75)');s.addColorStop(.6,'rgba(0,4,10,.45)');s.addColorStop(1,'rgba(0,4,10,0)');g.fillStyle=s;g.fillRect(-W,-W,2*W,2*W);g.restore();g.drawImage(im,0,0,W,H,0,0,W,H);g.globalCompositeOperation='lighter';g.drawImage(t,0,0);g.drawImage(t,0,0);g.globalCompositeOperation='source-over';
  if(FOTM.on){cv.classList.add('on');if(DES.w)DES.w.postMessage({foto:1})}}
-function fotPorneste(){if(FOTM.on)return;FOTM.on=1;fotArata();veciniIa()}
-function fotStinge(){FOTM.on=0;const c=$('fotM');if(c)c.classList.remove('on')}
+function fotStinge(){FOTM.on=0;document.body.classList.remove('fotm');const c=$('fotM');if(c)c.classList.remove('on')}
 /* ================= GARAJ ȘI ECRANUL DE PORNIRE: camera se rotește încet în jurul mașinii ================= */
 const GAR={on:0,k:'',a:2.5,p:.16,z:1,drag:null,spin:1};
 function garView(k){GAR.on=k?1:0;GAR.k=k||'';document.body.classList.toggle('gar',k==='garaj');document.body.classList.toggle('intro',k==='start');garFit();if(labels)labels.visible=!k&&opts.labels;if(!k&&car)render(0,true)}
@@ -4845,7 +4844,7 @@ const showPaint=()=>{[...$('sw').children].forEach((q,j)=>q.className=j===colorI
 COLORS.forEach((c,i)=>{const b=document.createElement('button');b.style.background=c[1];b.title=c[0];b.setAttribute('aria-label',c[0]);b.onclick=()=>{colorIx=i;opts.color=i;applyOpts();syncCar();showPaint();if(car)render(0,true)};$('sw').append(b)});showPaint();
 const trT=k=>{const d=CARS[k].dr;return d===1?'tracțiune față':d===0?'tracțiune spate':'tracțiune integrală'};
 const specT=k=>{const c=CARS[k];return c.cp+'\u00a0CP · 0–100\u00a0în\u00a0'+String(c.s).replace('.',',')+' s · '+c.vm+'\u00a0km/h'};
-const carPick=k=>{if(car&&raceLock())return;opts.carAles=1;if(REAL.ok&&CARS[k]&&CARS[k].vt===undefined&&FLEET[k])return loadUna(k);if(car&&(car.dead||car.ars>.05)&&!car.sink&&!CARAT.on&&k!==carKey()){if(car.foc>0)return note('Mașina arde. '+focAjuns());if(VN.plt&&!VN.plt.c){const i=npc.indexOf(VN.plt.o);if(i>=0)npc.splice(i,1)}opts.car=k;opts.jante=null;applyOpts();syncCar(true);showCars();respawn({x:car.x,z:car.z});plata(400,'platforma pentru mașina veche');note('Mașina veche merge la service');render(0,!GAR.on);return}if(car&&MODK()==='taxi'&&k!==carKey())return note('La taxi se conduce Dacia Logan sau Clasica');opts.car=k;opts.jante=null;applyOpts();syncCar(true);showCars();if(car)render(0,!GAR.on)},pickStep=d=>{setTimeout(()=>{if(!cityOn){FOTM.on=1;fotArata()}veciniIa()},0);const L=carLista(),i=L.indexOf(CARS[opts.car]?opts.car:'logan');carPick(L[(i+d+L.length)%L.length])};
+const carPick=k=>{if(car&&raceLock())return;opts.carAles=1;if(REAL.ok&&CARS[k]&&CARS[k].vt===undefined&&FLEET[k])return loadUna(k);if(car&&(car.dead||car.ars>.05)&&!car.sink&&!CARAT.on&&k!==carKey()){if(car.foc>0)return note('Mașina arde. '+focAjuns());if(VN.plt&&!VN.plt.c){const i=npc.indexOf(VN.plt.o);if(i>=0)npc.splice(i,1)}opts.car=k;opts.jante=null;applyOpts();syncCar(true);showCars();respawn({x:car.x,z:car.z});plata(400,'platforma pentru mașina veche');note('Mașina veche merge la service');render(0,!GAR.on);return}if(car&&MODK()==='taxi'&&k!==carKey())return note('La taxi se conduce Dacia Logan sau Clasica');opts.car=k;opts.jante=null;applyOpts();syncCar(true);showCars();if(car)render(0,!GAR.on)},pickStep=d=>{setTimeout(()=>{if(!cityOn)fotScurt();veciniIa()},0);const L=carLista(),i=L.indexOf(CARS[opts.car]?opts.car:'logan');carPick(L[(i+d+L.length)%L.length])};
 $('gsL').onclick=()=>pickStep(-1);$('gsR').onclick=()=>pickStep(1);$('pkL').onclick=()=>pickStep(-1);$('pkR').onclick=()=>pickStep(1);$('carB').onclick=e=>{e.target.blur();if(!current)return;showMenu(true);document.querySelector('#menuP [data-tab=masina]').click()};
 const MODK=()=>{try{return MOD.k}catch(e){return''}};
 const showCars=()=>{const tx=car&&MODK()==='taxi',cn=tx?carKey():CARS[opts.car]?opts.car:'logan';$('carD').textContent=(tx?'Taxi: se conduce '+CARS[cn].n+'. ':'')+CARS[cn].d+'. '+specT(cn)+', '+trT(cn)+'.'+(tx&&cn!==opts.car&&CARS[opts.car]?' După tură revine '+CARS[opts.car].n+'.':'');$('pkN').textContent=$('garN').firstChild.textContent=CARS[cn].n;$('pkS').textContent=specT(cn);if(REAL.ok)[...$('carL').children].forEach(b=>b.hidden=CARS[b.dataset.c].vt===undefined&&!FLEET[b.dataset.c]&&b.dataset.c!=='sport');[...$('carL').children].forEach(b=>b.className=b.dataset.c===cn?'on':tx&&!/logan|clasica/.test(b.dataset.c)?'nu':'');document.querySelectorAll('#janteS button').forEach(b=>b.className=b.dataset.v===(opts.jante||CARS[opts.car].rim)?'on':'');{const no=!CARS[opts.car].rim;$('janteS').hidden=$('janteS').previousElementSibling.hidden=no}};
@@ -6447,6 +6446,34 @@ function ajutor(v){const e=$('ajt');e.hidden=v===undefined?!e.hidden:!v}
 {let n=0,t=0;const e=$('dsV');e.addEventListener('click',()=>{const c=performance.now();n=c-t<900?n+1:1;t=c;if(n===7){n=0;const b=$('tstB');b.hidden=!b.hidden;if(!b.hidden)b.scrollIntoView({block:'nearest'})}})}
 $('dsV').textContent='Versiunea '+VERS+', din '+JN.v;$('ajX').onclick=()=>ajutor(false);$('ajO').onclick=e=>{e.target.blur();showMenu(false);ajutor(true)};$('ajt').onclick=e=>{if(e.target===$('ajt'))ajutor(false)};
 addEventListener('keydown',e=>{if(e.code==='Escape'&&!$('ajt').hidden){e.stopImmediatePropagation();ajutor(false)}},true);
+/* ================= VERSIUNEA DIN COLȚ ȘI LISTA MODIFICĂRILOR (0.1.12) ================= */
+const MODIF=[
+['0.1.12','25 decembrie, 21:45',['Mașina aleasă nu mai apare peste desenul de la pornire','Numărul versiunii în colț, cu anunț când există una mai nouă','Lista modificărilor']],
+['0.1.11','25 decembrie, 21:27',['Blocul Vector Prim după poze, cu parcare subterană de 17 locuri','Gara: vagonul reparat, firul electric doar pe linia principală, ITP și pavele','Biserica de lângă gară, cu parcare mare, și biserica catolică','Spălătoria Conta cu două garaje mai largi','Taxiuri parcate la 90°, strada Oituz cu brutăria, intrarea de la Millenium','Geneza, Taverna, Venezia, Spicul, blocul M15 și alte clădiri după poze','Mai puțini pietoni pe străzile de la margine']],
+['0.1.10','25 decembrie, 20:25',['Borduri și faruri refăcute la Logan și Duster','Stația de salvare cu garaje','Case și blocuri noi','Garduri care cad la impact','Lumina girofarurilor pe fațade','Pagina de start nouă']],
+['0.1.09','25 decembrie, 19:18',['Tren nou de călători și marfar','Magazinul Millenium cu gangul, autogara, spălătoriile','Străzi cu sens unic','Poliția Locală și Rutieră','Greșelile de la examen, arătate pe hartă']],
+['0.1.08','25 decembrie, 17:58',['Reparații găsite de șoferul automat: blocaje, întoarceri la capăt de stradă, mașini parcate greșit']],
+['0.1.07','25 decembrie, 15:51',['Deformare mai realistă: capotă, aripi, bară, parbriz și geamuri laterale']],
+['0.1.06','25 decembrie, 15:38',['Douăsprezece feluri de mers pentru oameni']],
+['0.1.05','25 decembrie, 15:35',['Mașini care vin și pleacă din parcări','Echipa care blochează roți','Spălătorii cu furtun și angajați','Curieri care intră în clădiri']],
+['0.1.04','25 decembrie, 15:18',['Giratoriul de la ceas, Profi, Liceul Conta cu terenul de sport','Strada Radu Teoharie, primăria','Gara cu tren care manevrează']],
+['0.1.03','25 decembrie, 14:51',['Ziduri și garduri tari','Umbre refăcute','Numere de înmatriculare și firme noi']],
+['0.1.01','25 decembrie, 14:11',['Accidente refăcute, cu discuție între șoferi','Extinctor','Taste noi, fila Despre, siglă']],
+['Înainte de numerotare','25 decembrie',['Eminescu cu patru benzi, blocurile de pe Ștefan cel Mare','Culoar pentru ambulanță, raport cu o tastă','Piața, creșa, spălătoria','Pompieri care vin de la stație și sting focul','Albia Ozanei']],
+['','24 decembrie',['Examen auto cu instructor','Pană și schimbarea roții','Monumentul, biserica cu ceas la ora reală, gara, Mapi','Ambulanțe și curieri pe Sprinter, microbuz școlar, taxiuri','Copaci noi, Culmea Pleșului împădurită']],
+['','23 decembrie',['Prima versiune: harta reală, 20 de mașini, taxi, cursa la Cetate, școala de șoferi','Editorul de hartă','Poliție, salvare și pompieri la accidente','Combustibil la MOL, parcare cu plată, radar','Relieful real și animația de pornire']]];
+const VRZ={noua:''};
+const vrNum=v=>v.split('.').reduce((a,b)=>a*1000+(+b||0),0);
+function verPune(){const n=VRZ.noua,b=$('verB');b.textContent='v'+VERS+(n?' · există '+n:VRZ.ok?' · la zi':'');b.classList.toggle('nou',!!n);b.title=n?'Există o versiune mai nouă':'Ce s-a schimbat';$('verC').textContent='v'+VERS;$('verN').hidden=!n;$('verT').textContent=n?'Rulează '+VERS+', ultima este '+n+'.':''}
+async function vrzCauta(){try{const r=await fetch('masini/versiune.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=String((await r.json()).v||'');if(!/^\d+\.\d+\.\d+$/.test(v))return;VRZ.noua=vrNum(v)>vrNum(VERS)?v:'';VRZ.ok=!VRZ.noua;verPune()}catch(e){}}
+function verLista(v){const e=$('verz');if(v&&!$('verL').firstChild)for(const[n,d,l]of MODIF){const h=document.createElement('h3'),s=document.createElement('small'),u=document.createElement('ul');h.textContent=n;s.textContent=d;h.append(s);for(const t of l){const i=document.createElement('li');i.textContent=t;u.append(i)}$('verL').append(h,u)}
+ if(v&&running)showMenu(true);e.hidden=!v;if(v){vrzCauta();$('verX').focus({preventScroll:true})}}
+$('verB').onclick=$('verC').onclick=$('verD').onclick=e=>{e.currentTarget.blur();verLista(true)};$('verX').onclick=()=>verLista(false);$('verz').onclick=e=>{if(e.target===$('verz'))verLista(false)};
+$('verR').onclick=async()=>{try{await fetch(location.href.split('#')[0],{cache:'reload'})}catch(e){}location.reload()};
+addEventListener('keydown',e=>{if($('verz').hidden)return;if(e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();verLista(false)}else if(!/^(Arrow|Page|Tab|Enter|Home|End|Space)/.test(e.code))e.stopImmediatePropagation()},true);
+verPune();vrzCauta();
+/* mașina aleasă cu săgețile cât se încarcă orașul: se vede câteva secunde, apoi desenul merge mai departe */
+let fotT=0;function fotScurt(){FOTM.on=1;document.body.classList.add('fotm');fotArata();clearTimeout(fotT);fotT=setTimeout(()=>{if(cityOn)return;fotStinge();if(DES.w)DES.w.postMessage({foto:0})},3500)}
 /* scăpare: claritate mult prea mare pentru placa video */
 function claritPaza(f){if(opts.gauto||resNow<1.05)return stat.prea=0;stat.prea=f<22?(stat.prea||0)+1:0;if(stat.prea>7){stat.prea=0;setRes(Math.max(1,resNow*.72));note('Imaginea era prea clară pentru placa video; a coborât la '+Math.round(resNow*100)+'%')}}
 /* ================= NIMENI NU TRECE PRIN ZIDURI, GARDURI, COPACI SAU MAȘINI (versiunea 0.1.02) =================
