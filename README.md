@@ -2,7 +2,7 @@
 
 # Ozana Drive
 
-Versiunea 0.1.21
+Versiunea 0.1.22
 
 Joc 3D de condus, în browser, pe harta reală a orașului Târgu Neamț. Nu are nevoie de instalare.
 
@@ -80,6 +80,7 @@ Pe telefon se conduce cu joystickul din dreapta jos.
 | `masini/trafic-*.js`, `masini/plin-*.js` | modelele mașinilor, simplificate |
 | `masini/nc-*.js` | mașinile cu licență necomercială; se poate șterge și jocul merge fără ele |
 | `masini/speciale.js` | autospeciala de pompieri și platforma |
+| `masini/uniforme.js`, `masini/uniformem.js` | oamenii în uniformă, pentru calculator și pentru telefon |
 | `masini/oamenir.js`, `masini/oamenirm.js` | oamenii, varianta pentru calculator și cea pentru telefon |
 | `masini/oameni.js` | oamenii în uniformă și modelul mai vechi |
 | `masini/copaci.js` | copacii și pădurea de pe deal |
