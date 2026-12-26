@@ -2,7 +2,7 @@
 
 # Ozana Drive
 
-Versiunea 0.1.26
+Versiunea 0.1.27
 
 Joc 3D de condus, în browser, pe harta reală a orașului Târgu Neamț. Nu are nevoie de instalare.
 
@@ -18,7 +18,7 @@ Fără internet: **Code → Download ZIP**, dezarhivare, apoi dublu click pe `in
 - Traseu pe hartă, cu tasta M: se alege destinația și apare drumul pe asfalt; „Adu-mă aici” mută mașina direct în locul ales.
 - Școala de șoferi, liber sau ca la examen: instructorul cere în scris viraje, parcare cu fața, cu spatele și laterală, mers înapoi, întoarcere și pornire în rampă.
 - Taxi: clienții urcă și coboară, cu timp, confort și bacșiș.
-- Garaj cu 20 de mașini: Dacia, Volkswagen, Škoda, Seat, Audi, Toyota Hiace și Tesla.
+- Garaj cu cinci mașini principale cu uși, capotă și portbagaj care se deschid (Dacia Duster, Golf 8, Taigo, Škoda Octavia 4, BMW Seria 5) și multe altele, experimentale.
 - Trei curse cu miză, patru mașini la start: până la Cetate, de la podul peste Ozana la gară și din Humulești la poliție.
 - Școala de șoferi: penalizări, explicații la greșeli și repetarea manevrei.
 - Poliție pe străzi, pornită din meniu.
@@ -122,7 +122,9 @@ Editorul de hartă (din meniu) pune cu mouse-ul bănci, coșuri, locuri de parca
   - [Hyundai Tucson And Toyota Hilux](https://sketchfab.com/3d-models/b16f223aaa974c4d85ae2c89e082082b), de Aerosama CFD: Tucson și Hilux, modificat
   - [Realistic Trees Collection](https://sketchfab.com/3d-models/realistic-trees-collection-fe67c886eebf4bcb988d7c45e69995ad), de Jungle Jim: copacii și pădurea (`masini/copaci.js`)
   - Golf 8 și Taigo conduse (`masini/plin-golf8p.js`, `masini/plin-taigop.js`): modelele BloxBloger de mai jos, cu uși, capotă și portbagaj separate și motor desenat pentru joc
-- Škoda Superb și varianta cu uși care se deschid a Octaviei folosesc modele cu licența Sketchfab Standard, care nu permite fișierele într-un loc public; de aceea lipsesc de aici, iar jocul merge fără ele.
+- BMW Seria 5: „2011 Alpina B5 BiTurbo (F10)” de tonielpro520, Sketchfab, CC BY 4.0, modificat (piese separate, fără inscripții, motorul desenat pentru joc). https://sketchfab.com/3d-models/2011-alpina-b5-biturbo-f10-1bbc44f148a24da8aeea139ef07f2040
+- Škoda Superb: „2020 Skoda Superb TSI 380” de Ddiaz Design, Sketchfab, CC BY-NC-SA 4.0, modificat (piese separate, motorul desenat pentru joc); fișierele `plin-superbp*.js` și `nc-superb.js` rămân sub aceeași licență. https://sketchfab.com/3d-models/2020-skoda-superb-tsi-380-b41979349dc14884906ac8e6c7b51bd9
+- Modelul foarte detaliat de Škoda Octavia 4 folosit în versiunea privată are o licență care nu permite fișierul într-un loc public; aici este un model mai simplu, de BloxBloger.
 - Oamenii și mișcările lor (mers, stat, vorbit): [Microsoft Rocketbox Avatar Library](https://github.com/microsoft/Microsoft-Rocketbox), licența MIT, modificate (simplificate, recolorate, haine adăugate). Textul licenței este în `masini/LICENTA-Rocketbox.txt`.
   - [Chs-2 electric locomotive](https://sketchfab.com/3d-models/chs-2-electric-locomotive-474233385dd0436dbac52eb774d04dac), de Randonavt: locomotiva, modificat (`index.html`)
   - [Bombardier S Train Carriage - London Underground](https://sketchfab.com/3d-models/bombardier-s-train-carriage-london-underground-09c298622ed74c46bd85d6969396943f), de timblewee: boghiurile vagonului de călători, modificat (`index.html`)
