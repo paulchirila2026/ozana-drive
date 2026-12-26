@@ -2,7 +2,7 @@
 
 # Ozana Drive
 
-Versiunea 0.1.18
+Versiunea 0.1.19
 
 Joc 3D de condus, în browser, pe harta reală a orașului Târgu Neamț. Nu are nevoie de instalare.
 
@@ -98,6 +98,8 @@ Editorul de hartă (din meniu) pune cu mouse-ul bănci, coșuri, locuri de parca
   - [2011 Dacia (Renault) Duster](https://sketchfab.com/3d-models/2011-dacia-renault-duster-30bc2e09de66426bb67be72c95fa2476), de [razor24](https://sketchfab.com/razor24)
   - [dacia sandero stepway 2008](https://sketchfab.com/3d-models/dacia-sandero-stepway-2008-486eb449d3b343a1ad86bdf3bfc9bcad), de [GARAGISTA](https://sketchfab.com/-garagista1753d1)
   - [2010 Audi A5 Sportback](https://sketchfab.com/3d-models/2010-audi-a5-sportback-6cc9ad5e96454be29bcd9bac66aa5320), de [Res1n](https://sketchfab.com/Res1n)
+  - [Renault Duster (2010)](https://sketchfab.com/3d-models/renault-duster-a253d913f99d4611860e8dd955c476d7), de ANDREO12: mașina condusă de jucător, cu uși, capotă și portbagaj care se deschid; modificat
+  - [2011 Mazda 6 Wagon](https://sketchfab.com/3d-models/2011-mazda-6-wagon-6f697b08d4bc49879ec58ccdce983b01), de [Res1n](https://sketchfab.com/Res1n)
   - [Mercedes-Benz Sprinter](https://sketchfab.com/3d-models/mercedes-benz-sprinter-152f62800be34652af0545487129ca2e), de [Savelliy 07](https://sketchfab.com/savelliy07)
   - [Firetruck](https://sketchfab.com/3d-models/firetruck-cb0c3a0c2dcb4b68a8de4ffb3265157d), de Niclas
   - [2012 Mercedes-Benz Sprinter Tow](https://sketchfab.com/3d-models/2012-mercedes-benz-sprinter-tow-ca8895c45272400d96388278900d388a), de tonielpro520
