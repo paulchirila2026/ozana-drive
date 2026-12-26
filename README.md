@@ -2,7 +2,7 @@
 
 # Ozana Drive
 
-Versiunea 0.1.27
+Versiunea 0.1.28
 
 Joc 3D de condus, în browser, pe harta reală a orașului Târgu Neamț. Nu are nevoie de instalare.
 
