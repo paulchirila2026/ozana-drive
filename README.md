@@ -2,7 +2,7 @@
 
 # Ozana Drive
 
-Versiunea 0.1.33
+Versiunea 0.1.34
 
 Joc 3D de condus, în browser, pe harta reală a orașului Târgu Neamț. Nu are nevoie de instalare.
 
@@ -126,7 +126,7 @@ Editorul de hartă (din meniu) pune cu mouse-ul bănci, coșuri, locuri de parca
 - BMW Seria 5: „2011 Alpina B5 BiTurbo (F10)” de tonielpro520, Sketchfab, CC BY 4.0, modificat (piese separate, fără inscripții, motorul desenat pentru joc). https://sketchfab.com/3d-models/2011-alpina-b5-biturbo-f10-1bbc44f148a24da8aeea139ef07f2040
 - Škoda Superb: „2020 Skoda Superb TSI 380” de Ddiaz Design, Sketchfab, CC BY-NC-SA 4.0, modificat (piese separate, motorul desenat pentru joc); fișierele `plin-superbp*.js` și `nc-superb.js` rămân sub aceeași licență. https://sketchfab.com/3d-models/2020-skoda-superb-tsi-380-b41979349dc14884906ac8e6c7b51bd9
 - Oamenii și mișcările lor (mers, stat, vorbit): [Microsoft Rocketbox Avatar Library](https://github.com/microsoft/Microsoft-Rocketbox), licența MIT, modificate (simplificate, recolorate, haine adăugate). Textul licenței este în `masini/LICENTA-Rocketbox.txt`.
-  - [Chs-2 electric locomotive](https://sketchfab.com/3d-models/chs-2-electric-locomotive-474233385dd0436dbac52eb774d04dac), de Randonavt: locomotiva, modificat (`index.html`)
+  - [060-DA diesel locomotive](https://sketchfab.com/3d-models/060-da-diesel-locomotive-7ec2fb3bf0664da5979a55a86f5cdbc5), de aocrisan: locomotiva, modificată (`masini/loco.js`)
   - [Bombardier S Train Carriage - London Underground](https://sketchfab.com/3d-models/bombardier-s-train-carriage-london-underground-09c298622ed74c46bd85d6969396943f), de timblewee: boghiurile vagonului de călători, modificat (`index.html`)
   - [Train Freight Compartment](https://sketchfab.com/3d-models/train-freight-compartment-2cd8d1032b53426a92abb64a71743aa6), de Prabhu Ram: vagoanele de marfă, modificat (`index.html`)
   - [BIM - Cosari Romania](https://sketchfab.com/3d-models/bim-cosari-romania-ee5fc21a72a94449bc9cebf8a47c09ff), de AMMServices: forma caselor cu mansardă, refăcută (`index.html`)
