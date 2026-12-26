@@ -2,7 +2,7 @@
 
 # Ozana Drive
 
-Versiunea 0.1.29
+Versiunea 0.1.30
 
 Joc 3D de condus, în browser, pe harta reală a orașului Târgu Neamț. Nu are nevoie de instalare.
 
@@ -122,6 +122,7 @@ Editorul de hartă (din meniu) pune cu mouse-ul bănci, coșuri, locuri de parca
   - [Hyundai Tucson And Toyota Hilux](https://sketchfab.com/3d-models/b16f223aaa974c4d85ae2c89e082082b), de Aerosama CFD: Tucson și Hilux, modificat
   - [Realistic Trees Collection](https://sketchfab.com/3d-models/realistic-trees-collection-fe67c886eebf4bcb988d7c45e69995ad), de Jungle Jim: copacii și pădurea (`masini/copaci.js`)
   - Golf 8 și Taigo conduse (`masini/plin-golf8p.js`, `masini/plin-taigop.js`): modelele BloxBloger de mai jos, cu uși, capotă și portbagaj separate și motor desenat pentru joc
+- Câinii și pisica: „dog walk 1” (31844), „dog walk 2” (周芸儀), „dog walk” (HonDaMcd) și „sphynx cat” (Animal Animator), Sketchfab, CC BY 4.0, modificate (mai ușoare, mișcarea păstrată în câteva poziții, blană desenată pentru joc).
 - BMW Seria 5: „2011 Alpina B5 BiTurbo (F10)” de tonielpro520, Sketchfab, CC BY 4.0, modificat (piese separate, fără inscripții, motorul desenat pentru joc). https://sketchfab.com/3d-models/2011-alpina-b5-biturbo-f10-1bbc44f148a24da8aeea139ef07f2040
 - Škoda Superb: „2020 Skoda Superb TSI 380” de Ddiaz Design, Sketchfab, CC BY-NC-SA 4.0, modificat (piese separate, motorul desenat pentru joc); fișierele `plin-superbp*.js` și `nc-superb.js` rămân sub aceeași licență. https://sketchfab.com/3d-models/2020-skoda-superb-tsi-380-b41979349dc14884906ac8e6c7b51bd9
 - Modelul foarte detaliat de Škoda Octavia 4 folosit în versiunea privată are o licență care nu permite fișierul într-un loc public; aici este un model mai simplu, de BloxBloger.
