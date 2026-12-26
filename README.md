@@ -2,7 +2,7 @@
 
 # Ozana Drive
 
-Versiunea 0.1.16
+Versiunea 0.1.17
 
 Joc 3D de condus, în browser, pe harta reală a orașului Târgu Neamț. Nu are nevoie de instalare.
 
@@ -37,6 +37,7 @@ Fără internet: **Code → Download ZIP**, dezarhivare, apoi dublu click pe `in
 - Radar la ieșirile din oraș.
 - Elevi și microbuz școlar în jurul școlilor, târg lunea dimineața la Obor, căruțe și tractoare pe drumurile mici. Situațiile sunt inventate.
 - Cetatea Neamțului, după planul din OpenStreetMap: se poate intra cu mașina pe pod, în incintă și în curte. Înălțimile zidurilor sunt aproximative.
+- Locuri recunoscute: gara cu parcarea ei, stadionul și amfiteatrul, parcul Cetatea, Hotelul Davo, bazinul de înot, Humuleștiul cu giratoriul și Muzeul „Ion Creangă”. Formele sunt desenate după fotografii, cu măsuri aproximative.
 - Oameni cu treburile lor: stau de vorbă, mătură, cară cutii, plimbă câinele.
 - Ora, soarele și vremea ca afară, în Târgu Neamț, după [Open-Meteo](https://open-meteo.com); se pot alege și de mână: zi, seară, noapte, ploaie, iarnă.
 - Stil realist sau distractiv.
