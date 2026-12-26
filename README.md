@@ -2,7 +2,7 @@
 
 # Ozana Drive
 
-Versiunea 0.1.20
+Versiunea 0.1.21
 
 Joc 3D de condus, în browser, pe harta reală a orașului Târgu Neamț. Nu are nevoie de instalare.
 
@@ -80,7 +80,8 @@ Pe telefon se conduce cu joystickul din dreapta jos.
 | `masini/trafic-*.js`, `masini/plin-*.js` | modelele mașinilor, simplificate |
 | `masini/nc-*.js` | mașinile cu licență necomercială; se poate șterge și jocul merge fără ele |
 | `masini/speciale.js` | autospeciala de pompieri și platforma |
-| `masini/oameni.js` | oamenii |
+| `masini/oamenir.js`, `masini/oamenirm.js` | oamenii, varianta pentru calculator și cea pentru telefon |
+| `masini/oameni.js` | oamenii în uniformă și modelul mai vechi |
 | `masini/copaci.js` | copacii și pădurea de pe deal |
 | `masini/foto-*.webp` | imaginile mașinilor de pe pagina de start |
 | `date/auto.js` | texturile Daciei Logan |
@@ -119,6 +120,7 @@ Editorul de hartă (din meniu) pune cu mouse-ul bănci, coșuri, locuri de parca
   - [Garbage Truck](https://sketchfab.com/3d-models/5d505fdbcc594cb3b3f1b30be8240ad7), de Lung_ong (cardboard): gunoiera, modificat
   - [Hyundai Tucson And Toyota Hilux](https://sketchfab.com/3d-models/b16f223aaa974c4d85ae2c89e082082b), de Aerosama CFD: Tucson și Hilux, modificat
   - [Realistic Trees Collection](https://sketchfab.com/3d-models/realistic-trees-collection-fe67c886eebf4bcb988d7c45e69995ad), de Jungle Jim: copacii și pădurea (`masini/copaci.js`)
+- Oamenii și mișcările lor (mers, stat, vorbit): [Microsoft Rocketbox Avatar Library](https://github.com/microsoft/Microsoft-Rocketbox), licența MIT, modificate (simplificate, recolorate, haine adăugate). Textul licenței este în `masini/LICENTA-Rocketbox.txt`.
   - [Chs-2 electric locomotive](https://sketchfab.com/3d-models/chs-2-electric-locomotive-474233385dd0436dbac52eb774d04dac), de Randonavt: locomotiva, modificat (`index.html`)
   - [Bombardier S Train Carriage - London Underground](https://sketchfab.com/3d-models/bombardier-s-train-carriage-london-underground-09c298622ed74c46bd85d6969396943f), de timblewee: boghiurile vagonului de călători, modificat (`index.html`)
   - [Train Freight Compartment](https://sketchfab.com/3d-models/train-freight-compartment-2cd8d1032b53426a92abb64a71743aa6), de Prabhu Ram: vagoanele de marfă, modificat (`index.html`)
