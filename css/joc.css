@@ -1,6 +1,6 @@
 [hidden]{display:none!important}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden;background:#9fc6e8;font-family:system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+html,body{height:100%;overflow:hidden;background:#10161e;font-family:system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
 canvas{display:block}
 .box{position:fixed;background:rgba(15,20,28,.78);color:#fff;border-radius:12px;padding:8px 12px}
 #street{top:60px;left:50%;transform:translateX(-50%);white-space:nowrap}
